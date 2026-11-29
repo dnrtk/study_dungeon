@@ -1,0 +1,10529 @@
+# かんじダンジョン コンテンツパック kanji-g3
+# 例文は Claude Code の下書き (reviewed: false)。保護者が管理画面で確認する。
+# 読み: KANJIDIC2 (EDRDG, CC BY-SA 4.0) / 筆順データ: KanjiVG (CC BY-SA 3.0)
+pack: kanji-g3
+version: 1
+subject: kanji
+subject_title: かんじ
+course:
+  id: kanji-g3
+  grade: 3
+  title: 3ねんせいの かんじ
+radical_types:
+  木: moku
+  火: hi
+  土: do
+  金: kin
+  水: sui
+units:
+  - id: g3-u01
+    title: たんげん 1
+    skills:
+      - kanji:悪
+      - kanji:安
+      - kanji:暗
+      - kanji:医
+      - kanji:委
+      - kanji:意
+      - kanji:育
+      - kanji:員
+      - kanji:院
+      - kanji:飲
+  - id: g3-u02
+    title: たんげん 2
+    skills:
+      - kanji:運
+      - kanji:泳
+      - kanji:駅
+      - kanji:央
+      - kanji:横
+      - kanji:屋
+      - kanji:温
+      - kanji:化
+      - kanji:荷
+      - kanji:界
+  - id: g3-u03
+    title: たんげん 3
+    skills:
+      - kanji:開
+      - kanji:階
+      - kanji:寒
+      - kanji:感
+      - kanji:漢
+      - kanji:館
+      - kanji:岸
+      - kanji:期
+      - kanji:起
+      - kanji:客
+  - id: g3-u04
+    title: たんげん 4
+    skills:
+      - kanji:宮
+      - kanji:急
+      - kanji:球
+      - kanji:究
+      - kanji:級
+      - kanji:去
+      - kanji:橋
+      - kanji:業
+      - kanji:局
+      - kanji:曲
+  - id: g3-u05
+    title: たんげん 5
+    skills:
+      - kanji:銀
+      - kanji:区
+      - kanji:苦
+      - kanji:具
+      - kanji:君
+      - kanji:係
+      - kanji:軽
+      - kanji:決
+      - kanji:血
+      - kanji:県
+  - id: g3-u06
+    title: たんげん 6
+    skills:
+      - kanji:研
+      - kanji:庫
+      - kanji:湖
+      - kanji:向
+      - kanji:幸
+      - kanji:港
+      - kanji:号
+      - kanji:根
+      - kanji:祭
+      - kanji:仕
+  - id: g3-u07
+    title: たんげん 7
+    skills:
+      - kanji:使
+      - kanji:始
+      - kanji:指
+      - kanji:歯
+      - kanji:死
+      - kanji:詩
+      - kanji:事
+      - kanji:持
+      - kanji:次
+      - kanji:式
+  - id: g3-u08
+    title: たんげん 8
+    skills:
+      - kanji:実
+      - kanji:写
+      - kanji:者
+      - kanji:主
+      - kanji:取
+      - kanji:守
+      - kanji:酒
+      - kanji:受
+      - kanji:州
+      - kanji:拾
+  - id: g3-u09
+    title: たんげん 9
+    skills:
+      - kanji:終
+      - kanji:習
+      - kanji:集
+      - kanji:住
+      - kanji:重
+      - kanji:宿
+      - kanji:所
+      - kanji:暑
+      - kanji:助
+      - kanji:勝
+  - id: g3-u10
+    title: たんげん 10
+    skills:
+      - kanji:商
+      - kanji:昭
+      - kanji:消
+      - kanji:章
+      - kanji:乗
+      - kanji:植
+      - kanji:深
+      - kanji:申
+      - kanji:真
+      - kanji:神
+  - id: g3-u11
+    title: たんげん 11
+    skills:
+      - kanji:身
+      - kanji:進
+      - kanji:世
+      - kanji:整
+      - kanji:昔
+      - kanji:全
+      - kanji:想
+      - kanji:相
+      - kanji:箱
+      - kanji:送
+  - id: g3-u12
+    title: たんげん 12
+    skills:
+      - kanji:息
+      - kanji:速
+      - kanji:族
+      - kanji:他
+      - kanji:打
+      - kanji:対
+      - kanji:待
+      - kanji:代
+      - kanji:第
+      - kanji:題
+  - id: g3-u13
+    title: たんげん 13
+    skills:
+      - kanji:炭
+      - kanji:短
+      - kanji:談
+      - kanji:着
+      - kanji:柱
+      - kanji:注
+      - kanji:丁
+      - kanji:帳
+      - kanji:調
+      - kanji:追
+  - id: g3-u14
+    title: たんげん 14
+    skills:
+      - kanji:定
+      - kanji:庭
+      - kanji:笛
+      - kanji:鉄
+      - kanji:転
+      - kanji:都
+      - kanji:度
+      - kanji:島
+      - kanji:投
+      - kanji:湯
+  - id: g3-u15
+    title: たんげん 15
+    skills:
+      - kanji:登
+      - kanji:等
+      - kanji:豆
+      - kanji:動
+      - kanji:童
+      - kanji:農
+      - kanji:波
+      - kanji:配
+      - kanji:倍
+      - kanji:畑
+  - id: g3-u16
+    title: たんげん 16
+    skills:
+      - kanji:発
+      - kanji:反
+      - kanji:坂
+      - kanji:板
+      - kanji:悲
+      - kanji:皮
+      - kanji:美
+      - kanji:鼻
+      - kanji:筆
+      - kanji:氷
+  - id: g3-u17
+    title: たんげん 17
+    skills:
+      - kanji:表
+      - kanji:病
+      - kanji:秒
+      - kanji:品
+      - kanji:負
+      - kanji:部
+      - kanji:服
+      - kanji:福
+      - kanji:物
+      - kanji:平
+  - id: g3-u18
+    title: たんげん 18
+    skills:
+      - kanji:皿
+      - kanji:返
+      - kanji:勉
+      - kanji:放
+      - kanji:味
+      - kanji:命
+      - kanji:面
+      - kanji:問
+      - kanji:役
+      - kanji:薬
+  - id: g3-u19
+    title: たんげん 19
+    skills:
+      - kanji:油
+      - kanji:由
+      - kanji:有
+      - kanji:遊
+      - kanji:予
+      - kanji:様
+      - kanji:洋
+      - kanji:羊
+      - kanji:葉
+      - kanji:陽
+  - id: g3-u20
+    title: たんげん 20
+    skills:
+      - kanji:落
+      - kanji:流
+      - kanji:旅
+      - kanji:両
+      - kanji:緑
+      - kanji:礼
+      - kanji:列
+      - kanji:練
+      - kanji:路
+      - kanji:和
+skills:
+  - id: kanji:悪
+    char: 悪
+    grade: 3
+    radical: 一
+    readings:
+      on:
+        - あく
+        - お
+      kun:
+        - わる.い
+        - わる-
+        - あ.し
+        - にく.い
+        - -にく.い
+        - ああ
+        - いずくに
+        - いずくんぞ
+        - にく.む
+    stroke_data: kanjivg:060aa
+    strokes: 11
+    parts:
+      - 亜
+      - 二
+      - 一
+      - 口
+      - 心
+  - id: kanji:安
+    char: 安
+    grade: 3
+    radical: 宀
+    readings:
+      on:
+        - あん
+      kun:
+        - やす.い
+        - やす.まる
+        - やす
+        - やす.らか
+    stroke_data: kanjivg:05b89
+    strokes: 6
+    parts:
+      - 宀
+      - 冖
+      - 女
+  - id: kanji:暗
+    char: 暗
+    grade: 3
+    radical: 日
+    readings:
+      on:
+        - あん
+      kun:
+        - くら.い
+        - くら.む
+        - くれ.る
+    stroke_data: kanjivg:06697
+    strokes: 13
+    parts:
+      - 日
+      - 音
+      - 立
+      - 亠
+  - id: kanji:医
+    char: 医
+    grade: 3
+    radical: 匸
+    readings:
+      on:
+        - い
+      kun:
+        - い.やす
+        - い.する
+        - くすし
+    stroke_data: kanjivg:0533b
+    strokes: 7
+    parts:
+      - 匸
+      - 矢
+      - 天
+      - 大
+  - id: kanji:委
+    char: 委
+    grade: 3
+    radical: 禾
+    readings:
+      on:
+        - い
+      kun:
+        - ゆだ.ねる
+    stroke_data: kanjivg:059d4
+    strokes: 8
+    parts:
+      - 禾
+      - 丿
+      - 木
+      - 女
+  - id: kanji:意
+    char: 意
+    grade: 3
+    radical: 音
+    readings:
+      on:
+        - い
+      kun: []
+    stroke_data: kanjivg:0610f
+    strokes: 13
+    parts:
+      - 音
+      - 立
+      - 亠
+      - 日
+      - 心
+  - id: kanji:育
+    char: 育
+    grade: 3
+    radical: 亠
+    readings:
+      on:
+        - いく
+      kun:
+        - そだ.つ
+        - そだ.ち
+        - そだ.てる
+        - はぐく.む
+    stroke_data: kanjivg:080b2
+    strokes: 8
+    parts:
+      - 亠
+      - 厶
+      - 月
+  - id: kanji:員
+    char: 員
+    grade: 3
+    radical: 口
+    readings:
+      on:
+        - いん
+      kun: []
+    stroke_data: kanjivg:054e1
+    strokes: 10
+    parts:
+      - 口
+      - 貝
+      - 目
+      - 八
+  - id: kanji:院
+    char: 院
+    grade: 3
+    radical: ⻖
+    readings:
+      on:
+        - いん
+      kun: []
+    stroke_data: kanjivg:09662
+    strokes: 10
+    parts:
+      - ⻖
+      - 完
+      - 宀
+      - 冖
+      - 元
+      - 二
+      - 儿
+      - 丿
+  - id: kanji:飲
+    char: 飲
+    grade: 3
+    radical: 飠
+    readings:
+      on:
+        - いん
+        - おん
+      kun:
+        - の.む
+        - -の.み
+    stroke_data: kanjivg:098f2
+    strokes: 12
+    parts:
+      - 飠
+      - 欠
+  - id: kanji:運
+    char: 運
+    grade: 3
+    radical: ⻌
+    readings:
+      on:
+        - うん
+      kun:
+        - はこ.ぶ
+    stroke_data: kanjivg:0904b
+    strokes: 12
+    parts:
+      - 軍
+      - 冖
+      - 車
+      - ⻌
+  - id: kanji:泳
+    char: 泳
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - えい
+      kun:
+        - およ.ぐ
+    stroke_data: kanjivg:06cf3
+    strokes: 8
+    parts:
+      - 氵
+      - 永
+      - 丶
+      - 水
+  - id: kanji:駅
+    char: 駅
+    grade: 3
+    radical: 馬
+    readings:
+      on:
+        - えき
+      kun: []
+    stroke_data: kanjivg:099c5
+    strokes: 14
+    parts:
+      - 馬
+      - 灬
+      - 尺
+      - 尸
+      - 八
+  - id: kanji:央
+    char: 央
+    grade: 3
+    radical: 丨
+    readings:
+      on:
+        - おう
+      kun: []
+    stroke_data: kanjivg:0592e
+    strokes: 5
+    parts:
+      - 丨
+      - 大
+  - id: kanji:横
+    char: 横
+    grade: 3
+    radical: 木
+    readings:
+      on:
+        - おう
+      kun:
+        - よこ
+    stroke_data: kanjivg:06a2a
+    strokes: 15
+    parts:
+      - 木
+      - 黄
+      - 龷
+      - 由
+      - 八
+  - id: kanji:屋
+    char: 屋
+    grade: 3
+    radical: 尸
+    readings:
+      on:
+        - おく
+      kun:
+        - や
+    stroke_data: kanjivg:05c4b
+    strokes: 9
+    parts:
+      - 尸
+      - 至
+      - 厶
+      - 土
+  - id: kanji:温
+    char: 温
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - おん
+      kun:
+        - あたた.か
+        - あたた.かい
+        - あたた.まる
+        - あたた.める
+        - ぬく
+    stroke_data: kanjivg:06e29
+    strokes: 12
+    parts:
+      - 氵
+      - 昷
+      - 日
+      - 皿
+  - id: kanji:化
+    char: 化
+    grade: 3
+    radical: 亻
+    readings:
+      on:
+        - か
+        - け
+      kun:
+        - ば.ける
+        - ば.かす
+        - ふ.ける
+        - け.する
+    stroke_data: kanjivg:05316
+    strokes: 4
+    parts:
+      - 亻
+      - 匕
+  - id: kanji:荷
+    char: 荷
+    grade: 3
+    radical: 艹
+    readings:
+      on:
+        - か
+      kun:
+        - に
+    stroke_data: kanjivg:08377
+    strokes: 10
+    parts:
+      - 艹
+      - 何
+      - 亻
+      - 可
+      - 丁
+      - 一
+      - 口
+      - 亅
+  - id: kanji:界
+    char: 界
+    grade: 3
+    radical: 田
+    readings:
+      on:
+        - かい
+      kun: []
+    stroke_data: kanjivg:0754c
+    strokes: 9
+    parts:
+      - 田
+      - 介
+      - 人
+      - 丿
+      - 丨
+  - id: kanji:開
+    char: 開
+    grade: 3
+    radical: 門
+    readings:
+      on:
+        - かい
+      kun:
+        - ひら.く
+        - ひら.き
+        - -びら.き
+        - ひら.ける
+        - あ.く
+        - あ.ける
+    stroke_data: kanjivg:0958b
+    strokes: 12
+    parts:
+      - 門
+      - 开
+      - 干
+      - 十
+  - id: kanji:階
+    char: 階
+    grade: 3
+    radical: ⻖
+    readings:
+      on:
+        - かい
+      kun:
+        - きざはし
+    stroke_data: kanjivg:0968e
+    strokes: 12
+    parts:
+      - ⻖
+      - 皆
+      - 比
+      - 匕
+      - 白
+      - 日
+  - id: kanji:寒
+    char: 寒
+    grade: 3
+    radical: 宀
+    readings:
+      on:
+        - かん
+      kun:
+        - さむ.い
+    stroke_data: kanjivg:05bd2
+    strokes: 12
+    parts:
+      - 宀
+      - 冖
+      - 三
+      - 一
+      - 八
+      - 冫
+  - id: kanji:感
+    char: 感
+    grade: 3
+    radical: 心
+    readings:
+      on:
+        - かん
+      kun: []
+    stroke_data: kanjivg:0611f
+    strokes: 13
+    parts:
+      - 咸
+      - 戍
+      - 厂
+      - 戈
+      - 弋
+      - 一
+      - 口
+      - 丿
+      - 丶
+      - 心
+  - id: kanji:漢
+    char: 漢
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - かん
+      kun: []
+    stroke_data: kanjivg:06f22
+    strokes: 13
+    parts:
+      - 氵
+      - 艹
+      - 口
+      - 夫
+      - 大
+  - id: kanji:館
+    char: 館
+    grade: 3
+    radical: 飠
+    readings:
+      on:
+        - かん
+      kun:
+        - やかた
+        - たて
+    stroke_data: kanjivg:09928
+    strokes: 16
+    parts:
+      - 飠
+      - 官
+      - 宀
+      - 冖
+      - 口
+  - id: kanji:岸
+    char: 岸
+    grade: 3
+    radical: 山
+    readings:
+      on:
+        - がん
+      kun:
+        - きし
+    stroke_data: kanjivg:05cb8
+    strokes: 8
+    parts:
+      - 山
+      - 厂
+      - 干
+      - 十
+  - id: kanji:期
+    char: 期
+    grade: 3
+    radical: 月
+    readings:
+      on:
+        - き
+        - ご
+      kun: []
+    stroke_data: kanjivg:0671f
+    strokes: 12
+    parts:
+      - 其
+      - 甘
+      - 廿
+      - 十
+      - 八
+      - 月
+  - id: kanji:起
+    char: 起
+    grade: 3
+    radical: 走
+    readings:
+      on:
+        - き
+      kun:
+        - お.きる
+        - お.こる
+        - お.こす
+        - おこ.す
+        - た.つ
+    stroke_data: kanjivg:08d77
+    strokes: 10
+    parts:
+      - 走
+      - 土
+      - 龰
+      - 己
+  - id: kanji:客
+    char: 客
+    grade: 3
+    radical: 宀
+    readings:
+      on:
+        - きゃく
+        - かく
+      kun: []
+    stroke_data: kanjivg:05ba2
+    strokes: 9
+    parts:
+      - 宀
+      - 冖
+      - 各
+      - 夂
+      - 口
+  - id: kanji:宮
+    char: 宮
+    grade: 3
+    radical: 宀
+    readings:
+      on:
+        - きゅう
+        - ぐう
+        - く
+        - くう
+      kun:
+        - みや
+    stroke_data: kanjivg:05bae
+    strokes: 10
+    parts:
+      - 宀
+      - 冖
+      - 呂
+      - 口
+      - 丿
+  - id: kanji:急
+    char: 急
+    grade: 3
+    radical: 心
+    readings:
+      on:
+        - きゅう
+      kun:
+        - いそ.ぐ
+        - いそ.ぎ
+        - せ.く
+    stroke_data: kanjivg:06025
+    strokes: 9
+    parts:
+      - 𠂊
+      - ⺕
+      - 心
+  - id: kanji:球
+    char: 球
+    grade: 3
+    radical: 王
+    readings:
+      on:
+        - きゅう
+      kun:
+        - たま
+    stroke_data: kanjivg:07403
+    strokes: 11
+    parts:
+      - 王
+      - 求
+      - 氺
+      - 丶
+  - id: kanji:究
+    char: 究
+    grade: 3
+    radical: 穴
+    readings:
+      on:
+        - きゅう
+        - く
+      kun:
+        - きわ.める
+    stroke_data: kanjivg:07a76
+    strokes: 7
+    parts:
+      - 穴
+      - 宀
+      - 冖
+      - 八
+      - 九
+      - 乙
+  - id: kanji:級
+    char: 級
+    grade: 3
+    radical: 糸
+    readings:
+      on:
+        - きゅう
+      kun: []
+    stroke_data: kanjivg:07d1a
+    strokes: 9
+    parts:
+      - 糸
+      - 及
+      - 丿
+      - 又
+  - id: kanji:去
+    char: 去
+    grade: 3
+    radical: 土
+    readings:
+      on:
+        - きょ
+        - こ
+      kun:
+        - さ.る
+        - -さ.る
+    stroke_data: kanjivg:053bb
+    strokes: 5
+    parts:
+      - 土
+      - 厶
+  - id: kanji:橋
+    char: 橋
+    grade: 3
+    radical: 木
+    readings:
+      on:
+        - きょう
+      kun:
+        - はし
+    stroke_data: kanjivg:06a4b
+    strokes: 16
+    parts:
+      - 木
+      - 喬
+      - 呑
+      - 夭
+      - 丿
+      - 大
+      - 口
+      - 冋
+      - 冂
+  - id: kanji:業
+    char: 業
+    grade: 3
+    radical: 木
+    readings:
+      on:
+        - ぎょう
+        - ごう
+      kun:
+        - わざ
+    stroke_data: kanjivg:0696d
+    strokes: 13
+    parts:
+      - 业
+      - 丶
+      - 羊
+      - 木
+  - id: kanji:局
+    char: 局
+    grade: 3
+    radical: 尸
+    readings:
+      on:
+        - きょく
+      kun:
+        - つぼね
+    stroke_data: kanjivg:05c40
+    strokes: 7
+    parts:
+      - 尸
+      - 句
+      - 勹
+      - 丿
+      - 口
+  - id: kanji:曲
+    char: 曲
+    grade: 3
+    radical: 日
+    readings:
+      on:
+        - きょく
+      kun:
+        - ま.がる
+        - ま.げる
+        - くま
+    stroke_data: kanjivg:066f2
+    strokes: 6
+    parts:
+      - 日
+      - 廾
+      - 丨
+  - id: kanji:銀
+    char: 銀
+    grade: 3
+    radical: 金
+    readings:
+      on:
+        - ぎん
+      kun:
+        - しろがね
+    stroke_data: kanjivg:09280
+    strokes: 14
+    parts:
+      - 金
+      - 艮
+  - id: kanji:区
+    char: 区
+    grade: 3
+    radical: 匸
+    readings:
+      on:
+        - く
+        - おう
+        - こう
+      kun: []
+    stroke_data: kanjivg:0533a
+    strokes: 4
+    parts:
+      - 匸
+      - 乂
+      - 丿
+  - id: kanji:苦
+    char: 苦
+    grade: 3
+    radical: 艹
+    readings:
+      on:
+        - く
+      kun:
+        - くる.しい
+        - -ぐる.しい
+        - くる.しむ
+        - くる.しめる
+        - にが.い
+        - にが.る
+    stroke_data: kanjivg:082e6
+    strokes: 8
+    parts:
+      - 艹
+      - 古
+      - 十
+      - 口
+  - id: kanji:具
+    char: 具
+    grade: 3
+    radical: 目
+    readings:
+      on:
+        - ぐ
+      kun:
+        - そな.える
+        - つぶさ.に
+    stroke_data: kanjivg:05177
+    strokes: 8
+    parts:
+      - 目
+      - 八
+  - id: kanji:君
+    char: 君
+    grade: 3
+    radical: 口
+    readings:
+      on:
+        - くん
+      kun:
+        - きみ
+        - -ぎみ
+    stroke_data: kanjivg:0541b
+    strokes: 7
+    parts:
+      - 尹
+      - ⺕
+      - 尸
+      - 丿
+      - 口
+  - id: kanji:係
+    char: 係
+    grade: 3
+    radical: 亻
+    readings:
+      on:
+        - けい
+      kun:
+        - かか.る
+        - かかり
+        - -がかり
+        - かか.わる
+    stroke_data: kanjivg:04fc2
+    strokes: 9
+    parts:
+      - 亻
+      - 系
+      - 丿
+      - 糸
+  - id: kanji:軽
+    char: 軽
+    grade: 3
+    radical: 車
+    readings:
+      on:
+        - けい
+        - きょう
+        - きん
+      kun:
+        - かる.い
+        - かろ.やか
+        - かろ.んじる
+    stroke_data: kanjivg:08efd
+    strokes: 12
+    parts:
+      - 車
+      - 圣
+      - 又
+      - 土
+  - id: kanji:決
+    char: 決
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - けつ
+      kun:
+        - き.める
+        - -ぎ.め
+        - き.まる
+        - さ.く
+    stroke_data: kanjivg:06c7a
+    strokes: 7
+    parts:
+      - 氵
+      - 夬
+      - 大
+      - 人
+  - id: kanji:血
+    char: 血
+    grade: 3
+    radical: 血
+    readings:
+      on:
+        - けつ
+      kun:
+        - ち
+    stroke_data: kanjivg:08840
+    strokes: 6
+    parts:
+      - 皿
+  - id: kanji:県
+    char: 県
+    grade: 3
+    radical: 目
+    readings:
+      on:
+        - けん
+      kun:
+        - か.ける
+    stroke_data: kanjivg:0770c
+    strokes: 9
+    parts:
+      - 目
+      - 小
+  - id: kanji:研
+    char: 研
+    grade: 3
+    radical: 石
+    readings:
+      on:
+        - けん
+      kun:
+        - と.ぐ
+    stroke_data: kanjivg:07814
+    strokes: 9
+    parts:
+      - 石
+      - 口
+      - 开
+      - 干
+      - 十
+  - id: kanji:庫
+    char: 庫
+    grade: 3
+    radical: 广
+    readings:
+      on:
+        - こ
+        - く
+      kun:
+        - くら
+    stroke_data: kanjivg:05eab
+    strokes: 10
+    parts:
+      - 广
+      - 厂
+      - 車
+  - id: kanji:湖
+    char: 湖
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - こ
+      kun:
+        - みずうみ
+    stroke_data: kanjivg:06e56
+    strokes: 12
+    parts:
+      - 氵
+      - 胡
+      - 古
+      - 十
+      - 口
+      - 月
+  - id: kanji:向
+    char: 向
+    grade: 3
+    radical: 丨
+    readings:
+      on:
+        - こう
+      kun:
+        - む.く
+        - む.い
+        - -む.き
+        - む.ける
+        - -む.け
+        - む.かう
+        - む.かい
+        - む.こう
+        - む.こう-
+        - むこ
+        - むか.い
+    stroke_data: kanjivg:05411
+    strokes: 6
+    parts:
+      - 丿
+      - 冂
+      - 丨
+      - 口
+  - id: kanji:幸
+    char: 幸
+    grade: 3
+    radical: 土
+    readings:
+      on:
+        - こう
+      kun:
+        - さいわ.い
+        - さち
+        - しあわ.せ
+    stroke_data: kanjivg:05e78
+    strokes: 8
+    parts:
+      - 土
+      - 𢆉
+      - 䒑
+      - 干
+      - 十
+  - id: kanji:港
+    char: 港
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - こう
+      kun:
+        - みなと
+    stroke_data: kanjivg:06e2f
+    strokes: 12
+    parts:
+      - 氵
+      - 巷
+      - 共
+      - 八
+      - 己
+  - id: kanji:号
+    char: 号
+    grade: 3
+    radical: 口
+    readings:
+      on:
+        - ごう
+      kun:
+        - さけ.ぶ
+        - よびな
+    stroke_data: kanjivg:053f7
+    strokes: 5
+    parts:
+      - 口
+      - 一
+  - id: kanji:根
+    char: 根
+    grade: 3
+    radical: 木
+    readings:
+      on:
+        - こん
+      kun:
+        - ね
+        - -ね
+    stroke_data: kanjivg:06839
+    strokes: 10
+    parts:
+      - 木
+      - 艮
+  - id: kanji:祭
+    char: 祭
+    grade: 3
+    radical: 示
+    readings:
+      on:
+        - さい
+      kun:
+        - まつ.る
+        - まつ.り
+        - まつり
+    stroke_data: kanjivg:0796d
+    strokes: 11
+    parts:
+      - 月
+      - 示
+  - id: kanji:仕
+    char: 仕
+    grade: 3
+    radical: 亻
+    readings:
+      on:
+        - し
+        - じ
+      kun:
+        - つか.える
+    stroke_data: kanjivg:04ed5
+    strokes: 5
+    parts:
+      - 亻
+      - 士
+  - id: kanji:使
+    char: 使
+    grade: 3
+    radical: 亻
+    readings:
+      on:
+        - し
+      kun:
+        - つか.う
+        - つか.い
+        - -つか.い
+        - -づか.い
+    stroke_data: kanjivg:04f7f
+    strokes: 8
+    parts:
+      - 亻
+      - 吏
+      - 丈
+      - 一
+      - 口
+      - 乂
+      - 丿
+  - id: kanji:始
+    char: 始
+    grade: 3
+    radical: 女
+    readings:
+      on:
+        - し
+      kun:
+        - はじ.める
+        - -はじ.める
+        - はじ.まる
+    stroke_data: kanjivg:059cb
+    strokes: 8
+    parts:
+      - 女
+      - 台
+      - 厶
+      - 口
+  - id: kanji:指
+    char: 指
+    grade: 3
+    radical: 扌
+    readings:
+      on:
+        - し
+      kun:
+        - ゆび
+        - さ.す
+        - -さ.し
+    stroke_data: kanjivg:06307
+    strokes: 9
+    parts:
+      - 扌
+      - 旨
+      - 匕
+      - 日
+  - id: kanji:歯
+    char: 歯
+    grade: 3
+    radical: 歯
+    readings:
+      on:
+        - し
+      kun:
+        - よわい
+        - は
+        - よわ.い
+        - よわい.する
+    stroke_data: kanjivg:06b6f
+    strokes: 12
+    parts:
+      - 止
+      - 卜
+      - 米
+      - 凵
+  - id: kanji:死
+    char: 死
+    grade: 3
+    radical: 歹
+    readings:
+      on:
+        - し
+      kun:
+        - し.ぬ
+        - し.に-
+    stroke_data: kanjivg:06b7b
+    strokes: 6
+    parts:
+      - 歹
+      - 一
+      - 夕
+      - 匕
+  - id: kanji:詩
+    char: 詩
+    grade: 3
+    radical: 言
+    readings:
+      on:
+        - し
+      kun:
+        - うた
+    stroke_data: kanjivg:08a69
+    strokes: 13
+    parts:
+      - 言
+      - 口
+      - 寺
+      - 土
+      - 寸
+  - id: kanji:事
+    char: 事
+    grade: 3
+    radical: 亅
+    readings:
+      on:
+        - じ
+        - ず
+      kun:
+        - こと
+        - つか.う
+        - つか.える
+    stroke_data: kanjivg:04e8b
+    strokes: 8
+    parts:
+      - 口
+      - ⺕
+      - 亅
+  - id: kanji:持
+    char: 持
+    grade: 3
+    radical: 扌
+    readings:
+      on:
+        - じ
+      kun:
+        - も.つ
+        - -も.ち
+        - も.てる
+    stroke_data: kanjivg:06301
+    strokes: 9
+    parts:
+      - 扌
+      - 寺
+      - 土
+      - 寸
+  - id: kanji:次
+    char: 次
+    grade: 3
+    radical: 冫
+    readings:
+      on:
+        - じ
+        - し
+      kun:
+        - つ.ぐ
+        - つぎ
+    stroke_data: kanjivg:06b21
+    strokes: 6
+    parts:
+      - 冫
+      - 欠
+  - id: kanji:式
+    char: 式
+    grade: 3
+    radical: 弋
+    readings:
+      on:
+        - しき
+      kun: []
+    stroke_data: kanjivg:05f0f
+    strokes: 6
+    parts:
+      - 弋
+      - 工
+      - 丶
+  - id: kanji:実
+    char: 実
+    grade: 3
+    radical: 宀
+    readings:
+      on:
+        - じつ
+        - しつ
+      kun:
+        - み
+        - みの.る
+        - まこと
+        - みの
+        - みち.る
+    stroke_data: kanjivg:05b9f
+    strokes: 8
+    parts:
+      - 宀
+      - 冖
+      - 𡗗
+      - 三
+      - 一
+      - 人
+  - id: kanji:写
+    char: 写
+    grade: 3
+    radical: 冖
+    readings:
+      on:
+        - しゃ
+        - じゃ
+      kun:
+        - うつ.す
+        - うつ.る
+        - うつ-
+        - うつ.し
+    stroke_data: kanjivg:05199
+    strokes: 5
+    parts:
+      - 冖
+      - 与
+      - 一
+  - id: kanji:者
+    char: 者
+    grade: 3
+    radical: 耂
+    readings:
+      on:
+        - しゃ
+      kun:
+        - もの
+    stroke_data: kanjivg:08005
+    strokes: 8
+    parts:
+      - 耂
+      - 土
+      - 日
+  - id: kanji:主
+    char: 主
+    grade: 3
+    radical: 亠
+    readings:
+      on:
+        - しゅ
+        - す
+        - しゅう
+      kun:
+        - ぬし
+        - おも
+        - あるじ
+    stroke_data: kanjivg:04e3b
+    strokes: 5
+    parts:
+      - 亠
+      - 丶
+      - 王
+  - id: kanji:取
+    char: 取
+    grade: 3
+    radical: 耳
+    readings:
+      on:
+        - しゅ
+      kun:
+        - と.る
+        - と.り
+        - と.り-
+        - とり
+        - -ど.り
+    stroke_data: kanjivg:053d6
+    strokes: 8
+    parts:
+      - 耳
+      - 又
+  - id: kanji:守
+    char: 守
+    grade: 3
+    radical: 宀
+    readings:
+      on:
+        - しゅ
+        - す
+      kun:
+        - まも.る
+        - まも.り
+        - もり
+        - -もり
+        - かみ
+    stroke_data: kanjivg:05b88
+    strokes: 6
+    parts:
+      - 宀
+      - 冖
+      - 寸
+  - id: kanji:酒
+    char: 酒
+    grade: 3
+    radical: 氵
+    readings:
+      on:
+        - しゅ
+      kun:
+        - さけ
+        - さか-
+    stroke_data: kanjivg:09152
+    strokes: 10
+    parts:
+      - 氵
+      - 酉
+      - 西
+      - 一
+  - id: kanji:受
+    char: 受
+    grade: 3
+    radical: ⺤
+    readings:
+      on:
+        - じゅ
+      kun:
+        - う.ける
+        - -う.け
+        - う.かる
+    stroke_data: kanjivg:053d7
+    strokes: 8
+    parts:
+      - ⺤
+      - 冖
+      - 又
+  - id: kanji:州
+    char: 州
+    grade: 3
+    radical: 川
+    readings:
+      on:
+        - しゅう
+        - す
+      kun:
+        - す
+    stroke_data: kanjivg:05dde
+    strokes: 6
+    parts:
+      - 丶
+      - 川
+      - 丨
+  - id: kanji:拾
+    char: 拾
+    grade: 3
+    radical: 扌
+    readings:
+      on:
+        - しゅう
+        - じゅう
+      kun:
+        - ひろ.う
+    stroke_data: kanjivg:062fe
+    strokes: 9
+    parts:
+      - 扌
+      - 合
+      - 人
+      - 一
+      - 口
+  - id: kanji:終
+    char: 終
+    grade: 3
+    radical: 糸
+    readings:
+      on:
+        - しゅう
+      kun:
+        - お.わる
+        - -お.わる
+        - おわ.る
+        - お.える
+        - つい
+        - つい.に
+    stroke_data: kanjivg:07d42
+    strokes: 11
+    parts:
+      - 糸
+      - 冬
+      - 夂
+      - 冫
+  - id: kanji:習
+    char: 習
+    grade: 3
+    radical: 羽
+    readings:
+      on:
+        - しゅう
+        - じゅ
+      kun:
+        - なら.う
+        - なら.い
+    stroke_data: kanjivg:07fd2
+    strokes: 11
+    parts:
+      - 羽
+      - 白
+      - 日
+  - id: kanji:集
+    char: 集
+    grade: 3
+    radical: 隹
+    readings:
+      on:
+        - しゅう
+      kun:
+        - あつ.まる
+        - あつ.める
+        - つど.う
+    stroke_data: kanjivg:096c6
+    strokes: 12
+    parts:
+      - 隹
+      - 亻
+      - 木
+  - id: kanji:住
+    char: 住
+    grade: 3
+    radical: 亻
+    readings:
+      on:
+        - じゅう
+        - ぢゅう
+        - ちゅう
+      kun:
+        - す.む
+        - す.まう
+        - -ず.まい
+    stroke_data: kanjivg:04f4f
+    strokes: 7
+    parts:
+      - 亻
+      - 主
+      - 丶
+      - 王
+  - id: kanji:重
+    char: 重
+    grade: 3
+    radical: 丿
+    readings:
+      on:
+        - じゅう
+        - ちょう
+      kun:
+        - え
+        - おも.い
+        - おも.り
+        - おも.なう
+        - かさ.ねる
+        - かさ.なる
+        - おも
+    stroke_data: kanjivg:091cd
+    strokes: 9
+    parts:
+      - 千
+      - 丿
+      - 十
+      - 里
+  - id: kanji:宿
+    char: 宿
+    grade: 3
+    radical: 宀
+    readings:
+      on:
+        - しゅく
+      kun:
+        - やど
+        - やど.る
+        - やど.す
+    stroke_data: kanjivg:05bbf
+    strokes: 11
+    parts:
+      - 宀
+      - 冖
+      - 佰
+      - 亻
+      - 百
+      - 白
+      - 日
+  - id: kanji:所
+    char: 所
+    grade: 3
+    radical: 戸
+    readings:
+      on:
+        - しょ
+      kun:
+        - ところ
+        - -ところ
+        - どころ
+        - とこ
+    stroke_data: kanjivg:06240
+    strokes: 8
+    parts:
+      - 戸
+      - 斤
+  - id: kanji:暑
+    char: 暑
+    grade: 3
+    radical: 日
+    readings:
+      on:
+        - しょ
+      kun:
+        - あつ.い
+    stroke_data: kanjivg:06691
+    strokes: 12
+    parts:
+      - 日
+      - 者
+      - 耂
+      - 土
+  - id: kanji:助
+    char: 助
+    grade: 3
+    radical: 力
+    readings:
+      on:
+        - じょ
+      kun:
+        - たす.ける
+        - たす.かる
+        - す.ける
+        - すけ
+    stroke_data: kanjivg:052a9
+    strokes: 7
+    parts:
+      - 且
+      - 月
+      - 一
+      - 力
+  - id: kanji:勝
+    char: 勝
+    grade: 3
+    radical: 月
+    readings:
+      on:
+        - しょう
+      kun:
+        - か.つ
+        - -が.ち
+        - まさ.る
+        - すぐ.れる
+        - かつ
+    stroke_data: kanjivg:052dd
+    strokes: 12
+    parts:
+      - 月
+      - 劵
+      - 二
+      - 人
+      - 力
+  - id: kanji:商
+    char: 商
+    grade: 3
+    radical: 亠
+    readings:
+      on:
+        - しょう
+      kun:
+        - あきな.う
+    stroke_data: kanjivg:05546
+    strokes: 11
+    parts:
+      - 立
+      - 亠
+      - 冏
+      - 冂
+      - 儿
+      - 丿
+      - 口
+  - id: kanji:昭
+    char: 昭
+    grade: 3
+    radical: 日
+    readings:
+      on:
+        - しょう
+      kun: []
+    stroke_data: kanjivg:0662d
+    strokes: 9
+    parts:
+      - 日
+      - 召
+      - 刀
+      - 口
+  - id: kanji:消
+    char: 消
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - しょう
+      kun:
+        - き.える
+        - け.す
+    stroke_data: kanjivg:06d88
+    strokes: 10
+    parts:
+      - 氵
+      - 肖
+      - ⺌
+      - 月
+  - id: kanji:章
+    char: 章
+    grade: 3
+    radical: 音
+    readings:
+      on:
+        - しょう
+      kun: []
+    stroke_data: kanjivg:07ae0
+    strokes: 11
+    parts:
+      - 音
+      - 立
+      - 亠
+      - 早
+      - 日
+      - 十
+  - id: kanji:乗
+    char: 乗
+    grade: 3
+    radical: 丿
+    readings:
+      on:
+        - じょう
+        - しょう
+      kun:
+        - の.る
+        - -の.り
+        - の.せる
+    stroke_data: kanjivg:04e57
+    strokes: 9
+    parts:
+      - 千
+      - 丿
+      - 十
+      - 木
+  - id: kanji:植
+    char: 植
+    grade: 3
+    radical: 木
+    readings:
+      on:
+        - しょく
+      kun:
+        - う.える
+        - う.わる
+    stroke_data: kanjivg:0690d
+    strokes: 12
+    parts:
+      - 木
+      - 直
+      - 十
+      - 目
+  - id: kanji:深
+    char: 深
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - しん
+      kun:
+        - ふか.い
+        - -ぶか.い
+        - ふか.まる
+        - ふか.める
+        - み-
+    stroke_data: kanjivg:06df1
+    strokes: 11
+    parts:
+      - 氵
+      - 㓁
+      - 冖
+      - 儿
+      - 丿
+      - 木
+  - id: kanji:申
+    char: 申
+    grade: 3
+    radical: 日
+    readings:
+      on:
+        - しん
+      kun:
+        - もう.す
+        - もう.し-
+        - さる
+    stroke_data: kanjivg:07533
+    strokes: 5
+    parts:
+      - 日
+      - 丨
+  - id: kanji:真
+    char: 真
+    grade: 3
+    radical: 十
+    readings:
+      on:
+        - しん
+      kun:
+        - ま
+        - ま-
+        - まこと
+    stroke_data: kanjivg:0771f
+    strokes: 10
+    parts:
+      - 十
+      - 具
+      - 目
+      - 八
+  - id: kanji:神
+    char: 神
+    grade: 3
+    radical: 礻
+    readings:
+      on:
+        - しん
+        - じん
+      kun:
+        - かみ
+        - かん-
+        - こう-
+    stroke_data: kanjivg:0795e
+    strokes: 9
+    parts:
+      - 礻
+      - 申
+      - 日
+      - 丨
+  - id: kanji:身
+    char: 身
+    grade: 3
+    radical: 身
+    readings:
+      on:
+        - しん
+      kun:
+        - み
+    stroke_data: kanjivg:08eab
+    strokes: 7
+    parts: []
+  - id: kanji:進
+    char: 進
+    grade: 3
+    radical: ⻌
+    readings:
+      on:
+        - しん
+      kun:
+        - すす.む
+        - すす.める
+    stroke_data: kanjivg:09032
+    strokes: 11
+    parts:
+      - 隹
+      - 亻
+      - ⻌
+  - id: kanji:世
+    char: 世
+    grade: 3
+    radical: 一
+    readings:
+      on:
+        - せい
+        - せ
+        - そう
+      kun:
+        - よ
+    stroke_data: kanjivg:04e16
+    strokes: 5
+    parts:
+      - 廿
+      - 十
+      - 一
+      - 丨
+  - id: kanji:整
+    char: 整
+    grade: 3
+    radical: 攵
+    readings:
+      on:
+        - せい
+      kun:
+        - ととの.える
+        - ととの.う
+    stroke_data: kanjivg:06574
+    strokes: 16
+    parts:
+      - 敕
+      - 束
+      - 木
+      - 口
+      - 攵
+      - 𠂉
+      - 乂
+      - 丿
+      - 正
+      - 止
+      - 卜
+  - id: kanji:昔
+    char: 昔
+    grade: 3
+    radical: 日
+    readings:
+      on:
+        - せき
+        - しゃく
+      kun:
+        - むかし
+    stroke_data: kanjivg:06614
+    strokes: 8
+    parts:
+      - 廾
+      - 十
+      - 丿
+      - 日
+  - id: kanji:全
+    char: 全
+    grade: 3
+    radical: 人
+    readings:
+      on:
+        - ぜん
+      kun:
+        - まった.く
+        - すべ.て
+    stroke_data: kanjivg:05168
+    strokes: 6
+    parts:
+      - 人
+      - 王
+  - id: kanji:想
+    char: 想
+    grade: 3
+    radical: 心
+    readings:
+      on:
+        - そう
+        - そ
+      kun:
+        - おも.う
+    stroke_data: kanjivg:060f3
+    strokes: 13
+    parts:
+      - 相
+      - 木
+      - 目
+      - 心
+  - id: kanji:相
+    char: 相
+    grade: 3
+    radical: 木
+    readings:
+      on:
+        - そう
+        - しょう
+      kun:
+        - あい-
+    stroke_data: kanjivg:076f8
+    strokes: 9
+    parts:
+      - 木
+      - 目
+  - id: kanji:箱
+    char: 箱
+    grade: 3
+    radical: 竹
+    readings:
+      on:
+        - そう
+      kun:
+        - はこ
+    stroke_data: kanjivg:07bb1
+    strokes: 15
+    parts:
+      - 竹
+      - 相
+      - 木
+      - 目
+  - id: kanji:送
+    char: 送
+    grade: 3
+    radical: ⻌
+    readings:
+      on:
+        - そう
+      kun:
+        - おく.る
+    stroke_data: kanjivg:09001
+    strokes: 9
+    parts:
+      - 关
+      - 天
+      - 大
+      - ⻌
+  - id: kanji:息
+    char: 息
+    grade: 3
+    radical: 自
+    readings:
+      on:
+        - そく
+      kun:
+        - いき
+    stroke_data: kanjivg:0606f
+    strokes: 10
+    parts:
+      - 自
+      - 目
+      - 心
+  - id: kanji:速
+    char: 速
+    grade: 3
+    radical: ⻌
+    readings:
+      on:
+        - そく
+      kun:
+        - はや.い
+        - はや-
+        - はや.める
+        - すみ.やか
+    stroke_data: kanjivg:0901f
+    strokes: 10
+    parts:
+      - 束
+      - 木
+      - 口
+      - ⻌
+  - id: kanji:族
+    char: 族
+    grade: 3
+    radical: 方
+    readings:
+      on:
+        - ぞく
+      kun: []
+    stroke_data: kanjivg:065cf
+    strokes: 11
+    parts:
+      - 方
+      - 亠
+      - 𠂉
+      - 矢
+      - 天
+      - 大
+  - id: kanji:他
+    char: 他
+    grade: 3
+    radical: 亻
+    readings:
+      on:
+        - た
+      kun:
+        - ほか
+    stroke_data: kanjivg:04ed6
+    strokes: 5
+    parts:
+      - 亻
+      - 也
+      - 乙
+  - id: kanji:打
+    char: 打
+    grade: 3
+    radical: 扌
+    readings:
+      on:
+        - だ
+        - だーす
+      kun:
+        - う.つ
+        - う.ち-
+        - ぶ.つ
+    stroke_data: kanjivg:06253
+    strokes: 5
+    parts:
+      - 扌
+      - 丁
+      - 一
+      - 亅
+  - id: kanji:対
+    char: 対
+    grade: 3
+    radical: 文
+    readings:
+      on:
+        - たい
+        - つい
+      kun:
+        - あいて
+        - こた.える
+        - そろ.い
+        - つれあ.い
+        - なら.ぶ
+        - むか.う
+    stroke_data: kanjivg:05bfe
+    strokes: 7
+    parts:
+      - 文
+      - 亠
+      - 乂
+      - 寸
+  - id: kanji:待
+    char: 待
+    grade: 3
+    radical: 彳
+    readings:
+      on:
+        - たい
+      kun:
+        - ま.つ
+        - -ま.ち
+    stroke_data: kanjivg:05f85
+    strokes: 9
+    parts:
+      - 彳
+      - 亻
+      - 寺
+      - 土
+      - 寸
+  - id: kanji:代
+    char: 代
+    grade: 3
+    radical: 亻
+    readings:
+      on:
+        - だい
+        - たい
+      kun:
+        - か.わる
+        - かわ.る
+        - かわ.り
+        - か.わり
+        - -がわ.り
+        - -が.わり
+        - か.える
+        - よ
+        - しろ
+    stroke_data: kanjivg:04ee3
+    strokes: 5
+    parts:
+      - 亻
+      - 弋
+      - 丶
+  - id: kanji:第
+    char: 第
+    grade: 3
+    radical: 竹
+    readings:
+      on:
+        - だい
+        - てい
+      kun: []
+    stroke_data: kanjivg:07b2c
+    strokes: 11
+    parts:
+      - 竹
+      - 弔
+      - 弓
+      - 丨
+      - 丿
+  - id: kanji:題
+    char: 題
+    grade: 3
+    radical: 日
+    readings:
+      on:
+        - だい
+      kun: []
+    stroke_data: kanjivg:0984c
+    strokes: 18
+    parts:
+      - 是
+      - 日
+      - 疋
+      - 龰
+      - 卜
+      - 人
+      - 頁
+      - 貝
+      - 目
+      - 八
+  - id: kanji:炭
+    char: 炭
+    grade: 3
+    radical: 火
+    readings:
+      on:
+        - たん
+      kun:
+        - すみ
+    stroke_data: kanjivg:070ad
+    strokes: 9
+    parts:
+      - 山
+      - 灰
+      - 厂
+      - 火
+  - id: kanji:短
+    char: 短
+    grade: 3
+    radical: 矢
+    readings:
+      on:
+        - たん
+      kun:
+        - みじか.い
+    stroke_data: kanjivg:077ed
+    strokes: 12
+    parts:
+      - 矢
+      - 天
+      - 大
+      - 豆
+      - 口
+  - id: kanji:談
+    char: 談
+    grade: 3
+    radical: 言
+    readings:
+      on:
+        - だん
+      kun: []
+    stroke_data: kanjivg:08ac7
+    strokes: 15
+    parts:
+      - 言
+      - 口
+      - 炎
+      - 火
+  - id: kanji:着
+    char: 着
+    grade: 3
+    radical: 羊
+    readings:
+      on:
+        - ちゃく
+        - じゃく
+      kun:
+        - き.る
+        - き.せる
+        - つ.く
+        - つ.ける
+    stroke_data: kanjivg:07740
+    strokes: 12
+    parts:
+      - 羊
+      - 丿
+      - 目
+  - id: kanji:柱
+    char: 柱
+    grade: 3
+    radical: 木
+    readings:
+      on:
+        - ちゅう
+      kun:
+        - はしら
+    stroke_data: kanjivg:067f1
+    strokes: 9
+    parts:
+      - 木
+      - 主
+      - 丶
+      - 王
+  - id: kanji:注
+    char: 注
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - ちゅう
+      kun:
+        - そそ.ぐ
+        - さ.す
+        - つ.ぐ
+    stroke_data: kanjivg:06ce8
+    strokes: 8
+    parts:
+      - 氵
+      - 主
+      - 丶
+      - 王
+  - id: kanji:丁
+    char: 丁
+    grade: 3
+    radical: 一
+    readings:
+      on:
+        - ちょう
+        - てい
+        - ちん
+        - とう
+        - ち
+      kun:
+        - ひのと
+    stroke_data: kanjivg:04e01
+    strokes: 2
+    parts:
+      - 一
+      - 亅
+  - id: kanji:帳
+    char: 帳
+    grade: 3
+    radical: 巾
+    readings:
+      on:
+        - ちょう
+      kun:
+        - とばり
+    stroke_data: kanjivg:05e33
+    strokes: 11
+    parts:
+      - 巾
+      - 長
+  - id: kanji:調
+    char: 調
+    grade: 3
+    radical: 言
+    readings:
+      on:
+        - ちょう
+      kun:
+        - しら.べる
+        - しら.べ
+        - ととの.う
+        - ととの.える
+    stroke_data: kanjivg:08abf
+    strokes: 15
+    parts:
+      - 言
+      - 口
+      - 周
+      - 冂
+      - 吉
+      - 士
+  - id: kanji:追
+    char: 追
+    grade: 3
+    radical: ⻌
+    readings:
+      on:
+        - つい
+      kun:
+        - お.う
+    stroke_data: kanjivg:08ffd
+    strokes: 9
+    parts:
+      - 𠂤
+      - 丿
+      - ⻌
+  - id: kanji:定
+    char: 定
+    grade: 3
+    radical: 宀
+    readings:
+      on:
+        - てい
+        - じょう
+      kun:
+        - さだ.める
+        - さだ.まる
+        - さだ.か
+    stroke_data: kanjivg:05b9a
+    strokes: 8
+    parts:
+      - 宀
+      - 冖
+      - 疋
+      - 龰
+      - 卜
+      - 人
+  - id: kanji:庭
+    char: 庭
+    grade: 3
+    radical: 广
+    readings:
+      on:
+        - てい
+      kun:
+        - にわ
+    stroke_data: kanjivg:05ead
+    strokes: 10
+    parts:
+      - 广
+      - 厂
+      - 廷
+      - 壬
+      - 丿
+      - 士
+      - 廴
+  - id: kanji:笛
+    char: 笛
+    grade: 3
+    radical: 竹
+    readings:
+      on:
+        - てき
+      kun:
+        - ふえ
+    stroke_data: kanjivg:07b1b
+    strokes: 11
+    parts:
+      - 竹
+      - 由
+  - id: kanji:鉄
+    char: 鉄
+    grade: 3
+    radical: 金
+    readings:
+      on:
+        - てつ
+      kun:
+        - くろがね
+    stroke_data: kanjivg:09244
+    strokes: 13
+    parts:
+      - 金
+      - 失
+      - 丿
+      - 夫
+      - 大
+  - id: kanji:転
+    char: 転
+    grade: 3
+    radical: 車
+    readings:
+      on:
+        - てん
+      kun:
+        - ころ.がる
+        - ころ.げる
+        - ころ.がす
+        - ころ.ぶ
+        - まろ.ぶ
+        - うたた
+        - うつ.る
+        - くる.めく
+    stroke_data: kanjivg:08ee2
+    strokes: 11
+    parts:
+      - 車
+      - 云
+      - 二
+      - 厶
+  - id: kanji:都
+    char: 都
+    grade: 3
+    radical: ⻏
+    readings:
+      on:
+        - と
+        - つ
+      kun:
+        - みやこ
+    stroke_data: kanjivg:090fd
+    strokes: 11
+    parts:
+      - 者
+      - 耂
+      - 土
+      - 日
+      - ⻏
+  - id: kanji:度
+    char: 度
+    grade: 3
+    radical: 广
+    readings:
+      on:
+        - ど
+        - と
+        - たく
+      kun:
+        - たび
+        - -た.い
+    stroke_data: kanjivg:05ea6
+    strokes: 9
+    parts:
+      - 广
+      - 厂
+      - 廿
+      - 十
+      - 又
+  - id: kanji:島
+    char: 島
+    grade: 3
+    radical: 丿
+    readings:
+      on:
+        - とう
+      kun:
+        - しま
+    stroke_data: kanjivg:05cf6
+    strokes: 10
+    parts:
+      - 鳥
+      - 丿
+      - 山
+  - id: kanji:投
+    char: 投
+    grade: 3
+    radical: 扌
+    readings:
+      on:
+        - とう
+      kun:
+        - な.げる
+        - -な.げ
+    stroke_data: kanjivg:06295
+    strokes: 7
+    parts:
+      - 扌
+      - 殳
+      - 几
+      - 丿
+      - 又
+  - id: kanji:湯
+    char: 湯
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - とう
+      kun:
+        - ゆ
+    stroke_data: kanjivg:06e6f
+    strokes: 12
+    parts:
+      - 氵
+      - 昜
+      - 旦
+      - 日
+      - 一
+      - 勿
+      - 勹
+  - id: kanji:登
+    char: 登
+    grade: 3
+    radical: 癶
+    readings:
+      on:
+        - とう
+        - と
+        - どう
+        - しょう
+        - ちょう
+      kun:
+        - のぼ.る
+        - あ.がる
+    stroke_data: kanjivg:0767b
+    strokes: 12
+    parts:
+      - 癶
+      - 豆
+      - 口
+  - id: kanji:等
+    char: 等
+    grade: 3
+    radical: 竹
+    readings:
+      on:
+        - とう
+      kun:
+        - ひと.しい
+        - など
+        - -ら
+    stroke_data: kanjivg:07b49
+    strokes: 12
+    parts:
+      - 竹
+      - 寺
+      - 土
+      - 寸
+  - id: kanji:豆
+    char: 豆
+    grade: 3
+    radical: 豆
+    readings:
+      on:
+        - とう
+        - ず
+      kun:
+        - まめ
+        - まめ-
+    stroke_data: kanjivg:08c46
+    strokes: 7
+    parts:
+      - 口
+  - id: kanji:動
+    char: 動
+    grade: 3
+    radical: 力
+    readings:
+      on:
+        - どう
+      kun:
+        - うご.く
+        - うご.かす
+    stroke_data: kanjivg:052d5
+    strokes: 11
+    parts:
+      - 重
+      - 千
+      - 丿
+      - 十
+      - 里
+      - 力
+  - id: kanji:童
+    char: 童
+    grade: 3
+    radical: 立
+    readings:
+      on:
+        - どう
+      kun:
+        - わらべ
+    stroke_data: kanjivg:07ae5
+    strokes: 12
+    parts:
+      - 立
+      - 亠
+      - 里
+      - 日
+  - id: kanji:農
+    char: 農
+    grade: 3
+    radical: 辰
+    readings:
+      on:
+        - のう
+      kun: []
+    stroke_data: kanjivg:08fb2
+    strokes: 13
+    parts:
+      - 曲
+      - 日
+      - 廾
+      - 丿
+      - 十
+      - 辰
+      - 厂
+  - id: kanji:波
+    char: 波
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - は
+      kun:
+        - なみ
+    stroke_data: kanjivg:06ce2
+    strokes: 8
+    parts:
+      - 氵
+      - 皮
+  - id: kanji:配
+    char: 配
+    grade: 3
+    radical: 酉
+    readings:
+      on:
+        - はい
+      kun:
+        - くば.る
+    stroke_data: kanjivg:0914d
+    strokes: 10
+    parts:
+      - 酉
+      - 西
+      - 一
+      - 己
+  - id: kanji:倍
+    char: 倍
+    grade: 3
+    radical: 亻
+    readings:
+      on:
+        - ばい
+      kun: []
+    stroke_data: kanjivg:0500d
+    strokes: 10
+    parts:
+      - 亻
+      - 咅
+      - 立
+      - 亠
+      - 口
+  - id: kanji:畑
+    char: 畑
+    grade: 3
+    radical: 火
+    readings:
+      on: []
+      kun:
+        - はた
+        - はたけ
+        - -ばたけ
+    stroke_data: kanjivg:07551
+    strokes: 9
+    parts:
+      - 火
+      - 田
+  - id: kanji:発
+    char: 発
+    grade: 3
+    radical: 癶
+    readings:
+      on:
+        - はつ
+        - ほつ
+      kun:
+        - た.つ
+        - あば.く
+        - おこ.る
+        - つか.わす
+        - はな.つ
+    stroke_data: kanjivg:0767a
+    strokes: 9
+    parts:
+      - 癶
+      - 二
+      - 儿
+      - 丿
+  - id: kanji:反
+    char: 反
+    grade: 3
+    radical: 厂
+    readings:
+      on:
+        - はん
+        - ほん
+        - たん
+        - ほ
+      kun:
+        - そ.る
+        - そ.らす
+        - かえ.す
+        - かえ.る
+        - -かえ.る
+    stroke_data: kanjivg:053cd
+    strokes: 4
+    parts:
+      - 厂
+      - 又
+  - id: kanji:坂
+    char: 坂
+    grade: 3
+    radical: 土
+    readings:
+      on:
+        - はん
+      kun:
+        - さか
+    stroke_data: kanjivg:05742
+    strokes: 7
+    parts:
+      - 土
+      - 反
+      - 厂
+      - 又
+  - id: kanji:板
+    char: 板
+    grade: 3
+    radical: 木
+    readings:
+      on:
+        - はん
+        - ばん
+      kun:
+        - いた
+    stroke_data: kanjivg:0677f
+    strokes: 8
+    parts:
+      - 木
+      - 反
+      - 厂
+      - 又
+  - id: kanji:悲
+    char: 悲
+    grade: 3
+    radical: 非
+    readings:
+      on:
+        - ひ
+      kun:
+        - かな.しい
+        - かな.しむ
+    stroke_data: kanjivg:060b2
+    strokes: 12
+    parts:
+      - 非
+      - 心
+  - id: kanji:皮
+    char: 皮
+    grade: 3
+    radical: 皮
+    readings:
+      on:
+        - ひ
+      kun:
+        - かわ
+    stroke_data: kanjivg:076ae
+    strokes: 5
+    parts: []
+  - id: kanji:美
+    char: 美
+    grade: 3
+    radical: ⺷
+    readings:
+      on:
+        - び
+        - み
+      kun:
+        - うつく.しい
+    stroke_data: kanjivg:07f8e
+    strokes: 9
+    parts:
+      - ⺷
+      - 大
+  - id: kanji:鼻
+    char: 鼻
+    grade: 3
+    radical: 鼻
+    readings:
+      on:
+        - び
+      kun:
+        - はな
+    stroke_data: kanjivg:09f3b
+    strokes: 14
+    parts:
+      - 自
+      - 目
+      - 畀
+      - 田
+      - 廾
+      - 十
+      - 丿
+  - id: kanji:筆
+    char: 筆
+    grade: 3
+    radical: 竹
+    readings:
+      on:
+        - ひつ
+      kun:
+        - ふで
+    stroke_data: kanjivg:07b46
+    strokes: 12
+    parts:
+      - 竹
+      - 聿
+      - ⺕
+      - 丨
+  - id: kanji:氷
+    char: 氷
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - ひょう
+      kun:
+        - こおり
+        - ひ
+        - こお.る
+    stroke_data: kanjivg:06c37
+    strokes: 5
+    parts:
+      - 水
+      - 丶
+  - id: kanji:表
+    char: 表
+    grade: 3
+    radical: 丨
+    readings:
+      on:
+        - ひょう
+      kun:
+        - おもて
+        - -おもて
+        - あらわ.す
+        - あらわ.れる
+        - あら.わす
+    stroke_data: kanjivg:08868
+    strokes: 8
+    parts:
+      - 二
+      - 丨
+      - 衣
+      - 亠
+  - id: kanji:病
+    char: 病
+    grade: 3
+    radical: 疒
+    readings:
+      on:
+        - びょう
+        - へい
+      kun:
+        - や.む
+        - -や.み
+        - やまい
+    stroke_data: kanjivg:075c5
+    strokes: 10
+    parts:
+      - 疒
+      - 丙
+      - 一
+      - 内
+      - 冂
+      - 人
+  - id: kanji:秒
+    char: 秒
+    grade: 3
+    radical: 禾
+    readings:
+      on:
+        - びょう
+      kun: []
+    stroke_data: kanjivg:079d2
+    strokes: 9
+    parts:
+      - 禾
+      - 丿
+      - 木
+      - 少
+      - 小
+  - id: kanji:品
+    char: 品
+    grade: 3
+    radical: 口
+    readings:
+      on:
+        - ひん
+        - ほん
+      kun:
+        - しな
+    stroke_data: kanjivg:054c1
+    strokes: 9
+    parts:
+      - 口
+  - id: kanji:負
+    char: 負
+    grade: 3
+    radical: 貝
+    readings:
+      on:
+        - ふ
+      kun:
+        - ま.ける
+        - ま.かす
+        - お.う
+    stroke_data: kanjivg:08ca0
+    strokes: 9
+    parts:
+      - 𠂊
+      - 貝
+      - 目
+      - 八
+  - id: kanji:部
+    char: 部
+    grade: 3
+    radical: ⻏
+    readings:
+      on:
+        - ぶ
+      kun:
+        - -べ
+    stroke_data: kanjivg:090e8
+    strokes: 11
+    parts:
+      - 咅
+      - 立
+      - 亠
+      - 口
+      - ⻏
+  - id: kanji:服
+    char: 服
+    grade: 3
+    radical: 月
+    readings:
+      on:
+        - ふく
+      kun: []
+    stroke_data: kanjivg:0670d
+    strokes: 8
+    parts:
+      - 月
+      - 卩
+      - 又
+  - id: kanji:福
+    char: 福
+    grade: 3
+    radical: 礻
+    readings:
+      on:
+        - ふく
+      kun: []
+    stroke_data: kanjivg:0798f
+    strokes: 13
+    parts:
+      - 礻
+      - 畐
+      - 一
+      - 口
+      - 田
+  - id: kanji:物
+    char: 物
+    grade: 3
+    radical: 牛
+    readings:
+      on:
+        - ぶつ
+        - もつ
+      kun:
+        - もの
+        - もの-
+    stroke_data: kanjivg:07269
+    strokes: 8
+    parts:
+      - 牛
+      - 勿
+      - 勹
+  - id: kanji:平
+    char: 平
+    grade: 3
+    radical: 干
+    readings:
+      on:
+        - へい
+        - びょう
+        - ひょう
+      kun:
+        - たい.ら
+        - たい.らげる
+        - ひら
+    stroke_data: kanjivg:05e73
+    strokes: 5
+    parts:
+      - 干
+      - 一
+      - 十
+  - id: kanji:皿
+    char: 皿
+    grade: 3
+    radical: 皿
+    readings:
+      on:
+        - べい
+      kun:
+        - さら
+    stroke_data: kanjivg:076bf
+    strokes: 5
+    parts: []
+  - id: kanji:返
+    char: 返
+    grade: 3
+    radical: ⻌
+    readings:
+      on:
+        - へん
+      kun:
+        - かえ.す
+        - -かえ.す
+        - かえ.る
+        - -かえ.る
+    stroke_data: kanjivg:08fd4
+    strokes: 7
+    parts:
+      - 反
+      - 厂
+      - 又
+      - ⻌
+  - id: kanji:勉
+    char: 勉
+    grade: 3
+    radical: 丿
+    readings:
+      on:
+        - べん
+      kun:
+        - つと.める
+    stroke_data: kanjivg:052c9
+    strokes: 10
+    parts:
+      - 免
+      - 𠂊
+      - 儿
+      - 丿
+      - 力
+  - id: kanji:放
+    char: 放
+    grade: 3
+    radical: 方
+    readings:
+      on:
+        - ほう
+      kun:
+        - はな.す
+        - -っぱな.し
+        - はな.つ
+        - はな.れる
+        - こ.く
+        - ほう.る
+    stroke_data: kanjivg:0653e
+    strokes: 8
+    parts:
+      - 方
+      - 亠
+      - 攵
+      - 𠂉
+      - 乂
+      - 丿
+  - id: kanji:味
+    char: 味
+    grade: 3
+    radical: 口
+    readings:
+      on:
+        - み
+      kun:
+        - あじ
+        - あじ.わう
+    stroke_data: kanjivg:05473
+    strokes: 8
+    parts:
+      - 口
+      - 未
+      - 木
+  - id: kanji:命
+    char: 命
+    grade: 3
+    radical: 人
+    readings:
+      on:
+        - めい
+        - みょう
+      kun:
+        - いのち
+    stroke_data: kanjivg:0547d
+    strokes: 8
+    parts:
+      - 人
+      - 一
+      - 口
+      - 卩
+  - id: kanji:面
+    char: 面
+    grade: 3
+    radical: 面
+    readings:
+      on:
+        - めん
+        - べん
+      kun:
+        - おも
+        - おもて
+        - つら
+    stroke_data: kanjivg:09762
+    strokes: 9
+    parts: []
+  - id: kanji:問
+    char: 問
+    grade: 3
+    radical: 門
+    readings:
+      on:
+        - もん
+      kun:
+        - と.う
+        - と.い
+        - とん
+    stroke_data: kanjivg:0554f
+    strokes: 11
+    parts:
+      - 門
+      - 口
+  - id: kanji:役
+    char: 役
+    grade: 3
+    radical: 彳
+    readings:
+      on:
+        - やく
+        - えき
+      kun: []
+    stroke_data: kanjivg:05f79
+    strokes: 7
+    parts:
+      - 彳
+      - 亻
+      - 殳
+      - 几
+      - 丿
+      - 又
+  - id: kanji:薬
+    char: 薬
+    grade: 3
+    radical: 艹
+    readings:
+      on:
+        - やく
+      kun:
+        - くすり
+    stroke_data: kanjivg:085ac
+    strokes: 16
+    parts:
+      - 艹
+      - 楽
+      - 白
+      - 日
+      - 冫
+      - 木
+  - id: kanji:油
+    char: 油
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - ゆ
+        - ゆう
+      kun:
+        - あぶら
+    stroke_data: kanjivg:06cb9
+    strokes: 8
+    parts:
+      - 氵
+      - 由
+      - 日
+      - 丨
+  - id: kanji:由
+    char: 由
+    grade: 3
+    radical: 日
+    readings:
+      on:
+        - ゆ
+        - ゆう
+        - ゆい
+      kun:
+        - よし
+        - よ.る
+    stroke_data: kanjivg:07531
+    strokes: 5
+    parts:
+      - 日
+      - 丨
+  - id: kanji:有
+    char: 有
+    grade: 3
+    radical: 月
+    readings:
+      on:
+        - ゆう
+        - う
+      kun:
+        - あ.る
+    stroke_data: kanjivg:06709
+    strokes: 6
+    parts:
+      - 月
+  - id: kanji:遊
+    char: 遊
+    grade: 3
+    radical: ⻌
+    readings:
+      on:
+        - ゆう
+        - ゆ
+      kun:
+        - あそ.ぶ
+        - あそ.ばす
+    stroke_data: kanjivg:0904a
+    strokes: 12
+    parts:
+      - 斿
+      - 方
+      - 亠
+      - 𠂉
+      - 子
+      - ⻌
+  - id: kanji:予
+    char: 予
+    grade: 3
+    radical: 亅
+    readings:
+      on:
+        - よ
+        - しゃ
+      kun:
+        - あらかじ.め
+    stroke_data: kanjivg:04e88
+    strokes: 4
+    parts:
+      - マ
+      - 了
+      - 亅
+  - id: kanji:様
+    char: 様
+    grade: 3
+    radical: 木
+    readings:
+      on:
+        - よう
+        - しょう
+      kun:
+        - さま
+        - さん
+    stroke_data: kanjivg:069d8
+    strokes: 14
+    parts:
+      - 木
+      - 羊
+      - 䒑
+      - 氺
+  - id: kanji:洋
+    char: 洋
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - よう
+      kun: []
+    stroke_data: kanjivg:06d0b
+    strokes: 9
+    parts:
+      - 氵
+      - 羊
+      - 䒑
+  - id: kanji:羊
+    char: 羊
+    grade: 3
+    radical: 羊
+    readings:
+      on:
+        - よう
+      kun:
+        - ひつじ
+    stroke_data: kanjivg:07f8a
+    strokes: 6
+    parts:
+      - 䒑
+  - id: kanji:葉
+    char: 葉
+    grade: 3
+    radical: 艹
+    readings:
+      on:
+        - よう
+      kun:
+        - は
+    stroke_data: kanjivg:08449
+    strokes: 12
+    parts:
+      - 艹
+      - 枼
+      - 世
+      - 廿
+      - 十
+      - 一
+      - 木
+  - id: kanji:陽
+    char: 陽
+    grade: 3
+    radical: ⻖
+    readings:
+      on:
+        - よう
+      kun:
+        - ひ
+    stroke_data: kanjivg:0967d
+    strokes: 12
+    parts:
+      - ⻖
+      - 昜
+      - 旦
+      - 日
+      - 一
+      - 勿
+      - 勹
+  - id: kanji:落
+    char: 落
+    grade: 3
+    radical: 艹
+    readings:
+      on:
+        - らく
+      kun:
+        - お.ちる
+        - お.ち
+        - お.とす
+    stroke_data: kanjivg:0843d
+    strokes: 12
+    parts:
+      - 艹
+      - 洛
+      - 氵
+      - 各
+      - 夂
+      - 口
+  - id: kanji:流
+    char: 流
+    grade: 3
+    radical: 水
+    readings:
+      on:
+        - りゅう
+        - る
+      kun:
+        - なが.れる
+        - なが.れ
+        - なが.す
+        - -なが.す
+    stroke_data: kanjivg:06d41
+    strokes: 10
+    parts:
+      - 氵
+      - 㐬
+      - 亠
+      - 厶
+      - 川
+  - id: kanji:旅
+    char: 旅
+    grade: 3
+    radical: 方
+    readings:
+      on:
+        - りょ
+      kun:
+        - たび
+    stroke_data: kanjivg:065c5
+    strokes: 10
+    parts:
+      - 方
+      - 亠
+      - 𠂉
+      - 亻
+  - id: kanji:両
+    char: 両
+    grade: 3
+    radical: 一
+    readings:
+      on:
+        - りょう
+      kun:
+        - てる
+        - ふたつ
+    stroke_data: kanjivg:04e21
+    strokes: 6
+    parts:
+      - 一
+      - 冂
+      - 山
+  - id: kanji:緑
+    char: 緑
+    grade: 3
+    radical: 糸
+    readings:
+      on:
+        - りょく
+        - ろく
+      kun:
+        - みどり
+    stroke_data: kanjivg:07dd1
+    strokes: 14
+    parts:
+      - 糸
+      - 彔
+      - ⺕
+      - 氺
+  - id: kanji:礼
+    char: 礼
+    grade: 3
+    radical: 礻
+    readings:
+      on:
+        - れい
+        - らい
+      kun: []
+    stroke_data: kanjivg:0793c
+    strokes: 5
+    parts:
+      - 礻
+      - 乙
+  - id: kanji:列
+    char: 列
+    grade: 3
+    radical: 歹
+    readings:
+      on:
+        - れつ
+        - れ
+      kun: []
+    stroke_data: kanjivg:05217
+    strokes: 6
+    parts:
+      - 歹
+      - 一
+      - 夕
+      - 刂
+  - id: kanji:練
+    char: 練
+    grade: 3
+    radical: 糸
+    readings:
+      on:
+        - れん
+      kun:
+        - ね.る
+        - ね.り
+    stroke_data: kanjivg:07df4
+    strokes: 14
+    parts:
+      - 糸
+      - 東
+      - 木
+      - 日
+  - id: kanji:路
+    char: 路
+    grade: 3
+    radical: 足
+    readings:
+      on:
+        - ろ
+        - る
+      kun:
+        - -じ
+        - みち
+    stroke_data: kanjivg:08def
+    strokes: 13
+    parts:
+      - 足
+      - 口
+      - 各
+      - 夂
+  - id: kanji:和
+    char: 和
+    grade: 3
+    radical: 禾
+    readings:
+      on:
+        - わ
+        - お
+        - か
+      kun:
+        - やわ.らぐ
+        - やわ.らげる
+        - なご.む
+        - なご.やか
+        - あ.える
+    stroke_data: kanjivg:0548c
+    strokes: 8
+    parts:
+      - 禾
+      - 丿
+      - 木
+      - 口
+items:
+  - id: g3-悪-learn
+    type: kanji.learn
+    skills:
+      - kanji:悪
+    prompt: ""
+    answer:
+      - 悪
+    reviewed: true
+  - id: g3-安-learn
+    type: kanji.learn
+    skills:
+      - kanji:安
+    prompt: ""
+    answer:
+      - 安
+    reviewed: true
+  - id: g3-暗-learn
+    type: kanji.learn
+    skills:
+      - kanji:暗
+    prompt: ""
+    answer:
+      - 暗
+    reviewed: true
+  - id: g3-医-learn
+    type: kanji.learn
+    skills:
+      - kanji:医
+    prompt: ""
+    answer:
+      - 医
+    reviewed: true
+  - id: g3-委-learn
+    type: kanji.learn
+    skills:
+      - kanji:委
+    prompt: ""
+    answer:
+      - 委
+    reviewed: true
+  - id: g3-意-learn
+    type: kanji.learn
+    skills:
+      - kanji:意
+    prompt: ""
+    answer:
+      - 意
+    reviewed: true
+  - id: g3-育-learn
+    type: kanji.learn
+    skills:
+      - kanji:育
+    prompt: ""
+    answer:
+      - 育
+    reviewed: true
+  - id: g3-員-learn
+    type: kanji.learn
+    skills:
+      - kanji:員
+    prompt: ""
+    answer:
+      - 員
+    reviewed: true
+  - id: g3-院-learn
+    type: kanji.learn
+    skills:
+      - kanji:院
+    prompt: ""
+    answer:
+      - 院
+    reviewed: true
+  - id: g3-飲-learn
+    type: kanji.learn
+    skills:
+      - kanji:飲
+    prompt: ""
+    answer:
+      - 飲
+    reviewed: true
+  - id: g3-運-learn
+    type: kanji.learn
+    skills:
+      - kanji:運
+    prompt: ""
+    answer:
+      - 運
+    reviewed: true
+  - id: g3-泳-learn
+    type: kanji.learn
+    skills:
+      - kanji:泳
+    prompt: ""
+    answer:
+      - 泳
+    reviewed: true
+  - id: g3-駅-learn
+    type: kanji.learn
+    skills:
+      - kanji:駅
+    prompt: ""
+    answer:
+      - 駅
+    reviewed: true
+  - id: g3-央-learn
+    type: kanji.learn
+    skills:
+      - kanji:央
+    prompt: ""
+    answer:
+      - 央
+    reviewed: true
+  - id: g3-横-learn
+    type: kanji.learn
+    skills:
+      - kanji:横
+    prompt: ""
+    answer:
+      - 横
+    reviewed: true
+  - id: g3-屋-learn
+    type: kanji.learn
+    skills:
+      - kanji:屋
+    prompt: ""
+    answer:
+      - 屋
+    reviewed: true
+  - id: g3-温-learn
+    type: kanji.learn
+    skills:
+      - kanji:温
+    prompt: ""
+    answer:
+      - 温
+    reviewed: true
+  - id: g3-化-learn
+    type: kanji.learn
+    skills:
+      - kanji:化
+    prompt: ""
+    answer:
+      - 化
+    reviewed: true
+  - id: g3-荷-learn
+    type: kanji.learn
+    skills:
+      - kanji:荷
+    prompt: ""
+    answer:
+      - 荷
+    reviewed: true
+  - id: g3-界-learn
+    type: kanji.learn
+    skills:
+      - kanji:界
+    prompt: ""
+    answer:
+      - 界
+    reviewed: true
+  - id: g3-開-learn
+    type: kanji.learn
+    skills:
+      - kanji:開
+    prompt: ""
+    answer:
+      - 開
+    reviewed: true
+  - id: g3-階-learn
+    type: kanji.learn
+    skills:
+      - kanji:階
+    prompt: ""
+    answer:
+      - 階
+    reviewed: true
+  - id: g3-寒-learn
+    type: kanji.learn
+    skills:
+      - kanji:寒
+    prompt: ""
+    answer:
+      - 寒
+    reviewed: true
+  - id: g3-感-learn
+    type: kanji.learn
+    skills:
+      - kanji:感
+    prompt: ""
+    answer:
+      - 感
+    reviewed: true
+  - id: g3-漢-learn
+    type: kanji.learn
+    skills:
+      - kanji:漢
+    prompt: ""
+    answer:
+      - 漢
+    reviewed: true
+  - id: g3-館-learn
+    type: kanji.learn
+    skills:
+      - kanji:館
+    prompt: ""
+    answer:
+      - 館
+    reviewed: true
+  - id: g3-岸-learn
+    type: kanji.learn
+    skills:
+      - kanji:岸
+    prompt: ""
+    answer:
+      - 岸
+    reviewed: true
+  - id: g3-期-learn
+    type: kanji.learn
+    skills:
+      - kanji:期
+    prompt: ""
+    answer:
+      - 期
+    reviewed: true
+  - id: g3-起-learn
+    type: kanji.learn
+    skills:
+      - kanji:起
+    prompt: ""
+    answer:
+      - 起
+    reviewed: true
+  - id: g3-客-learn
+    type: kanji.learn
+    skills:
+      - kanji:客
+    prompt: ""
+    answer:
+      - 客
+    reviewed: true
+  - id: g3-宮-learn
+    type: kanji.learn
+    skills:
+      - kanji:宮
+    prompt: ""
+    answer:
+      - 宮
+    reviewed: true
+  - id: g3-急-learn
+    type: kanji.learn
+    skills:
+      - kanji:急
+    prompt: ""
+    answer:
+      - 急
+    reviewed: true
+  - id: g3-球-learn
+    type: kanji.learn
+    skills:
+      - kanji:球
+    prompt: ""
+    answer:
+      - 球
+    reviewed: true
+  - id: g3-究-learn
+    type: kanji.learn
+    skills:
+      - kanji:究
+    prompt: ""
+    answer:
+      - 究
+    reviewed: true
+  - id: g3-級-learn
+    type: kanji.learn
+    skills:
+      - kanji:級
+    prompt: ""
+    answer:
+      - 級
+    reviewed: true
+  - id: g3-去-learn
+    type: kanji.learn
+    skills:
+      - kanji:去
+    prompt: ""
+    answer:
+      - 去
+    reviewed: true
+  - id: g3-橋-learn
+    type: kanji.learn
+    skills:
+      - kanji:橋
+    prompt: ""
+    answer:
+      - 橋
+    reviewed: true
+  - id: g3-業-learn
+    type: kanji.learn
+    skills:
+      - kanji:業
+    prompt: ""
+    answer:
+      - 業
+    reviewed: true
+  - id: g3-局-learn
+    type: kanji.learn
+    skills:
+      - kanji:局
+    prompt: ""
+    answer:
+      - 局
+    reviewed: true
+  - id: g3-曲-learn
+    type: kanji.learn
+    skills:
+      - kanji:曲
+    prompt: ""
+    answer:
+      - 曲
+    reviewed: true
+  - id: g3-銀-learn
+    type: kanji.learn
+    skills:
+      - kanji:銀
+    prompt: ""
+    answer:
+      - 銀
+    reviewed: true
+  - id: g3-区-learn
+    type: kanji.learn
+    skills:
+      - kanji:区
+    prompt: ""
+    answer:
+      - 区
+    reviewed: true
+  - id: g3-苦-learn
+    type: kanji.learn
+    skills:
+      - kanji:苦
+    prompt: ""
+    answer:
+      - 苦
+    reviewed: true
+  - id: g3-具-learn
+    type: kanji.learn
+    skills:
+      - kanji:具
+    prompt: ""
+    answer:
+      - 具
+    reviewed: true
+  - id: g3-君-learn
+    type: kanji.learn
+    skills:
+      - kanji:君
+    prompt: ""
+    answer:
+      - 君
+    reviewed: true
+  - id: g3-係-learn
+    type: kanji.learn
+    skills:
+      - kanji:係
+    prompt: ""
+    answer:
+      - 係
+    reviewed: true
+  - id: g3-軽-learn
+    type: kanji.learn
+    skills:
+      - kanji:軽
+    prompt: ""
+    answer:
+      - 軽
+    reviewed: true
+  - id: g3-決-learn
+    type: kanji.learn
+    skills:
+      - kanji:決
+    prompt: ""
+    answer:
+      - 決
+    reviewed: true
+  - id: g3-血-learn
+    type: kanji.learn
+    skills:
+      - kanji:血
+    prompt: ""
+    answer:
+      - 血
+    reviewed: true
+  - id: g3-県-learn
+    type: kanji.learn
+    skills:
+      - kanji:県
+    prompt: ""
+    answer:
+      - 県
+    reviewed: true
+  - id: g3-研-learn
+    type: kanji.learn
+    skills:
+      - kanji:研
+    prompt: ""
+    answer:
+      - 研
+    reviewed: true
+  - id: g3-庫-learn
+    type: kanji.learn
+    skills:
+      - kanji:庫
+    prompt: ""
+    answer:
+      - 庫
+    reviewed: true
+  - id: g3-湖-learn
+    type: kanji.learn
+    skills:
+      - kanji:湖
+    prompt: ""
+    answer:
+      - 湖
+    reviewed: true
+  - id: g3-向-learn
+    type: kanji.learn
+    skills:
+      - kanji:向
+    prompt: ""
+    answer:
+      - 向
+    reviewed: true
+  - id: g3-幸-learn
+    type: kanji.learn
+    skills:
+      - kanji:幸
+    prompt: ""
+    answer:
+      - 幸
+    reviewed: true
+  - id: g3-港-learn
+    type: kanji.learn
+    skills:
+      - kanji:港
+    prompt: ""
+    answer:
+      - 港
+    reviewed: true
+  - id: g3-号-learn
+    type: kanji.learn
+    skills:
+      - kanji:号
+    prompt: ""
+    answer:
+      - 号
+    reviewed: true
+  - id: g3-根-learn
+    type: kanji.learn
+    skills:
+      - kanji:根
+    prompt: ""
+    answer:
+      - 根
+    reviewed: true
+  - id: g3-祭-learn
+    type: kanji.learn
+    skills:
+      - kanji:祭
+    prompt: ""
+    answer:
+      - 祭
+    reviewed: true
+  - id: g3-仕-learn
+    type: kanji.learn
+    skills:
+      - kanji:仕
+    prompt: ""
+    answer:
+      - 仕
+    reviewed: true
+  - id: g3-使-learn
+    type: kanji.learn
+    skills:
+      - kanji:使
+    prompt: ""
+    answer:
+      - 使
+    reviewed: true
+  - id: g3-始-learn
+    type: kanji.learn
+    skills:
+      - kanji:始
+    prompt: ""
+    answer:
+      - 始
+    reviewed: true
+  - id: g3-指-learn
+    type: kanji.learn
+    skills:
+      - kanji:指
+    prompt: ""
+    answer:
+      - 指
+    reviewed: true
+  - id: g3-歯-learn
+    type: kanji.learn
+    skills:
+      - kanji:歯
+    prompt: ""
+    answer:
+      - 歯
+    reviewed: true
+  - id: g3-死-learn
+    type: kanji.learn
+    skills:
+      - kanji:死
+    prompt: ""
+    answer:
+      - 死
+    reviewed: true
+  - id: g3-詩-learn
+    type: kanji.learn
+    skills:
+      - kanji:詩
+    prompt: ""
+    answer:
+      - 詩
+    reviewed: true
+  - id: g3-事-learn
+    type: kanji.learn
+    skills:
+      - kanji:事
+    prompt: ""
+    answer:
+      - 事
+    reviewed: true
+  - id: g3-持-learn
+    type: kanji.learn
+    skills:
+      - kanji:持
+    prompt: ""
+    answer:
+      - 持
+    reviewed: true
+  - id: g3-次-learn
+    type: kanji.learn
+    skills:
+      - kanji:次
+    prompt: ""
+    answer:
+      - 次
+    reviewed: true
+  - id: g3-式-learn
+    type: kanji.learn
+    skills:
+      - kanji:式
+    prompt: ""
+    answer:
+      - 式
+    reviewed: true
+  - id: g3-実-learn
+    type: kanji.learn
+    skills:
+      - kanji:実
+    prompt: ""
+    answer:
+      - 実
+    reviewed: true
+  - id: g3-写-learn
+    type: kanji.learn
+    skills:
+      - kanji:写
+    prompt: ""
+    answer:
+      - 写
+    reviewed: true
+  - id: g3-者-learn
+    type: kanji.learn
+    skills:
+      - kanji:者
+    prompt: ""
+    answer:
+      - 者
+    reviewed: true
+  - id: g3-主-learn
+    type: kanji.learn
+    skills:
+      - kanji:主
+    prompt: ""
+    answer:
+      - 主
+    reviewed: true
+  - id: g3-取-learn
+    type: kanji.learn
+    skills:
+      - kanji:取
+    prompt: ""
+    answer:
+      - 取
+    reviewed: true
+  - id: g3-守-learn
+    type: kanji.learn
+    skills:
+      - kanji:守
+    prompt: ""
+    answer:
+      - 守
+    reviewed: true
+  - id: g3-酒-learn
+    type: kanji.learn
+    skills:
+      - kanji:酒
+    prompt: ""
+    answer:
+      - 酒
+    reviewed: true
+  - id: g3-受-learn
+    type: kanji.learn
+    skills:
+      - kanji:受
+    prompt: ""
+    answer:
+      - 受
+    reviewed: true
+  - id: g3-州-learn
+    type: kanji.learn
+    skills:
+      - kanji:州
+    prompt: ""
+    answer:
+      - 州
+    reviewed: true
+  - id: g3-拾-learn
+    type: kanji.learn
+    skills:
+      - kanji:拾
+    prompt: ""
+    answer:
+      - 拾
+    reviewed: true
+  - id: g3-終-learn
+    type: kanji.learn
+    skills:
+      - kanji:終
+    prompt: ""
+    answer:
+      - 終
+    reviewed: true
+  - id: g3-習-learn
+    type: kanji.learn
+    skills:
+      - kanji:習
+    prompt: ""
+    answer:
+      - 習
+    reviewed: true
+  - id: g3-集-learn
+    type: kanji.learn
+    skills:
+      - kanji:集
+    prompt: ""
+    answer:
+      - 集
+    reviewed: true
+  - id: g3-住-learn
+    type: kanji.learn
+    skills:
+      - kanji:住
+    prompt: ""
+    answer:
+      - 住
+    reviewed: true
+  - id: g3-重-learn
+    type: kanji.learn
+    skills:
+      - kanji:重
+    prompt: ""
+    answer:
+      - 重
+    reviewed: true
+  - id: g3-宿-learn
+    type: kanji.learn
+    skills:
+      - kanji:宿
+    prompt: ""
+    answer:
+      - 宿
+    reviewed: true
+  - id: g3-所-learn
+    type: kanji.learn
+    skills:
+      - kanji:所
+    prompt: ""
+    answer:
+      - 所
+    reviewed: true
+  - id: g3-暑-learn
+    type: kanji.learn
+    skills:
+      - kanji:暑
+    prompt: ""
+    answer:
+      - 暑
+    reviewed: true
+  - id: g3-助-learn
+    type: kanji.learn
+    skills:
+      - kanji:助
+    prompt: ""
+    answer:
+      - 助
+    reviewed: true
+  - id: g3-勝-learn
+    type: kanji.learn
+    skills:
+      - kanji:勝
+    prompt: ""
+    answer:
+      - 勝
+    reviewed: true
+  - id: g3-商-learn
+    type: kanji.learn
+    skills:
+      - kanji:商
+    prompt: ""
+    answer:
+      - 商
+    reviewed: true
+  - id: g3-昭-learn
+    type: kanji.learn
+    skills:
+      - kanji:昭
+    prompt: ""
+    answer:
+      - 昭
+    reviewed: true
+  - id: g3-消-learn
+    type: kanji.learn
+    skills:
+      - kanji:消
+    prompt: ""
+    answer:
+      - 消
+    reviewed: true
+  - id: g3-章-learn
+    type: kanji.learn
+    skills:
+      - kanji:章
+    prompt: ""
+    answer:
+      - 章
+    reviewed: true
+  - id: g3-乗-learn
+    type: kanji.learn
+    skills:
+      - kanji:乗
+    prompt: ""
+    answer:
+      - 乗
+    reviewed: true
+  - id: g3-植-learn
+    type: kanji.learn
+    skills:
+      - kanji:植
+    prompt: ""
+    answer:
+      - 植
+    reviewed: true
+  - id: g3-深-learn
+    type: kanji.learn
+    skills:
+      - kanji:深
+    prompt: ""
+    answer:
+      - 深
+    reviewed: true
+  - id: g3-申-learn
+    type: kanji.learn
+    skills:
+      - kanji:申
+    prompt: ""
+    answer:
+      - 申
+    reviewed: true
+  - id: g3-真-learn
+    type: kanji.learn
+    skills:
+      - kanji:真
+    prompt: ""
+    answer:
+      - 真
+    reviewed: true
+  - id: g3-神-learn
+    type: kanji.learn
+    skills:
+      - kanji:神
+    prompt: ""
+    answer:
+      - 神
+    reviewed: true
+  - id: g3-身-learn
+    type: kanji.learn
+    skills:
+      - kanji:身
+    prompt: ""
+    answer:
+      - 身
+    reviewed: true
+  - id: g3-進-learn
+    type: kanji.learn
+    skills:
+      - kanji:進
+    prompt: ""
+    answer:
+      - 進
+    reviewed: true
+  - id: g3-世-learn
+    type: kanji.learn
+    skills:
+      - kanji:世
+    prompt: ""
+    answer:
+      - 世
+    reviewed: true
+  - id: g3-整-learn
+    type: kanji.learn
+    skills:
+      - kanji:整
+    prompt: ""
+    answer:
+      - 整
+    reviewed: true
+  - id: g3-昔-learn
+    type: kanji.learn
+    skills:
+      - kanji:昔
+    prompt: ""
+    answer:
+      - 昔
+    reviewed: true
+  - id: g3-全-learn
+    type: kanji.learn
+    skills:
+      - kanji:全
+    prompt: ""
+    answer:
+      - 全
+    reviewed: true
+  - id: g3-想-learn
+    type: kanji.learn
+    skills:
+      - kanji:想
+    prompt: ""
+    answer:
+      - 想
+    reviewed: true
+  - id: g3-相-learn
+    type: kanji.learn
+    skills:
+      - kanji:相
+    prompt: ""
+    answer:
+      - 相
+    reviewed: true
+  - id: g3-箱-learn
+    type: kanji.learn
+    skills:
+      - kanji:箱
+    prompt: ""
+    answer:
+      - 箱
+    reviewed: true
+  - id: g3-送-learn
+    type: kanji.learn
+    skills:
+      - kanji:送
+    prompt: ""
+    answer:
+      - 送
+    reviewed: true
+  - id: g3-息-learn
+    type: kanji.learn
+    skills:
+      - kanji:息
+    prompt: ""
+    answer:
+      - 息
+    reviewed: true
+  - id: g3-速-learn
+    type: kanji.learn
+    skills:
+      - kanji:速
+    prompt: ""
+    answer:
+      - 速
+    reviewed: true
+  - id: g3-族-learn
+    type: kanji.learn
+    skills:
+      - kanji:族
+    prompt: ""
+    answer:
+      - 族
+    reviewed: true
+  - id: g3-他-learn
+    type: kanji.learn
+    skills:
+      - kanji:他
+    prompt: ""
+    answer:
+      - 他
+    reviewed: true
+  - id: g3-打-learn
+    type: kanji.learn
+    skills:
+      - kanji:打
+    prompt: ""
+    answer:
+      - 打
+    reviewed: true
+  - id: g3-対-learn
+    type: kanji.learn
+    skills:
+      - kanji:対
+    prompt: ""
+    answer:
+      - 対
+    reviewed: true
+  - id: g3-待-learn
+    type: kanji.learn
+    skills:
+      - kanji:待
+    prompt: ""
+    answer:
+      - 待
+    reviewed: true
+  - id: g3-代-learn
+    type: kanji.learn
+    skills:
+      - kanji:代
+    prompt: ""
+    answer:
+      - 代
+    reviewed: true
+  - id: g3-第-learn
+    type: kanji.learn
+    skills:
+      - kanji:第
+    prompt: ""
+    answer:
+      - 第
+    reviewed: true
+  - id: g3-題-learn
+    type: kanji.learn
+    skills:
+      - kanji:題
+    prompt: ""
+    answer:
+      - 題
+    reviewed: true
+  - id: g3-炭-learn
+    type: kanji.learn
+    skills:
+      - kanji:炭
+    prompt: ""
+    answer:
+      - 炭
+    reviewed: true
+  - id: g3-短-learn
+    type: kanji.learn
+    skills:
+      - kanji:短
+    prompt: ""
+    answer:
+      - 短
+    reviewed: true
+  - id: g3-談-learn
+    type: kanji.learn
+    skills:
+      - kanji:談
+    prompt: ""
+    answer:
+      - 談
+    reviewed: true
+  - id: g3-着-learn
+    type: kanji.learn
+    skills:
+      - kanji:着
+    prompt: ""
+    answer:
+      - 着
+    reviewed: true
+  - id: g3-柱-learn
+    type: kanji.learn
+    skills:
+      - kanji:柱
+    prompt: ""
+    answer:
+      - 柱
+    reviewed: true
+  - id: g3-注-learn
+    type: kanji.learn
+    skills:
+      - kanji:注
+    prompt: ""
+    answer:
+      - 注
+    reviewed: true
+  - id: g3-丁-learn
+    type: kanji.learn
+    skills:
+      - kanji:丁
+    prompt: ""
+    answer:
+      - 丁
+    reviewed: true
+  - id: g3-帳-learn
+    type: kanji.learn
+    skills:
+      - kanji:帳
+    prompt: ""
+    answer:
+      - 帳
+    reviewed: true
+  - id: g3-調-learn
+    type: kanji.learn
+    skills:
+      - kanji:調
+    prompt: ""
+    answer:
+      - 調
+    reviewed: true
+  - id: g3-追-learn
+    type: kanji.learn
+    skills:
+      - kanji:追
+    prompt: ""
+    answer:
+      - 追
+    reviewed: true
+  - id: g3-定-learn
+    type: kanji.learn
+    skills:
+      - kanji:定
+    prompt: ""
+    answer:
+      - 定
+    reviewed: true
+  - id: g3-庭-learn
+    type: kanji.learn
+    skills:
+      - kanji:庭
+    prompt: ""
+    answer:
+      - 庭
+    reviewed: true
+  - id: g3-笛-learn
+    type: kanji.learn
+    skills:
+      - kanji:笛
+    prompt: ""
+    answer:
+      - 笛
+    reviewed: true
+  - id: g3-鉄-learn
+    type: kanji.learn
+    skills:
+      - kanji:鉄
+    prompt: ""
+    answer:
+      - 鉄
+    reviewed: true
+  - id: g3-転-learn
+    type: kanji.learn
+    skills:
+      - kanji:転
+    prompt: ""
+    answer:
+      - 転
+    reviewed: true
+  - id: g3-都-learn
+    type: kanji.learn
+    skills:
+      - kanji:都
+    prompt: ""
+    answer:
+      - 都
+    reviewed: true
+  - id: g3-度-learn
+    type: kanji.learn
+    skills:
+      - kanji:度
+    prompt: ""
+    answer:
+      - 度
+    reviewed: true
+  - id: g3-島-learn
+    type: kanji.learn
+    skills:
+      - kanji:島
+    prompt: ""
+    answer:
+      - 島
+    reviewed: true
+  - id: g3-投-learn
+    type: kanji.learn
+    skills:
+      - kanji:投
+    prompt: ""
+    answer:
+      - 投
+    reviewed: true
+  - id: g3-湯-learn
+    type: kanji.learn
+    skills:
+      - kanji:湯
+    prompt: ""
+    answer:
+      - 湯
+    reviewed: true
+  - id: g3-登-learn
+    type: kanji.learn
+    skills:
+      - kanji:登
+    prompt: ""
+    answer:
+      - 登
+    reviewed: true
+  - id: g3-等-learn
+    type: kanji.learn
+    skills:
+      - kanji:等
+    prompt: ""
+    answer:
+      - 等
+    reviewed: true
+  - id: g3-豆-learn
+    type: kanji.learn
+    skills:
+      - kanji:豆
+    prompt: ""
+    answer:
+      - 豆
+    reviewed: true
+  - id: g3-動-learn
+    type: kanji.learn
+    skills:
+      - kanji:動
+    prompt: ""
+    answer:
+      - 動
+    reviewed: true
+  - id: g3-童-learn
+    type: kanji.learn
+    skills:
+      - kanji:童
+    prompt: ""
+    answer:
+      - 童
+    reviewed: true
+  - id: g3-農-learn
+    type: kanji.learn
+    skills:
+      - kanji:農
+    prompt: ""
+    answer:
+      - 農
+    reviewed: true
+  - id: g3-波-learn
+    type: kanji.learn
+    skills:
+      - kanji:波
+    prompt: ""
+    answer:
+      - 波
+    reviewed: true
+  - id: g3-配-learn
+    type: kanji.learn
+    skills:
+      - kanji:配
+    prompt: ""
+    answer:
+      - 配
+    reviewed: true
+  - id: g3-倍-learn
+    type: kanji.learn
+    skills:
+      - kanji:倍
+    prompt: ""
+    answer:
+      - 倍
+    reviewed: true
+  - id: g3-畑-learn
+    type: kanji.learn
+    skills:
+      - kanji:畑
+    prompt: ""
+    answer:
+      - 畑
+    reviewed: true
+  - id: g3-発-learn
+    type: kanji.learn
+    skills:
+      - kanji:発
+    prompt: ""
+    answer:
+      - 発
+    reviewed: true
+  - id: g3-反-learn
+    type: kanji.learn
+    skills:
+      - kanji:反
+    prompt: ""
+    answer:
+      - 反
+    reviewed: true
+  - id: g3-坂-learn
+    type: kanji.learn
+    skills:
+      - kanji:坂
+    prompt: ""
+    answer:
+      - 坂
+    reviewed: true
+  - id: g3-板-learn
+    type: kanji.learn
+    skills:
+      - kanji:板
+    prompt: ""
+    answer:
+      - 板
+    reviewed: true
+  - id: g3-悲-learn
+    type: kanji.learn
+    skills:
+      - kanji:悲
+    prompt: ""
+    answer:
+      - 悲
+    reviewed: true
+  - id: g3-皮-learn
+    type: kanji.learn
+    skills:
+      - kanji:皮
+    prompt: ""
+    answer:
+      - 皮
+    reviewed: true
+  - id: g3-美-learn
+    type: kanji.learn
+    skills:
+      - kanji:美
+    prompt: ""
+    answer:
+      - 美
+    reviewed: true
+  - id: g3-鼻-learn
+    type: kanji.learn
+    skills:
+      - kanji:鼻
+    prompt: ""
+    answer:
+      - 鼻
+    reviewed: true
+  - id: g3-筆-learn
+    type: kanji.learn
+    skills:
+      - kanji:筆
+    prompt: ""
+    answer:
+      - 筆
+    reviewed: true
+  - id: g3-氷-learn
+    type: kanji.learn
+    skills:
+      - kanji:氷
+    prompt: ""
+    answer:
+      - 氷
+    reviewed: true
+  - id: g3-表-learn
+    type: kanji.learn
+    skills:
+      - kanji:表
+    prompt: ""
+    answer:
+      - 表
+    reviewed: true
+  - id: g3-病-learn
+    type: kanji.learn
+    skills:
+      - kanji:病
+    prompt: ""
+    answer:
+      - 病
+    reviewed: true
+  - id: g3-秒-learn
+    type: kanji.learn
+    skills:
+      - kanji:秒
+    prompt: ""
+    answer:
+      - 秒
+    reviewed: true
+  - id: g3-品-learn
+    type: kanji.learn
+    skills:
+      - kanji:品
+    prompt: ""
+    answer:
+      - 品
+    reviewed: true
+  - id: g3-負-learn
+    type: kanji.learn
+    skills:
+      - kanji:負
+    prompt: ""
+    answer:
+      - 負
+    reviewed: true
+  - id: g3-部-learn
+    type: kanji.learn
+    skills:
+      - kanji:部
+    prompt: ""
+    answer:
+      - 部
+    reviewed: true
+  - id: g3-服-learn
+    type: kanji.learn
+    skills:
+      - kanji:服
+    prompt: ""
+    answer:
+      - 服
+    reviewed: true
+  - id: g3-福-learn
+    type: kanji.learn
+    skills:
+      - kanji:福
+    prompt: ""
+    answer:
+      - 福
+    reviewed: true
+  - id: g3-物-learn
+    type: kanji.learn
+    skills:
+      - kanji:物
+    prompt: ""
+    answer:
+      - 物
+    reviewed: true
+  - id: g3-平-learn
+    type: kanji.learn
+    skills:
+      - kanji:平
+    prompt: ""
+    answer:
+      - 平
+    reviewed: true
+  - id: g3-皿-learn
+    type: kanji.learn
+    skills:
+      - kanji:皿
+    prompt: ""
+    answer:
+      - 皿
+    reviewed: true
+  - id: g3-返-learn
+    type: kanji.learn
+    skills:
+      - kanji:返
+    prompt: ""
+    answer:
+      - 返
+    reviewed: true
+  - id: g3-勉-learn
+    type: kanji.learn
+    skills:
+      - kanji:勉
+    prompt: ""
+    answer:
+      - 勉
+    reviewed: true
+  - id: g3-放-learn
+    type: kanji.learn
+    skills:
+      - kanji:放
+    prompt: ""
+    answer:
+      - 放
+    reviewed: true
+  - id: g3-味-learn
+    type: kanji.learn
+    skills:
+      - kanji:味
+    prompt: ""
+    answer:
+      - 味
+    reviewed: true
+  - id: g3-命-learn
+    type: kanji.learn
+    skills:
+      - kanji:命
+    prompt: ""
+    answer:
+      - 命
+    reviewed: true
+  - id: g3-面-learn
+    type: kanji.learn
+    skills:
+      - kanji:面
+    prompt: ""
+    answer:
+      - 面
+    reviewed: true
+  - id: g3-問-learn
+    type: kanji.learn
+    skills:
+      - kanji:問
+    prompt: ""
+    answer:
+      - 問
+    reviewed: true
+  - id: g3-役-learn
+    type: kanji.learn
+    skills:
+      - kanji:役
+    prompt: ""
+    answer:
+      - 役
+    reviewed: true
+  - id: g3-薬-learn
+    type: kanji.learn
+    skills:
+      - kanji:薬
+    prompt: ""
+    answer:
+      - 薬
+    reviewed: true
+  - id: g3-油-learn
+    type: kanji.learn
+    skills:
+      - kanji:油
+    prompt: ""
+    answer:
+      - 油
+    reviewed: true
+  - id: g3-由-learn
+    type: kanji.learn
+    skills:
+      - kanji:由
+    prompt: ""
+    answer:
+      - 由
+    reviewed: true
+  - id: g3-有-learn
+    type: kanji.learn
+    skills:
+      - kanji:有
+    prompt: ""
+    answer:
+      - 有
+    reviewed: true
+  - id: g3-遊-learn
+    type: kanji.learn
+    skills:
+      - kanji:遊
+    prompt: ""
+    answer:
+      - 遊
+    reviewed: true
+  - id: g3-予-learn
+    type: kanji.learn
+    skills:
+      - kanji:予
+    prompt: ""
+    answer:
+      - 予
+    reviewed: true
+  - id: g3-様-learn
+    type: kanji.learn
+    skills:
+      - kanji:様
+    prompt: ""
+    answer:
+      - 様
+    reviewed: true
+  - id: g3-洋-learn
+    type: kanji.learn
+    skills:
+      - kanji:洋
+    prompt: ""
+    answer:
+      - 洋
+    reviewed: true
+  - id: g3-羊-learn
+    type: kanji.learn
+    skills:
+      - kanji:羊
+    prompt: ""
+    answer:
+      - 羊
+    reviewed: true
+  - id: g3-葉-learn
+    type: kanji.learn
+    skills:
+      - kanji:葉
+    prompt: ""
+    answer:
+      - 葉
+    reviewed: true
+  - id: g3-陽-learn
+    type: kanji.learn
+    skills:
+      - kanji:陽
+    prompt: ""
+    answer:
+      - 陽
+    reviewed: true
+  - id: g3-落-learn
+    type: kanji.learn
+    skills:
+      - kanji:落
+    prompt: ""
+    answer:
+      - 落
+    reviewed: true
+  - id: g3-流-learn
+    type: kanji.learn
+    skills:
+      - kanji:流
+    prompt: ""
+    answer:
+      - 流
+    reviewed: true
+  - id: g3-旅-learn
+    type: kanji.learn
+    skills:
+      - kanji:旅
+    prompt: ""
+    answer:
+      - 旅
+    reviewed: true
+  - id: g3-両-learn
+    type: kanji.learn
+    skills:
+      - kanji:両
+    prompt: ""
+    answer:
+      - 両
+    reviewed: true
+  - id: g3-緑-learn
+    type: kanji.learn
+    skills:
+      - kanji:緑
+    prompt: ""
+    answer:
+      - 緑
+    reviewed: true
+  - id: g3-礼-learn
+    type: kanji.learn
+    skills:
+      - kanji:礼
+    prompt: ""
+    answer:
+      - 礼
+    reviewed: true
+  - id: g3-列-learn
+    type: kanji.learn
+    skills:
+      - kanji:列
+    prompt: ""
+    answer:
+      - 列
+    reviewed: true
+  - id: g3-練-learn
+    type: kanji.learn
+    skills:
+      - kanji:練
+    prompt: ""
+    answer:
+      - 練
+    reviewed: true
+  - id: g3-路-learn
+    type: kanji.learn
+    skills:
+      - kanji:路
+    prompt: ""
+    answer:
+      - 路
+    reviewed: true
+  - id: g3-和-learn
+    type: kanji.learn
+    skills:
+      - kanji:和
+    prompt: ""
+    answer:
+      - 和
+    reviewed: true
+  - id: g3-悪-001
+    type: kanji.write
+    skills:
+      - kanji:悪
+    prompt: "{{わる}}い ゆめを 見た"
+    answer:
+      - 悪
+    reviewed: false
+  - id: g3-悪-002
+    type: kanji.write
+    skills:
+      - kanji:悪
+    prompt: モンスターが {{わる}}ぐちを 言う
+    answer:
+      - 悪
+    reviewed: false
+  - id: g3-悪-003
+    type: kanji.write
+    skills:
+      - kanji:悪
+    prompt: せいぎの ゆうしゃが {{あく}}を たおす
+    answer:
+      - 悪
+    reviewed: false
+  - id: g3-安-001
+    type: kanji.write
+    skills:
+      - kanji:安
+    prompt: やおやの りんごが {{やす}}い
+    answer:
+      - 安
+    reviewed: false
+  - id: g3-安-002
+    type: kanji.write
+    skills:
+      - kanji:安
+    prompt: "{{あん}}心して ねむる"
+    answer:
+      - 安
+    reviewed: false
+  - id: g3-安-003
+    type: kanji.write
+    skills:
+      - kanji:安
+    prompt: "{{やす}}い おかしを 買う"
+    answer:
+      - 安
+    reviewed: false
+  - id: g3-暗-001
+    type: kanji.write
+    skills:
+      - kanji:暗
+    prompt: "{{くら}}い ほらあなを すすむ"
+    answer:
+      - 暗
+    reviewed: false
+  - id: g3-暗-002
+    type: kanji.write
+    skills:
+      - kanji:暗
+    prompt: へやが まっ{{くら}}だ
+    answer:
+      - 暗
+    reviewed: false
+  - id: g3-暗-003
+    type: kanji.write
+    skills:
+      - kanji:暗
+    prompt: 九九を {{あん}}記する
+    answer:
+      - 暗
+    reviewed: false
+  - id: g3-医-001
+    type: kanji.write
+    skills:
+      - kanji:医
+    prompt: "{{い}}しゃさんに みてもらう"
+    answer:
+      - 医
+    reviewed: false
+  - id: g3-医-002
+    type: kanji.write
+    skills:
+      - kanji:医
+    prompt: "{{い}}学の 本を 読む"
+    answer:
+      - 医
+    reviewed: false
+  - id: g3-医-003
+    type: kanji.write
+    skills:
+      - kanji:医
+    prompt: じゅう{{い}}さんが 犬を みる
+    answer:
+      - 医
+    reviewed: false
+  - id: g3-委-001
+    type: kanji.write
+    skills:
+      - kanji:委
+    prompt: クラスの {{い}}いんを きめる
+    answer:
+      - 委
+    reviewed: false
+  - id: g3-委-002
+    type: kanji.write
+    skills:
+      - kanji:委
+    prompt: 生きもの {{い}}いんに なった
+    answer:
+      - 委
+    reviewed: false
+  - id: g3-委-003
+    type: kanji.write
+    skills:
+      - kanji:委
+    prompt: 図書 {{い}}いんが 本を かす
+    answer:
+      - 委
+    reviewed: false
+  - id: g3-意-001
+    type: kanji.write
+    skills:
+      - kanji:意
+    prompt: ことばの {{い}}みを しらべる
+    answer:
+      - 意
+    reviewed: false
+  - id: g3-意-002
+    type: kanji.write
+    skills:
+      - kanji:意
+    prompt: ちゅう{{い}}して 歩こう
+    answer:
+      - 意
+    reviewed: false
+  - id: g3-意-003
+    type: kanji.write
+    skills:
+      - kanji:意
+    prompt: じぶんの {{い}}見を 言う
+    answer:
+      - 意
+    reviewed: false
+  - id: g3-育-001
+    type: kanji.write
+    skills:
+      - kanji:育
+    prompt: 花を {{そだ}}てる
+    answer:
+      - 育
+    reviewed: false
+  - id: g3-育-002
+    type: kanji.write
+    skills:
+      - kanji:育
+    prompt: 小さな モンスターを {{そだ}}てよう
+    answer:
+      - 育
+    reviewed: false
+  - id: g3-育-003
+    type: kanji.write
+    skills:
+      - kanji:育
+    prompt: 体{{いく}}の 時間が すき
+    answer:
+      - 育
+    reviewed: false
+  - id: g3-員-001
+    type: kanji.write
+    skills:
+      - kanji:員
+    prompt: 店{{いん}}さんに 聞く
+    answer:
+      - 員
+    reviewed: false
+  - id: g3-員-002
+    type: kanji.write
+    skills:
+      - kanji:員
+    prompt: みんな ぜん{{いん}} あつまれ
+    answer:
+      - 員
+    reviewed: false
+  - id: g3-員-003
+    type: kanji.write
+    skills:
+      - kanji:員
+    prompt: 父は 会社{{いん}}です
+    answer:
+      - 員
+    reviewed: false
+  - id: g3-院-001
+    type: kanji.write
+    skills:
+      - kanji:院
+    prompt: びょう{{いん}}に 行く
+    answer:
+      - 院
+    reviewed: false
+  - id: g3-院-002
+    type: kanji.write
+    skills:
+      - kanji:院
+    prompt: "{{いん}}長先生に 会う"
+    answer:
+      - 院
+    reviewed: false
+  - id: g3-院-003
+    type: kanji.write
+    skills:
+      - kanji:院
+    prompt: 寺{{いん}}を 見学する
+    answer:
+      - 院
+    reviewed: false
+  - id: g3-飲-001
+    type: kanji.write
+    skills:
+      - kanji:飲
+    prompt: 牛にゅうを {{の}}む
+    answer:
+      - 飲
+    reviewed: false
+  - id: g3-飲-002
+    type: kanji.write
+    skills:
+      - kanji:飲
+    prompt: 水を ごくごく {{の}}む
+    answer:
+      - 飲
+    reviewed: false
+  - id: g3-飲-003
+    type: kanji.write
+    skills:
+      - kanji:飲
+    prompt: "{{いん}}食店で ごはんを 食べる"
+    answer:
+      - 飲
+    reviewed: false
+  - id: g3-運-001
+    type: kanji.write
+    skills:
+      - kanji:運
+    prompt: にもつを {{はこ}}ぶ
+    answer:
+      - 運
+    reviewed: false
+  - id: g3-運-002
+    type: kanji.write
+    skills:
+      - kanji:運
+    prompt: "{{うん}}どう場で 走る"
+    answer:
+      - 運
+    reviewed: false
+  - id: g3-運-003
+    type: kanji.write
+    skills:
+      - kanji:運
+    prompt: きょうは {{うん}}が いい
+    answer:
+      - 運
+    reviewed: false
+  - id: g3-泳-001
+    type: kanji.write
+    skills:
+      - kanji:泳
+    prompt: プールで {{およ}}ぐ
+    answer:
+      - 泳
+    reviewed: false
+  - id: g3-泳-002
+    type: kanji.write
+    skills:
+      - kanji:泳
+    prompt: 魚が すいすい {{およ}}ぐ
+    answer:
+      - 泳
+    reviewed: false
+  - id: g3-泳-003
+    type: kanji.write
+    skills:
+      - kanji:泳
+    prompt: 水{{えい}}が とくいだ
+    answer:
+      - 泳
+    reviewed: false
+  - id: g3-駅-001
+    type: kanji.write
+    skills:
+      - kanji:駅
+    prompt: "{{えき}}まで 歩く"
+    answer:
+      - 駅
+    reviewed: false
+  - id: g3-駅-002
+    type: kanji.write
+    skills:
+      - kanji:駅
+    prompt: "{{えき}}の 前で まつ"
+    answer:
+      - 駅
+    reviewed: false
+  - id: g3-駅-003
+    type: kanji.write
+    skills:
+      - kanji:駅
+    prompt: 東京{{えき}}に つく
+    answer:
+      - 駅
+    reviewed: false
+  - id: g3-央-001
+    type: kanji.write
+    skills:
+      - kanji:央
+    prompt: 町の 中{{おう}}に ひろばが ある
+    answer:
+      - 央
+    reviewed: false
+  - id: g3-央-002
+    type: kanji.write
+    skills:
+      - kanji:央
+    prompt: 中{{おう}}の 道を すすむ
+    answer:
+      - 央
+    reviewed: false
+  - id: g3-央-003
+    type: kanji.write
+    skills:
+      - kanji:央
+    prompt: へやの 中{{おう}}に 立つ
+    answer:
+      - 央
+    reviewed: false
+  - id: g3-横-001
+    type: kanji.write
+    skills:
+      - kanji:横
+    prompt: "{{よこ}}に ならぶ"
+    answer:
+      - 横
+    reviewed: false
+  - id: g3-横-002
+    type: kanji.write
+    skills:
+      - kanji:横
+    prompt: "{{よこ}}を むく"
+    answer:
+      - 横
+    reviewed: false
+  - id: g3-横-003
+    type: kanji.write
+    skills:
+      - kanji:横
+    prompt: えきの {{よこ}}に 本やが ある
+    answer:
+      - 横
+    reviewed: false
+  - id: g3-屋-001
+    type: kanji.write
+    skills:
+      - kanji:屋
+    prompt: 本{{や}}さんで 本を 買う
+    answer:
+      - 屋
+    reviewed: false
+  - id: g3-屋-002
+    type: kanji.write
+    skills:
+      - kanji:屋
+    prompt: "{{おく}}上から 町を 見る"
+    answer:
+      - 屋
+    reviewed: false
+  - id: g3-屋-003
+    type: kanji.write
+    skills:
+      - kanji:屋
+    prompt: 花{{や}}で 花を えらぶ
+    answer:
+      - 屋
+    reviewed: false
+  - id: g3-温-001
+    type: kanji.write
+    skills:
+      - kanji:温
+    prompt: "{{おん}}せんに 入る"
+    answer:
+      - 温
+    reviewed: false
+  - id: g3-温-002
+    type: kanji.write
+    skills:
+      - kanji:温
+    prompt: スープを {{あたた}}める
+    answer:
+      - 温
+    reviewed: false
+  - id: g3-温-003
+    type: kanji.write
+    skills:
+      - kanji:温
+    prompt: 気{{おん}}が 上がる
+    answer:
+      - 温
+    reviewed: false
+  - id: g3-化-001
+    type: kanji.write
+    skills:
+      - kanji:化
+    prompt: きつねが 人に {{ば}}ける
+    answer:
+      - 化
+    reviewed: false
+  - id: g3-化-002
+    type: kanji.write
+    skills:
+      - kanji:化
+    prompt: お{{ば}}けが 出た
+    answer:
+      - 化
+    reviewed: false
+  - id: g3-化-003
+    type: kanji.write
+    skills:
+      - kanji:化
+    prompt: 文{{か}}の 日は 休みだ
+    answer:
+      - 化
+    reviewed: false
+  - id: g3-荷-001
+    type: kanji.write
+    skills:
+      - kanji:荷
+    prompt: "{{に}}もつを もつ"
+    answer:
+      - 荷
+    reviewed: false
+  - id: g3-荷-002
+    type: kanji.write
+    skills:
+      - kanji:荷
+    prompt: 大きな {{に}}もつが とどく
+    answer:
+      - 荷
+    reviewed: false
+  - id: g3-荷-003
+    type: kanji.write
+    skills:
+      - kanji:荷
+    prompt: "{{に}}台に たからを のせる"
+    answer:
+      - 荷
+    reviewed: false
+  - id: g3-界-001
+    type: kanji.write
+    skills:
+      - kanji:界
+    prompt: せ{{かい}}一の ゆうしゃ
+    answer:
+      - 界
+    reviewed: false
+  - id: g3-界-002
+    type: kanji.write
+    skills:
+      - kanji:界
+    prompt: まほうの せ{{かい}}へ 行こう
+    answer:
+      - 界
+    reviewed: false
+  - id: g3-界-003
+    type: kanji.write
+    skills:
+      - kanji:界
+    prompt: げん{{かい}}まで がんばる
+    answer:
+      - 界
+    reviewed: false
+  - id: g3-開-001
+    type: kanji.write
+    skills:
+      - kanji:開
+    prompt: まどを {{あ}}ける
+    answer:
+      - 開
+    reviewed: false
+  - id: g3-開-002
+    type: kanji.write
+    skills:
+      - kanji:開
+    prompt: たからばこを {{ひら}}く
+    answer:
+      - 開
+    reviewed: false
+  - id: g3-開-003
+    type: kanji.write
+    skills:
+      - kanji:開
+    prompt: あさ 十時に お店が {{かい}}店する
+    answer:
+      - 開
+    reviewed: false
+  - id: g3-階-001
+    type: kanji.write
+    skills:
+      - kanji:階
+    prompt: 二{{かい}}に 上がる
+    answer:
+      - 階
+    reviewed: false
+  - id: g3-階-002
+    type: kanji.write
+    skills:
+      - kanji:階
+    prompt: "{{かい}}だんを 上る"
+    answer:
+      - 階
+    reviewed: false
+  - id: g3-階-003
+    type: kanji.write
+    skills:
+      - kanji:階
+    prompt: 三{{かい}}の へや
+    answer:
+      - 階
+    reviewed: false
+  - id: g3-寒-001
+    type: kanji.write
+    skills:
+      - kanji:寒
+    prompt: きょうは {{さむ}}い
+    answer:
+      - 寒
+    reviewed: false
+  - id: g3-寒-002
+    type: kanji.write
+    skills:
+      - kanji:寒
+    prompt: "{{さむ}}い 冬が きた"
+    answer:
+      - 寒
+    reviewed: false
+  - id: g3-寒-003
+    type: kanji.write
+    skills:
+      - kanji:寒
+    prompt: "{{かん}}ぱで 雪が ふる"
+    answer:
+      - 寒
+    reviewed: false
+  - id: g3-感-001
+    type: kanji.write
+    skills:
+      - kanji:感
+    prompt: 風を {{かん}}じる
+    answer:
+      - 感
+    reviewed: false
+  - id: g3-感-002
+    type: kanji.write
+    skills:
+      - kanji:感
+    prompt: "{{かん}}しゃの 手紙を 書く"
+    answer:
+      - 感
+    reviewed: false
+  - id: g3-感-003
+    type: kanji.write
+    skills:
+      - kanji:感
+    prompt: えいがに {{かん}}どうした
+    answer:
+      - 感
+    reviewed: false
+  - id: g3-漢-001
+    type: kanji.write
+    skills:
+      - kanji:漢
+    prompt: "{{かん}}字の テスト"
+    answer:
+      - 漢
+    reviewed: false
+  - id: g3-漢-002
+    type: kanji.write
+    skills:
+      - kanji:漢
+    prompt: "{{かん}}字を ていねいに 書こう"
+    answer:
+      - 漢
+    reviewed: false
+  - id: g3-漢-003
+    type: kanji.write
+    skills:
+      - kanji:漢
+    prompt: "{{かん}}字 ダンジョンへ ようこそ"
+    answer:
+      - 漢
+    reviewed: false
+  - id: g3-館-001
+    type: kanji.write
+    skills:
+      - kanji:館
+    prompt: 図書{{かん}}で 本を かりる
+    answer:
+      - 館
+    reviewed: false
+  - id: g3-館-002
+    type: kanji.write
+    skills:
+      - kanji:館
+    prompt: びじゅつ{{かん}}へ 行く
+    answer:
+      - 館
+    reviewed: false
+  - id: g3-館-003
+    type: kanji.write
+    skills:
+      - kanji:館
+    prompt: 水ぞく{{かん}}で 魚を 見る
+    answer:
+      - 館
+    reviewed: false
+  - id: g3-岸-001
+    type: kanji.write
+    skills:
+      - kanji:岸
+    prompt: 川{{ぎし}}を 歩く
+    answer:
+      - 岸
+    reviewed: false
+  - id: g3-岸-002
+    type: kanji.write
+    skills:
+      - kanji:岸
+    prompt: 川の {{きし}}で 休む
+    answer:
+      - 岸
+    reviewed: false
+  - id: g3-岸-003
+    type: kanji.write
+    skills:
+      - kanji:岸
+    prompt: 海{{がん}}で 貝を ひろう
+    answer:
+      - 岸
+    reviewed: false
+  - id: g3-期-001
+    type: kanji.write
+    skills:
+      - kanji:期
+    prompt: 二学{{き}}が はじまる
+    answer:
+      - 期
+    reviewed: false
+  - id: g3-期-002
+    type: kanji.write
+    skills:
+      - kanji:期
+    prompt: "{{き}}たいして まつ"
+    answer:
+      - 期
+    reviewed: false
+  - id: g3-期-003
+    type: kanji.write
+    skills:
+      - kanji:期
+    prompt: テストの {{き}}間
+    answer:
+      - 期
+    reviewed: false
+  - id: g3-起-001
+    type: kanji.write
+    skills:
+      - kanji:起
+    prompt: あさ 早く {{お}}きる
+    answer:
+      - 起
+    reviewed: false
+  - id: g3-起-002
+    type: kanji.write
+    skills:
+      - kanji:起
+    prompt: ねぼすけを {{お}}こす
+    answer:
+      - 起
+    reviewed: false
+  - id: g3-起-003
+    type: kanji.write
+    skills:
+      - kanji:起
+    prompt: "{{き}}立して あいさつする"
+    answer:
+      - 起
+    reviewed: false
+  - id: g3-客-001
+    type: kanji.write
+    skills:
+      - kanji:客
+    prompt: お{{きゃく}}さんが 来る
+    answer:
+      - 客
+    reviewed: false
+  - id: g3-客-002
+    type: kanji.write
+    skills:
+      - kanji:客
+    prompt: 店に お{{きゃく}}が ならぶ
+    answer:
+      - 客
+    reviewed: false
+  - id: g3-客-003
+    type: kanji.write
+    skills:
+      - kanji:客
+    prompt: "{{きゃく}}せきに すわる"
+    answer:
+      - 客
+    reviewed: false
+  - id: g3-宮-001
+    type: kanji.write
+    skills:
+      - kanji:宮
+    prompt: お{{みや}}に おまいりする
+    answer:
+      - 宮
+    reviewed: false
+  - id: g3-宮-002
+    type: kanji.write
+    skills:
+      - kanji:宮
+    prompt: "{{きゅう}}でんに すむ 王さま"
+    answer:
+      - 宮
+    reviewed: false
+  - id: g3-宮-003
+    type: kanji.write
+    skills:
+      - kanji:宮
+    prompt: お{{みや}}の 森で あそぶ
+    answer:
+      - 宮
+    reviewed: false
+  - id: g3-急-001
+    type: kanji.write
+    skills:
+      - kanji:急
+    prompt: "{{いそ}}いで 走る"
+    answer:
+      - 急
+    reviewed: false
+  - id: g3-急-002
+    type: kanji.write
+    skills:
+      - kanji:急
+    prompt: "{{きゅう}}に 雨が ふる"
+    answer:
+      - 急
+    reviewed: false
+  - id: g3-急-003
+    type: kanji.write
+    skills:
+      - kanji:急
+    prompt: "{{きゅう}}行で 行く"
+    answer:
+      - 急
+    reviewed: false
+  - id: g3-球-001
+    type: kanji.write
+    skills:
+      - kanji:球
+    prompt: チューリップの {{きゅう}}こん
+    answer:
+      - 球
+    reviewed: false
+  - id: g3-球-002
+    type: kanji.write
+    skills:
+      - kanji:球
+    prompt: 野{{きゅう}}を する
+    answer:
+      - 球
+    reviewed: false
+  - id: g3-球-003
+    type: kanji.write
+    skills:
+      - kanji:球
+    prompt: 地{{きゅう}}を まもる ヒーロー
+    answer:
+      - 球
+    reviewed: false
+  - id: g3-究-001
+    type: kanji.write
+    skills:
+      - kanji:究
+    prompt: 虫の けん{{きゅう}}を する
+    answer:
+      - 究
+    reviewed: false
+  - id: g3-究-002
+    type: kanji.write
+    skills:
+      - kanji:究
+    prompt: 夏休みの けん{{きゅう}}
+    answer:
+      - 究
+    reviewed: false
+  - id: g3-究-003
+    type: kanji.write
+    skills:
+      - kanji:究
+    prompt: "{{きゅう}}きょくの まほう"
+    answer:
+      - 究
+    reviewed: false
+  - id: g3-級-001
+    type: kanji.write
+    skills:
+      - kanji:級
+    prompt: 上{{きゅう}}生と あそぶ
+    answer:
+      - 級
+    reviewed: false
+  - id: g3-級-002
+    type: kanji.write
+    skills:
+      - kanji:級
+    prompt: 学{{きゅう}}の 本を 読む
+    answer:
+      - 級
+    reviewed: false
+  - id: g3-級-003
+    type: kanji.write
+    skills:
+      - kanji:級
+    prompt: かんじけんていの 十{{きゅう}}
+    answer:
+      - 級
+    reviewed: false
+  - id: g3-去-001
+    type: kanji.write
+    skills:
+      - kanji:去
+    prompt: "{{きょ}}年の 夏"
+    answer:
+      - 去
+    reviewed: false
+  - id: g3-去-002
+    type: kanji.write
+    skills:
+      - kanji:去
+    prompt: あらしが {{さ}}る
+    answer:
+      - 去
+    reviewed: false
+  - id: g3-去-003
+    type: kanji.write
+    skills:
+      - kanji:去
+    prompt: か{{こ}}に もどる まほう
+    answer:
+      - 去
+    reviewed: false
+  - id: g3-橋-001
+    type: kanji.write
+    skills:
+      - kanji:橋
+    prompt: "{{はし}}を わたる"
+    answer:
+      - 橋
+    reviewed: false
+  - id: g3-橋-002
+    type: kanji.write
+    skills:
+      - kanji:橋
+    prompt: 石の {{はし}}
+    answer:
+      - 橋
+    reviewed: false
+  - id: g3-橋-003
+    type: kanji.write
+    skills:
+      - kanji:橋
+    prompt: 歩道{{きょう}}を わたる
+    answer:
+      - 橋
+    reviewed: false
+  - id: g3-業-001
+    type: kanji.write
+    skills:
+      - kanji:業
+    prompt: じゅ{{ぎょう}}が はじまる
+    answer:
+      - 業
+    reviewed: false
+  - id: g3-業-002
+    type: kanji.write
+    skills:
+      - kanji:業
+    prompt: 工{{ぎょう}}が さかんな 町
+    answer:
+      - 業
+    reviewed: false
+  - id: g3-業-003
+    type: kanji.write
+    skills:
+      - kanji:業
+    prompt: そつ{{ぎょう}}しき
+    answer:
+      - 業
+    reviewed: false
+  - id: g3-局-001
+    type: kanji.write
+    skills:
+      - kanji:局
+    prompt: ゆうびん{{きょく}}で 手紙を 出す
+    answer:
+      - 局
+    reviewed: false
+  - id: g3-局-002
+    type: kanji.write
+    skills:
+      - kanji:局
+    prompt: テレビ{{きょく}}を 見学する
+    answer:
+      - 局
+    reviewed: false
+  - id: g3-局-003
+    type: kanji.write
+    skills:
+      - kanji:局
+    prompt: やっ{{きょく}}で かぜぐすりを 買う
+    answer:
+      - 局
+    reviewed: false
+  - id: g3-曲-001
+    type: kanji.write
+    skills:
+      - kanji:曲
+    prompt: 道を 右に {{ま}}がる
+    answer:
+      - 曲
+    reviewed: false
+  - id: g3-曲-002
+    type: kanji.write
+    skills:
+      - kanji:曲
+    prompt: すきな {{きょく}}を 聞く
+    answer:
+      - 曲
+    reviewed: false
+  - id: g3-曲-003
+    type: kanji.write
+    skills:
+      - kanji:曲
+    prompt: うでを {{ま}}げる
+    answer:
+      - 曲
+    reviewed: false
+  - id: g3-銀-001
+    type: kanji.write
+    skills:
+      - kanji:銀
+    prompt: "{{ぎん}}色の よろい"
+    answer:
+      - 銀
+    reviewed: false
+  - id: g3-銀-002
+    type: kanji.write
+    skills:
+      - kanji:銀
+    prompt: "{{ぎん}}行に 行く"
+    answer:
+      - 銀
+    reviewed: false
+  - id: g3-銀-003
+    type: kanji.write
+    skills:
+      - kanji:銀
+    prompt: "{{ぎん}}の メダル"
+    answer:
+      - 銀
+    reviewed: false
+  - id: g3-区-001
+    type: kanji.write
+    skills:
+      - kanji:区
+    prompt: "{{く}}やくしょへ 行く"
+    answer:
+      - 区
+    reviewed: false
+  - id: g3-区-002
+    type: kanji.write
+    skills:
+      - kanji:区
+    prompt: "{{く}}切りを つける"
+    answer:
+      - 区
+    reviewed: false
+  - id: g3-区-003
+    type: kanji.write
+    skills:
+      - kanji:区
+    prompt: 東京の 二十三{{く}}
+    answer:
+      - 区
+    reviewed: false
+  - id: g3-苦-001
+    type: kanji.write
+    skills:
+      - kanji:苦
+    prompt: "{{くる}}しい たたかい"
+    answer:
+      - 苦
+    reviewed: false
+  - id: g3-苦-002
+    type: kanji.write
+    skills:
+      - kanji:苦
+    prompt: この くすりは {{にが}}い
+    answer:
+      - 苦
+    reviewed: false
+  - id: g3-苦-003
+    type: kanji.write
+    skills:
+      - kanji:苦
+    prompt: "{{にが}}手な 字を やっつけろ"
+    answer:
+      - 苦
+    reviewed: false
+  - id: g3-具-001
+    type: kanji.write
+    skills:
+      - kanji:具
+    prompt: 道{{ぐ}}を つかう
+    answer:
+      - 具
+    reviewed: false
+  - id: g3-具-002
+    type: kanji.write
+    skills:
+      - kanji:具
+    prompt: 絵の{{ぐ}}で かく
+    answer:
+      - 具
+    reviewed: false
+  - id: g3-具-003
+    type: kanji.write
+    skills:
+      - kanji:具
+    prompt: 家{{ぐ}}を はこぶ
+    answer:
+      - 具
+    reviewed: false
+  - id: g3-君-001
+    type: kanji.write
+    skills:
+      - kanji:君
+    prompt: 山田{{くん}}と あそぶ
+    answer:
+      - 君
+    reviewed: false
+  - id: g3-君-002
+    type: kanji.write
+    skills:
+      - kanji:君
+    prompt: "{{きみ}}の 名前を おしえて"
+    answer:
+      - 君
+    reviewed: false
+  - id: g3-君-003
+    type: kanji.write
+    skills:
+      - kanji:君
+    prompt: "{{きみ}}こそ ゆうしゃだ"
+    answer:
+      - 君
+    reviewed: false
+  - id: g3-係-001
+    type: kanji.write
+    skills:
+      - kanji:係
+    prompt: 生きもの{{がかり}}に なる
+    answer:
+      - 係
+    reviewed: false
+  - id: g3-係-002
+    type: kanji.write
+    skills:
+      - kanji:係
+    prompt: 黒ばん{{がかり}}の しごと
+    answer:
+      - 係
+    reviewed: false
+  - id: g3-係-003
+    type: kanji.write
+    skills:
+      - kanji:係
+    prompt: かん{{けい}}が ある
+    answer:
+      - 係
+    reviewed: false
+  - id: g3-軽-001
+    type: kanji.write
+    skills:
+      - kanji:軽
+    prompt: この はこは {{かる}}い
+    answer:
+      - 軽
+    reviewed: false
+  - id: g3-軽-002
+    type: kanji.write
+    skills:
+      - kanji:軽
+    prompt: "{{かる}}く 走る"
+    answer:
+      - 軽
+    reviewed: false
+  - id: g3-軽-003
+    type: kanji.write
+    skills:
+      - kanji:軽
+    prompt: "{{けい}}かいな 音がく"
+    answer:
+      - 軽
+    reviewed: false
+  - id: g3-決-001
+    type: kanji.write
+    skills:
+      - kanji:決
+    prompt: 名前を {{き}}める
+    answer:
+      - 決
+    reviewed: false
+  - id: g3-決-002
+    type: kanji.write
+    skills:
+      - kanji:決
+    prompt: ルールを {{き}}める
+    answer:
+      - 決
+    reviewed: false
+  - id: g3-決-003
+    type: kanji.write
+    skills:
+      - kanji:決
+    prompt: "{{けっ}}しょうせんに すすむ"
+    answer:
+      - 決
+    reviewed: false
+  - id: g3-血-001
+    type: kanji.write
+    skills:
+      - kanji:血
+    prompt: "{{ち}}が 出た"
+    answer:
+      - 血
+    reviewed: false
+  - id: g3-血-002
+    type: kanji.write
+    skills:
+      - kanji:血
+    prompt: はな{{ぢ}}が 出た
+    answer:
+      - 血
+    reviewed: false
+  - id: g3-血-003
+    type: kanji.write
+    skills:
+      - kanji:血
+    prompt: "{{けつ}}えきが ながれる"
+    answer:
+      - 血
+    reviewed: false
+  - id: g3-県-001
+    type: kanji.write
+    skills:
+      - kanji:県
+    prompt: "{{けん}}の 名前を おぼえる"
+    answer:
+      - 県
+    reviewed: false
+  - id: g3-県-002
+    type: kanji.write
+    skills:
+      - kanji:県
+    prompt: 東京と ちば{{けん}}
+    answer:
+      - 県
+    reviewed: false
+  - id: g3-県-003
+    type: kanji.write
+    skills:
+      - kanji:県
+    prompt: となりの {{けん}}へ 行く
+    answer:
+      - 県
+    reviewed: false
+  - id: g3-研-001
+    type: kanji.write
+    skills:
+      - kanji:研
+    prompt: 虫の {{けん}}きゅうを する
+    answer:
+      - 研
+    reviewed: false
+  - id: g3-研-002
+    type: kanji.write
+    skills:
+      - kanji:研
+    prompt: 刀を {{と}}ぐ
+    answer:
+      - 研
+    reviewed: false
+  - id: g3-研-003
+    type: kanji.write
+    skills:
+      - kanji:研
+    prompt: はかせが {{けん}}きゅうする
+    answer:
+      - 研
+    reviewed: false
+  - id: g3-庫-001
+    type: kanji.write
+    skills:
+      - kanji:庫
+    prompt: れいぞう{{こ}}に 入れる
+    answer:
+      - 庫
+    reviewed: false
+  - id: g3-庫-002
+    type: kanji.write
+    skills:
+      - kanji:庫
+    prompt: 金{{こ}}に たからを しまう
+    answer:
+      - 庫
+    reviewed: false
+  - id: g3-庫-003
+    type: kanji.write
+    skills:
+      - kanji:庫
+    prompt: 車{{こ}}に 車を 入れる
+    answer:
+      - 庫
+    reviewed: false
+  - id: g3-湖-001
+    type: kanji.write
+    skills:
+      - kanji:湖
+    prompt: "{{みずうみ}}で ボートに のる"
+    answer:
+      - 湖
+    reviewed: false
+  - id: g3-湖-002
+    type: kanji.write
+    skills:
+      - kanji:湖
+    prompt: 山の 上の {{みずうみ}}
+    answer:
+      - 湖
+    reviewed: false
+  - id: g3-湖-003
+    type: kanji.write
+    skills:
+      - kanji:湖
+    prompt: びわ{{こ}}は 大きい
+    answer:
+      - 湖
+    reviewed: false
+  - id: g3-向-001
+    type: kanji.write
+    skills:
+      - kanji:向
+    prompt: 右を {{む}}く
+    answer:
+      - 向
+    reviewed: false
+  - id: g3-向-002
+    type: kanji.write
+    skills:
+      - kanji:向
+    prompt: 学校へ {{む}}かう
+    answer:
+      - 向
+    reviewed: false
+  - id: g3-向-003
+    type: kanji.write
+    skills:
+      - kanji:向
+    prompt: あの 山の {{む}}こうへ 行こう
+    answer:
+      - 向
+    reviewed: false
+  - id: g3-幸-001
+    type: kanji.write
+    skills:
+      - kanji:幸
+    prompt: "{{しあわ}}せな 気分"
+    answer:
+      - 幸
+    reviewed: false
+  - id: g3-幸-002
+    type: kanji.write
+    skills:
+      - kanji:幸
+    prompt: "{{こう}}うんの 星"
+    answer:
+      - 幸
+    reviewed: false
+  - id: g3-幸-003
+    type: kanji.write
+    skills:
+      - kanji:幸
+    prompt: "{{さいわ}}い けがは なかった"
+    answer:
+      - 幸
+    reviewed: false
+  - id: g3-港-001
+    type: kanji.write
+    skills:
+      - kanji:港
+    prompt: "{{みなと}}に 船が つく"
+    answer:
+      - 港
+    reviewed: false
+  - id: g3-港-002
+    type: kanji.write
+    skills:
+      - kanji:港
+    prompt: "{{みなと}}町を 歩く"
+    answer:
+      - 港
+    reviewed: false
+  - id: g3-港-003
+    type: kanji.write
+    skills:
+      - kanji:港
+    prompt: 空{{こう}}から ひこうきが とぶ
+    answer:
+      - 港
+    reviewed: false
+  - id: g3-号-001
+    type: kanji.write
+    skills:
+      - kanji:号
+    prompt: 一{{ごう}}車に のる
+    answer:
+      - 号
+    reviewed: false
+  - id: g3-号-002
+    type: kanji.write
+    skills:
+      - kanji:号
+    prompt: しん{{ごう}}が 青に なった
+    answer:
+      - 号
+    reviewed: false
+  - id: g3-号-003
+    type: kanji.write
+    skills:
+      - kanji:号
+    prompt: 番{{ごう}}を よぶ
+    answer:
+      - 号
+    reviewed: false
+  - id: g3-根-001
+    type: kanji.write
+    skills:
+      - kanji:根
+    prompt: 木の {{ね}}
+    answer:
+      - 根
+    reviewed: false
+  - id: g3-根-002
+    type: kanji.write
+    skills:
+      - kanji:根
+    prompt: や{{ね}}に のぼる
+    answer:
+      - 根
+    reviewed: false
+  - id: g3-根-003
+    type: kanji.write
+    skills:
+      - kanji:根
+    prompt: "{{こん}}気よく つづける"
+    answer:
+      - 根
+    reviewed: false
+  - id: g3-祭-001
+    type: kanji.write
+    skills:
+      - kanji:祭
+    prompt: 夏{{まつ}}りに 行く
+    answer:
+      - 祭
+    reviewed: false
+  - id: g3-祭-002
+    type: kanji.write
+    skills:
+      - kanji:祭
+    prompt: お{{まつ}}りで おどる
+    answer:
+      - 祭
+    reviewed: false
+  - id: g3-祭-003
+    type: kanji.write
+    skills:
+      - kanji:祭
+    prompt: 花火 {{まつ}}り
+    answer:
+      - 祭
+    reviewed: false
+  - id: g3-皿-001
+    type: kanji.write
+    skills:
+      - kanji:皿
+    prompt: お{{さら}}を あらう
+    answer:
+      - 皿
+    reviewed: false
+  - id: g3-皿-002
+    type: kanji.write
+    skills:
+      - kanji:皿
+    prompt: "{{さら}}に のせる"
+    answer:
+      - 皿
+    reviewed: false
+  - id: g3-皿-003
+    type: kanji.write
+    skills:
+      - kanji:皿
+    prompt: 大{{ざら}}に もる
+    answer:
+      - 皿
+    reviewed: false
+  - id: g3-仕-001
+    type: kanji.write
+    skills:
+      - kanji:仕
+    prompt: "{{し}}ごとを する"
+    answer:
+      - 仕
+    reviewed: false
+  - id: g3-仕-002
+    type: kanji.write
+    skills:
+      - kanji:仕
+    prompt: ゆうしゃの {{し}}ごとは まもる こと
+    answer:
+      - 仕
+    reviewed: false
+  - id: g3-仕-003
+    type: kanji.write
+    skills:
+      - kanji:仕
+    prompt: 絵を {{し}}上げる
+    answer:
+      - 仕
+    reviewed: false
+  - id: g3-使-001
+    type: kanji.write
+    skills:
+      - kanji:使
+    prompt: はさみを {{つか}}う
+    answer:
+      - 使
+    reviewed: false
+  - id: g3-使-002
+    type: kanji.write
+    skills:
+      - kanji:使
+    prompt: まほうを {{つか}}う
+    answer:
+      - 使
+    reviewed: false
+  - id: g3-使-003
+    type: kanji.write
+    skills:
+      - kanji:使
+    prompt: ゆうしゃの {{し}}めい
+    answer:
+      - 使
+    reviewed: false
+  - id: g3-始-001
+    type: kanji.write
+    skills:
+      - kanji:始
+    prompt: じゅぎょうが {{はじ}}まる
+    answer:
+      - 始
+    reviewed: false
+  - id: g3-始-002
+    type: kanji.write
+    skills:
+      - kanji:始
+    prompt: ぼうけんを {{はじ}}める
+    answer:
+      - 始
+    reviewed: false
+  - id: g3-始-003
+    type: kanji.write
+    skills:
+      - kanji:始
+    prompt: "{{し}}ぎょうしき"
+    answer:
+      - 始
+    reviewed: false
+  - id: g3-指-001
+    type: kanji.write
+    skills:
+      - kanji:指
+    prompt: "{{ゆび}}を おる"
+    answer:
+      - 指
+    reviewed: false
+  - id: g3-指-002
+    type: kanji.write
+    skills:
+      - kanji:指
+    prompt: "{{ゆび}}きりで やくそく"
+    answer:
+      - 指
+    reviewed: false
+  - id: g3-指-003
+    type: kanji.write
+    skills:
+      - kanji:指
+    prompt: コンパスが 北を {{さ}}す
+    answer:
+      - 指
+    reviewed: false
+  - id: g3-歯-001
+    type: kanji.write
+    skills:
+      - kanji:歯
+    prompt: "{{は}}を みがく"
+    answer:
+      - 歯
+    reviewed: false
+  - id: g3-歯-002
+    type: kanji.write
+    skills:
+      - kanji:歯
+    prompt: "{{は}}いしゃに 行く"
+    answer:
+      - 歯
+    reviewed: false
+  - id: g3-歯-003
+    type: kanji.write
+    skills:
+      - kanji:歯
+    prompt: 虫{{ば}}に ならない
+    answer:
+      - 歯
+    reviewed: false
+  - id: g3-死-001
+    type: kanji.write
+    skills:
+      - kanji:死
+    prompt: ひっ{{し}}に 走る
+    answer:
+      - 死
+    reviewed: false
+  - id: g3-死-002
+    type: kanji.write
+    skills:
+      - kanji:死
+    prompt: "{{し}}角に かくれる"
+    answer:
+      - 死
+    reviewed: false
+  - id: g3-死-003
+    type: kanji.write
+    skills:
+      - kanji:死
+    prompt: ひっ{{し}}に がんばった
+    answer:
+      - 死
+    reviewed: false
+  - id: g3-詩-001
+    type: kanji.write
+    skills:
+      - kanji:詩
+    prompt: "{{し}}を 書く"
+    answer:
+      - 詩
+    reviewed: false
+  - id: g3-詩-002
+    type: kanji.write
+    skills:
+      - kanji:詩
+    prompt: "{{し}}を 読む"
+    answer:
+      - 詩
+    reviewed: false
+  - id: g3-詩-003
+    type: kanji.write
+    skills:
+      - kanji:詩
+    prompt: "{{し}}人に なりたい"
+    answer:
+      - 詩
+    reviewed: false
+  - id: g3-事-001
+    type: kanji.write
+    skills:
+      - kanji:事
+    prompt: 大{{じ}}な たからもの
+    answer:
+      - 事
+    reviewed: false
+  - id: g3-事-002
+    type: kanji.write
+    skills:
+      - kanji:事
+    prompt: 火{{じ}}に 気を つける
+    answer:
+      - 事
+    reviewed: false
+  - id: g3-事-003
+    type: kanji.write
+    skills:
+      - kanji:事
+    prompt: へん{{じ}}を 書く
+    answer:
+      - 事
+    reviewed: false
+  - id: g3-持-001
+    type: kanji.write
+    skills:
+      - kanji:持
+    prompt: かばんを {{も}}つ
+    answer:
+      - 持
+    reviewed: false
+  - id: g3-持-002
+    type: kanji.write
+    skills:
+      - kanji:持
+    prompt: お金を {{も}}って いる
+    answer:
+      - 持
+    reviewed: false
+  - id: g3-持-003
+    type: kanji.write
+    skills:
+      - kanji:持
+    prompt: 気{{も}}ちが いい
+    answer:
+      - 持
+    reviewed: false
+  - id: g3-次-001
+    type: kanji.write
+    skills:
+      - kanji:次
+    prompt: "{{つぎ}}の 日"
+    answer:
+      - 次
+    reviewed: false
+  - id: g3-次-002
+    type: kanji.write
+    skills:
+      - kanji:次
+    prompt: "{{つぎ}}は だれ"
+    answer:
+      - 次
+    reviewed: false
+  - id: g3-次-003
+    type: kanji.write
+    skills:
+      - kanji:次
+    prompt: "{{じ}}回の ぼうけん"
+    answer:
+      - 次
+    reviewed: false
+  - id: g3-式-001
+    type: kanji.write
+    skills:
+      - kanji:式
+    prompt: 入学{{しき}}に 出る
+    answer:
+      - 式
+    reviewed: false
+  - id: g3-式-002
+    type: kanji.write
+    skills:
+      - kanji:式
+    prompt: そつぎょう{{しき}}
+    answer:
+      - 式
+    reviewed: false
+  - id: g3-式-003
+    type: kanji.write
+    skills:
+      - kanji:式
+    prompt: 計算{{しき}}を 書く
+    answer:
+      - 式
+    reviewed: false
+  - id: g3-実-001
+    type: kanji.write
+    skills:
+      - kanji:実
+    prompt: かきの {{み}}が なる
+    answer:
+      - 実
+    reviewed: false
+  - id: g3-実-002
+    type: kanji.write
+    skills:
+      - kanji:実
+    prompt: 木の {{み}}を ひろう
+    answer:
+      - 実
+    reviewed: false
+  - id: g3-実-003
+    type: kanji.write
+    skills:
+      - kanji:実
+    prompt: "{{じつ}}は ぼく ゆうしゃなんだ"
+    answer:
+      - 実
+    reviewed: false
+  - id: g3-写-001
+    type: kanji.write
+    skills:
+      - kanji:写
+    prompt: ノートに {{うつ}}す
+    answer:
+      - 写
+    reviewed: false
+  - id: g3-写-002
+    type: kanji.write
+    skills:
+      - kanji:写
+    prompt: 手本を {{うつ}}す
+    answer:
+      - 写
+    reviewed: false
+  - id: g3-写-003
+    type: kanji.write
+    skills:
+      - kanji:写
+    prompt: "{{しゃ}}しんを とる"
+    answer:
+      - 写
+    reviewed: false
+  - id: g3-者-001
+    type: kanji.write
+    skills:
+      - kanji:者
+    prompt: い{{しゃ}}さんに みてもらう
+    answer:
+      - 者
+    reviewed: false
+  - id: g3-者-002
+    type: kanji.write
+    skills:
+      - kanji:者
+    prompt: ゆう{{しゃ}}が しゅっぱつする
+    answer:
+      - 者
+    reviewed: false
+  - id: g3-者-003
+    type: kanji.write
+    skills:
+      - kanji:者
+    prompt: 学{{しゃ}}に なりたい
+    answer:
+      - 者
+    reviewed: false
+  - id: g3-主-001
+    type: kanji.write
+    skills:
+      - kanji:主
+    prompt: "{{しゅ}}人公は きみだ"
+    answer:
+      - 主
+    reviewed: false
+  - id: g3-主-002
+    type: kanji.write
+    skills:
+      - kanji:主
+    prompt: 森の {{ぬし}}が あらわれた
+    answer:
+      - 主
+    reviewed: false
+  - id: g3-主-003
+    type: kanji.write
+    skills:
+      - kanji:主
+    prompt: "{{おも}}に 外で あそぶ"
+    answer:
+      - 主
+    reviewed: false
+  - id: g3-取-001
+    type: kanji.write
+    skills:
+      - kanji:取
+    prompt: ボールを {{と}}る
+    answer:
+      - 取
+    reviewed: false
+  - id: g3-取-002
+    type: kanji.write
+    skills:
+      - kanji:取
+    prompt: メモを {{と}}る
+    answer:
+      - 取
+    reviewed: false
+  - id: g3-取-003
+    type: kanji.write
+    skills:
+      - kanji:取
+    prompt: たからを {{と}}り出す
+    answer:
+      - 取
+    reviewed: false
+  - id: g3-守-001
+    type: kanji.write
+    skills:
+      - kanji:守
+    prompt: やくそくを {{まも}}る
+    answer:
+      - 守
+    reviewed: false
+  - id: g3-守-002
+    type: kanji.write
+    skills:
+      - kanji:守
+    prompt: 町を {{まも}}る
+    answer:
+      - 守
+    reviewed: false
+  - id: g3-守-003
+    type: kanji.write
+    skills:
+      - kanji:守
+    prompt: お{{まも}}りを もつ
+    answer:
+      - 守
+    reviewed: false
+  - id: g3-酒-001
+    type: kanji.write
+    skills:
+      - kanji:酒
+    prompt: お{{さけ}}は 大人の のみもの
+    answer:
+      - 酒
+    reviewed: false
+  - id: g3-酒-002
+    type: kanji.write
+    skills:
+      - kanji:酒
+    prompt: 日本{{しゅ}}の びん
+    answer:
+      - 酒
+    reviewed: false
+  - id: g3-酒-003
+    type: kanji.write
+    skills:
+      - kanji:酒
+    prompt: "{{さか}}やさん"
+    answer:
+      - 酒
+    reviewed: false
+  - id: g3-受-001
+    type: kanji.write
+    skills:
+      - kanji:受
+    prompt: テストを {{う}}ける
+    answer:
+      - 受
+    reviewed: false
+  - id: g3-受-002
+    type: kanji.write
+    skills:
+      - kanji:受
+    prompt: ボールを {{う}}け止める
+    answer:
+      - 受
+    reviewed: false
+  - id: g3-受-003
+    type: kanji.write
+    skills:
+      - kanji:受
+    prompt: 電話を {{う}}ける
+    answer:
+      - 受
+    reviewed: false
+  - id: g3-州-001
+    type: kanji.write
+    skills:
+      - kanji:州
+    prompt: 九{{しゅう}}へ 行く
+    answer:
+      - 州
+    reviewed: false
+  - id: g3-州-002
+    type: kanji.write
+    skills:
+      - kanji:州
+    prompt: 本{{しゅう}}は 大きい
+    answer:
+      - 州
+    reviewed: false
+  - id: g3-州-003
+    type: kanji.write
+    skills:
+      - kanji:州
+    prompt: 川の 三角{{す}}
+    answer:
+      - 州
+    reviewed: false
+  - id: g3-拾-001
+    type: kanji.write
+    skills:
+      - kanji:拾
+    prompt: ごみを {{ひろ}}う
+    answer:
+      - 拾
+    reviewed: false
+  - id: g3-拾-002
+    type: kanji.write
+    skills:
+      - kanji:拾
+    prompt: どんぐりを {{ひろ}}う
+    answer:
+      - 拾
+    reviewed: false
+  - id: g3-拾-003
+    type: kanji.write
+    skills:
+      - kanji:拾
+    prompt: たからを {{ひろ}}った
+    answer:
+      - 拾
+    reviewed: false
+  - id: g3-終-001
+    type: kanji.write
+    skills:
+      - kanji:終
+    prompt: じゅぎょうが {{お}}わる
+    answer:
+      - 終
+    reviewed: false
+  - id: g3-終-002
+    type: kanji.write
+    skills:
+      - kanji:終
+    prompt: しゅくだいを {{お}}える
+    answer:
+      - 終
+    reviewed: false
+  - id: g3-終-003
+    type: kanji.write
+    skills:
+      - kanji:終
+    prompt: "{{しゅう}}点の えき"
+    answer:
+      - 終
+    reviewed: false
+  - id: g3-習-001
+    type: kanji.write
+    skills:
+      - kanji:習
+    prompt: ピアノを {{なら}}う
+    answer:
+      - 習
+    reviewed: false
+  - id: g3-習-002
+    type: kanji.write
+    skills:
+      - kanji:習
+    prompt: 字を {{なら}}う
+    answer:
+      - 習
+    reviewed: false
+  - id: g3-習-003
+    type: kanji.write
+    skills:
+      - kanji:習
+    prompt: 学{{しゅう}}の 時間
+    answer:
+      - 習
+    reviewed: false
+  - id: g3-集-001
+    type: kanji.write
+    skills:
+      - kanji:集
+    prompt: 人が {{あつ}}まる
+    answer:
+      - 集
+    reviewed: false
+  - id: g3-集-002
+    type: kanji.write
+    skills:
+      - kanji:集
+    prompt: カードを {{あつ}}める
+    answer:
+      - 集
+    reviewed: false
+  - id: g3-集-003
+    type: kanji.write
+    skills:
+      - kanji:集
+    prompt: 校ていに {{しゅう}}合
+    answer:
+      - 集
+    reviewed: false
+  - id: g3-住-001
+    type: kanji.write
+    skills:
+      - kanji:住
+    prompt: この 町に {{す}}む
+    answer:
+      - 住
+    reviewed: false
+  - id: g3-住-002
+    type: kanji.write
+    skills:
+      - kanji:住
+    prompt: ドラゴンが {{す}}む 山
+    answer:
+      - 住
+    reviewed: false
+  - id: g3-住-003
+    type: kanji.write
+    skills:
+      - kanji:住
+    prompt: "{{じゅう}}たくがい"
+    answer:
+      - 住
+    reviewed: false
+  - id: g3-重-001
+    type: kanji.write
+    skills:
+      - kanji:重
+    prompt: この 石は {{おも}}い
+    answer:
+      - 重
+    reviewed: false
+  - id: g3-重-002
+    type: kanji.write
+    skills:
+      - kanji:重
+    prompt: 本を {{かさ}}ねる
+    answer:
+      - 重
+    reviewed: false
+  - id: g3-重-003
+    type: kanji.write
+    skills:
+      - kanji:重
+    prompt: "{{じゅう}}ような こと"
+    answer:
+      - 重
+    reviewed: false
+  - id: g3-宿-001
+    type: kanji.write
+    skills:
+      - kanji:宿
+    prompt: "{{やど}}に とまる"
+    answer:
+      - 宿
+    reviewed: false
+  - id: g3-宿-002
+    type: kanji.write
+    skills:
+      - kanji:宿
+    prompt: たびの {{やど}}を さがす
+    answer:
+      - 宿
+    reviewed: false
+  - id: g3-宿-003
+    type: kanji.write
+    skills:
+      - kanji:宿
+    prompt: 夏休みの {{しゅく}}だい
+    answer:
+      - 宿
+    reviewed: false
+  - id: g3-所-001
+    type: kanji.write
+    skills:
+      - kanji:所
+    prompt: しずかな {{ところ}}
+    answer:
+      - 所
+    reviewed: false
+  - id: g3-所-002
+    type: kanji.write
+    skills:
+      - kanji:所
+    prompt: 台{{どころ}}で ごはんを 作る
+    answer:
+      - 所
+    reviewed: false
+  - id: g3-所-003
+    type: kanji.write
+    skills:
+      - kanji:所
+    prompt: 花の 名{{しょ}}
+    answer:
+      - 所
+    reviewed: false
+  - id: g3-暑-001
+    type: kanji.write
+    skills:
+      - kanji:暑
+    prompt: 夏は {{あつ}}い
+    answer:
+      - 暑
+    reviewed: false
+  - id: g3-暑-002
+    type: kanji.write
+    skills:
+      - kanji:暑
+    prompt: "{{あつ}}い 日に 水を のむ"
+    answer:
+      - 暑
+    reviewed: false
+  - id: g3-暑-003
+    type: kanji.write
+    skills:
+      - kanji:暑
+    prompt: "{{しょ}}ちゅう 見まい"
+    answer:
+      - 暑
+    reviewed: false
+  - id: g3-助-001
+    type: kanji.write
+    skills:
+      - kanji:助
+    prompt: 友だちを {{たす}}ける
+    answer:
+      - 助
+    reviewed: false
+  - id: g3-助-002
+    type: kanji.write
+    skills:
+      - kanji:助
+    prompt: "{{たす}}けてと さけぶ"
+    answer:
+      - 助
+    reviewed: false
+  - id: g3-助-003
+    type: kanji.write
+    skills:
+      - kanji:助
+    prompt: はかせの {{じょ}}手
+    answer:
+      - 助
+    reviewed: false
+  - id: g3-昭-001
+    type: kanji.write
+    skills:
+      - kanji:昭
+    prompt: "{{しょう}}わの 時だい"
+    answer:
+      - 昭
+    reviewed: false
+  - id: g3-昭-002
+    type: kanji.write
+    skills:
+      - kanji:昭
+    prompt: "{{しょう}}わの 日"
+    answer:
+      - 昭
+    reviewed: false
+  - id: g3-昭-003
+    type: kanji.write
+    skills:
+      - kanji:昭
+    prompt: "{{しょう}}わ 生まれの 先生"
+    answer:
+      - 昭
+    reviewed: false
+  - id: g3-消-001
+    type: kanji.write
+    skills:
+      - kanji:消
+    prompt: 字を {{け}}す
+    answer:
+      - 消
+    reviewed: false
+  - id: g3-消-002
+    type: kanji.write
+    skills:
+      - kanji:消
+    prompt: 電気を {{け}}す
+    answer:
+      - 消
+    reviewed: false
+  - id: g3-消-003
+    type: kanji.write
+    skills:
+      - kanji:消
+    prompt: 火が {{き}}える
+    answer:
+      - 消
+    reviewed: false
+  - id: g3-商-001
+    type: kanji.write
+    skills:
+      - kanji:商
+    prompt: "{{しょう}}店がいで 買いもの"
+    answer:
+      - 商
+    reviewed: false
+  - id: g3-商-002
+    type: kanji.write
+    skills:
+      - kanji:商
+    prompt: たびの {{しょう}}人
+    answer:
+      - 商
+    reviewed: false
+  - id: g3-商-003
+    type: kanji.write
+    skills:
+      - kanji:商
+    prompt: "{{しょう}}ばいを する"
+    answer:
+      - 商
+    reviewed: false
+  - id: g3-章-001
+    type: kanji.write
+    skills:
+      - kanji:章
+    prompt: 文{{しょう}}を 書く
+    answer:
+      - 章
+    reviewed: false
+  - id: g3-章-002
+    type: kanji.write
+    skills:
+      - kanji:章
+    prompt: だい一{{しょう}}が はじまる
+    answer:
+      - 章
+    reviewed: false
+  - id: g3-章-003
+    type: kanji.write
+    skills:
+      - kanji:章
+    prompt: くん{{しょう}}を もらう
+    answer:
+      - 章
+    reviewed: false
+  - id: g3-勝-001
+    type: kanji.write
+    skills:
+      - kanji:勝
+    prompt: しあいに {{か}}つ
+    answer:
+      - 勝
+    reviewed: false
+  - id: g3-勝-002
+    type: kanji.write
+    skills:
+      - kanji:勝
+    prompt: ゆうしゃが {{か}}った
+    answer:
+      - 勝
+    reviewed: false
+  - id: g3-勝-003
+    type: kanji.write
+    skills:
+      - kanji:勝
+    prompt: "{{しょう}}ぶだ"
+    answer:
+      - 勝
+    reviewed: false
+  - id: g3-乗-001
+    type: kanji.write
+    skills:
+      - kanji:乗
+    prompt: 電車に {{の}}る
+    answer:
+      - 乗
+    reviewed: false
+  - id: g3-乗-002
+    type: kanji.write
+    skills:
+      - kanji:乗
+    prompt: 馬に {{の}}る
+    answer:
+      - 乗
+    reviewed: false
+  - id: g3-乗-003
+    type: kanji.write
+    skills:
+      - kanji:乗
+    prompt: バスに {{じょう}}車する
+    answer:
+      - 乗
+    reviewed: false
+  - id: g3-植-001
+    type: kanji.write
+    skills:
+      - kanji:植
+    prompt: 花を {{う}}える
+    answer:
+      - 植
+    reviewed: false
+  - id: g3-植-002
+    type: kanji.write
+    skills:
+      - kanji:植
+    prompt: 木を {{う}}える
+    answer:
+      - 植
+    reviewed: false
+  - id: g3-植-003
+    type: kanji.write
+    skills:
+      - kanji:植
+    prompt: "{{しょく}}ぶつを そだてる"
+    answer:
+      - 植
+    reviewed: false
+  - id: g3-深-001
+    type: kanji.write
+    skills:
+      - kanji:深
+    prompt: "{{ふか}}い 海"
+    answer:
+      - 深
+    reviewed: false
+  - id: g3-深-002
+    type: kanji.write
+    skills:
+      - kanji:深
+    prompt: "{{ふか}}い あな"
+    answer:
+      - 深
+    reviewed: false
+  - id: g3-深-003
+    type: kanji.write
+    skills:
+      - kanji:深
+    prompt: "{{しん}}夜に 目が さめる"
+    answer:
+      - 深
+    reviewed: false
+  - id: g3-申-001
+    type: kanji.write
+    skills:
+      - kanji:申
+    prompt: 山田と {{もう}}します
+    answer:
+      - 申
+    reviewed: false
+  - id: g3-申-002
+    type: kanji.write
+    skills:
+      - kanji:申
+    prompt: 大会に {{もう}}しこむ
+    answer:
+      - 申
+    reviewed: false
+  - id: g3-申-003
+    type: kanji.write
+    skills:
+      - kanji:申
+    prompt: "{{もう}}しわけない"
+    answer:
+      - 申
+    reviewed: false
+  - id: g3-真-001
+    type: kanji.write
+    skills:
+      - kanji:真
+    prompt: "{{ま}}っ赤な りんご"
+    answer:
+      - 真
+    reviewed: false
+  - id: g3-真-002
+    type: kanji.write
+    skills:
+      - kanji:真
+    prompt: "{{ま}}夜中に おきる"
+    answer:
+      - 真
+    reviewed: false
+  - id: g3-真-003
+    type: kanji.write
+    skills:
+      - kanji:真
+    prompt: "{{ま}}ん中に 立つ"
+    answer:
+      - 真
+    reviewed: false
+  - id: g3-神-001
+    type: kanji.write
+    skills:
+      - kanji:神
+    prompt: "{{かみ}}さまに いのる"
+    answer:
+      - 神
+    reviewed: false
+  - id: g3-神-002
+    type: kanji.write
+    skills:
+      - kanji:神
+    prompt: "{{じん}}社に 行く"
+    answer:
+      - 神
+    reviewed: false
+  - id: g3-神-003
+    type: kanji.write
+    skills:
+      - kanji:神
+    prompt: "{{しん}}話の ドラゴン"
+    answer:
+      - 神
+    reviewed: false
+  - id: g3-身-001
+    type: kanji.write
+    skills:
+      - kanji:身
+    prompt: "{{み}}を まもる"
+    answer:
+      - 身
+    reviewed: false
+  - id: g3-身-002
+    type: kanji.write
+    skills:
+      - kanji:身
+    prompt: "{{しん}}長を はかる"
+    answer:
+      - 身
+    reviewed: false
+  - id: g3-身-003
+    type: kanji.write
+    skills:
+      - kanji:身
+    prompt: "{{み}}の まわりを かたづける"
+    answer:
+      - 身
+    reviewed: false
+  - id: g3-進-001
+    type: kanji.write
+    skills:
+      - kanji:進
+    prompt: 前に {{すす}}む
+    answer:
+      - 進
+    reviewed: false
+  - id: g3-進-002
+    type: kanji.write
+    skills:
+      - kanji:進
+    prompt: ゆうしゃは {{すす}}む
+    answer:
+      - 進
+    reviewed: false
+  - id: g3-進-003
+    type: kanji.write
+    skills:
+      - kanji:進
+    prompt: モンスターが {{しん}}かした
+    answer:
+      - 進
+    reviewed: false
+  - id: g3-世-001
+    type: kanji.write
+    skills:
+      - kanji:世
+    prompt: "{{よ}}の中の ふしぎ"
+    answer:
+      - 世
+    reviewed: false
+  - id: g3-世-002
+    type: kanji.write
+    skills:
+      - kanji:世
+    prompt: 犬の お{{せ}}話を する
+    answer:
+      - 世
+    reviewed: false
+  - id: g3-世-003
+    type: kanji.write
+    skills:
+      - kanji:世
+    prompt: "{{せ}}かいを すくう"
+    answer:
+      - 世
+    reviewed: false
+  - id: g3-整-001
+    type: kanji.write
+    skills:
+      - kanji:整
+    prompt: へやを {{せい}}理する
+    answer:
+      - 整
+    reviewed: false
+  - id: g3-整-002
+    type: kanji.write
+    skills:
+      - kanji:整
+    prompt: つくえを {{ととの}}える
+    answer:
+      - 整
+    reviewed: false
+  - id: g3-整-003
+    type: kanji.write
+    skills:
+      - kanji:整
+    prompt: "{{せい}}れつして まつ"
+    answer:
+      - 整
+    reviewed: false
+  - id: g3-昔-001
+    type: kanji.write
+    skills:
+      - kanji:昔
+    prompt: "{{むかし}}の 話"
+    answer:
+      - 昔
+    reviewed: false
+  - id: g3-昔-002
+    type: kanji.write
+    skills:
+      - kanji:昔
+    prompt: "{{むかし}} むかし ある ところに"
+    answer:
+      - 昔
+    reviewed: false
+  - id: g3-昔-003
+    type: kanji.write
+    skills:
+      - kanji:昔
+    prompt: 大{{むかし}}の きょうりゅう
+    answer:
+      - 昔
+    reviewed: false
+  - id: g3-全-001
+    type: kanji.write
+    skills:
+      - kanji:全
+    prompt: "{{ぜん}}力で 走る"
+    answer:
+      - 全
+    reviewed: false
+  - id: g3-全-002
+    type: kanji.write
+    skills:
+      - kanji:全
+    prompt: "{{ぜん}}いん あつまれ"
+    answer:
+      - 全
+    reviewed: false
+  - id: g3-全-003
+    type: kanji.write
+    skills:
+      - kanji:全
+    prompt: "{{まった}}く わからない"
+    answer:
+      - 全
+    reviewed: false
+  - id: g3-想-001
+    type: kanji.write
+    skills:
+      - kanji:想
+    prompt: "{{そう}}ぞうして 絵を かく"
+    answer:
+      - 想
+    reviewed: false
+  - id: g3-想-002
+    type: kanji.write
+    skills:
+      - kanji:想
+    prompt: よ{{そう}}が あたった
+    answer:
+      - 想
+    reviewed: false
+  - id: g3-想-003
+    type: kanji.write
+    skills:
+      - kanji:想
+    prompt: "{{そう}}ぞうの 生きもの"
+    answer:
+      - 想
+    reviewed: false
+  - id: g3-相-001
+    type: kanji.write
+    skills:
+      - kanji:相
+    prompt: "{{あい}}手を 見る"
+    answer:
+      - 相
+    reviewed: false
+  - id: g3-相-002
+    type: kanji.write
+    skills:
+      - kanji:相
+    prompt: 先生に {{そう}}だんする
+    answer:
+      - 相
+    reviewed: false
+  - id: g3-相-003
+    type: kanji.write
+    skills:
+      - kanji:相
+    prompt: "{{あい}}ぼうの モンスター"
+    answer:
+      - 相
+    reviewed: false
+  - id: g3-箱-001
+    type: kanji.write
+    skills:
+      - kanji:箱
+    prompt: "{{はこ}}を あける"
+    answer:
+      - 箱
+    reviewed: false
+  - id: g3-箱-002
+    type: kanji.write
+    skills:
+      - kanji:箱
+    prompt: たから{{ばこ}}を 見つけた
+    answer:
+      - 箱
+    reviewed: false
+  - id: g3-箱-003
+    type: kanji.write
+    skills:
+      - kanji:箱
+    prompt: おもちゃ{{ばこ}}
+    answer:
+      - 箱
+    reviewed: false
+  - id: g3-送-001
+    type: kanji.write
+    skills:
+      - kanji:送
+    prompt: 手紙を {{おく}}る
+    answer:
+      - 送
+    reviewed: false
+  - id: g3-送-002
+    type: kanji.write
+    skills:
+      - kanji:送
+    prompt: 友だちを {{おく}}る
+    answer:
+      - 送
+    reviewed: false
+  - id: g3-送-003
+    type: kanji.write
+    skills:
+      - kanji:送
+    prompt: ほう{{そう}}を 聞く
+    answer:
+      - 送
+    reviewed: false
+  - id: g3-息-001
+    type: kanji.write
+    skills:
+      - kanji:息
+    prompt: "{{いき}}を すう"
+    answer:
+      - 息
+    reviewed: false
+  - id: g3-息-002
+    type: kanji.write
+    skills:
+      - kanji:息
+    prompt: "{{いき}}を とめる"
+    answer:
+      - 息
+    reviewed: false
+  - id: g3-息-003
+    type: kanji.write
+    skills:
+      - kanji:息
+    prompt: 休{{そく}}する
+    answer:
+      - 息
+    reviewed: false
+  - id: g3-速-001
+    type: kanji.write
+    skills:
+      - kanji:速
+    prompt: 足が {{はや}}い
+    answer:
+      - 速
+    reviewed: false
+  - id: g3-速-002
+    type: kanji.write
+    skills:
+      - kanji:速
+    prompt: "{{はや}}く 走る"
+    answer:
+      - 速
+    reviewed: false
+  - id: g3-速-003
+    type: kanji.write
+    skills:
+      - kanji:速
+    prompt: 時{{そく}} 百キロ
+    answer:
+      - 速
+    reviewed: false
+  - id: g3-族-001
+    type: kanji.write
+    skills:
+      - kanji:族
+    prompt: 家{{ぞく}}で 出かける
+    answer:
+      - 族
+    reviewed: false
+  - id: g3-族-002
+    type: kanji.write
+    skills:
+      - kanji:族
+    prompt: 水{{ぞく}}かん
+    answer:
+      - 族
+    reviewed: false
+  - id: g3-族-003
+    type: kanji.write
+    skills:
+      - kanji:族
+    prompt: 王{{ぞく}}の ひみつ
+    answer:
+      - 族
+    reviewed: false
+  - id: g3-他-001
+    type: kanji.write
+    skills:
+      - kanji:他
+    prompt: "{{ほか}}の 人"
+    answer:
+      - 他
+    reviewed: false
+  - id: g3-他-002
+    type: kanji.write
+    skills:
+      - kanji:他
+    prompt: "{{た}}人に やさしく"
+    answer:
+      - 他
+    reviewed: false
+  - id: g3-他-003
+    type: kanji.write
+    skills:
+      - kanji:他
+    prompt: その {{た}}の もの
+    answer:
+      - 他
+    reviewed: false
+  - id: g3-打-001
+    type: kanji.write
+    skills:
+      - kanji:打
+    prompt: ボールを {{う}}つ
+    answer:
+      - 打
+    reviewed: false
+  - id: g3-打-002
+    type: kanji.write
+    skills:
+      - kanji:打
+    prompt: てつを {{う}}つ
+    answer:
+      - 打
+    reviewed: false
+  - id: g3-打-003
+    type: kanji.write
+    skills:
+      - kanji:打
+    prompt: 四番{{だ}}しゃ
+    answer:
+      - 打
+    reviewed: false
+  - id: g3-対-001
+    type: kanji.write
+    skills:
+      - kanji:対
+    prompt: はん{{たい}}の 道
+    answer:
+      - 対
+    reviewed: false
+  - id: g3-対-002
+    type: kanji.write
+    skills:
+      - kanji:対
+    prompt: "{{たい}}せん あいて"
+    answer:
+      - 対
+    reviewed: false
+  - id: g3-対-003
+    type: kanji.write
+    skills:
+      - kanji:対
+    prompt: ぜっ{{たい}} まけない
+    answer:
+      - 対
+    reviewed: false
+  - id: g3-待-001
+    type: kanji.write
+    skills:
+      - kanji:待
+    prompt: 友だちを {{ま}}つ
+    answer:
+      - 待
+    reviewed: false
+  - id: g3-待-002
+    type: kanji.write
+    skills:
+      - kanji:待
+    prompt: ちょっと {{ま}}って
+    answer:
+      - 待
+    reviewed: false
+  - id: g3-待-003
+    type: kanji.write
+    skills:
+      - kanji:待
+    prompt: おたんじょう会に しょう{{たい}}される
+    answer:
+      - 待
+    reviewed: false
+  - id: g3-代-001
+    type: kanji.write
+    skills:
+      - kanji:代
+    prompt: えどの 時{{だい}}
+    answer:
+      - 代
+    reviewed: false
+  - id: g3-代-002
+    type: kanji.write
+    skills:
+      - kanji:代
+    prompt: "{{か}}わりに 行く"
+    answer:
+      - 代
+    reviewed: false
+  - id: g3-代-003
+    type: kanji.write
+    skills:
+      - kanji:代
+    prompt: 電車{{だい}}を はらう
+    answer:
+      - 代
+    reviewed: false
+  - id: g3-第-001
+    type: kanji.write
+    skills:
+      - kanji:第
+    prompt: "{{だい}}一回の 大会"
+    answer:
+      - 第
+    reviewed: false
+  - id: g3-第-002
+    type: kanji.write
+    skills:
+      - kanji:第
+    prompt: "{{だい}}二の ステージ"
+    answer:
+      - 第
+    reviewed: false
+  - id: g3-第-003
+    type: kanji.write
+    skills:
+      - kanji:第
+    prompt: "{{だい}}三しょう"
+    answer:
+      - 第
+    reviewed: false
+  - id: g3-題-001
+    type: kanji.write
+    skills:
+      - kanji:題
+    prompt: "{{だい}}名を 書く"
+    answer:
+      - 題
+    reviewed: false
+  - id: g3-題-002
+    type: kanji.write
+    skills:
+      - kanji:題
+    prompt: もん{{だい}}を とく
+    answer:
+      - 題
+    reviewed: false
+  - id: g3-題-003
+    type: kanji.write
+    skills:
+      - kanji:題
+    prompt: しゅく{{だい}}を する
+    answer:
+      - 題
+    reviewed: false
+  - id: g3-炭-001
+    type: kanji.write
+    skills:
+      - kanji:炭
+    prompt: "{{すみ}}で やく"
+    answer:
+      - 炭
+    reviewed: false
+  - id: g3-炭-002
+    type: kanji.write
+    skills:
+      - kanji:炭
+    prompt: 石{{たん}}を はこぶ
+    answer:
+      - 炭
+    reviewed: false
+  - id: g3-炭-003
+    type: kanji.write
+    skills:
+      - kanji:炭
+    prompt: "{{たん}}さん水を のむ"
+    answer:
+      - 炭
+    reviewed: false
+  - id: g3-短-001
+    type: kanji.write
+    skills:
+      - kanji:短
+    prompt: "{{みじか}}い えんぴつ"
+    answer:
+      - 短
+    reviewed: false
+  - id: g3-短-002
+    type: kanji.write
+    skills:
+      - kanji:短
+    prompt: かみを {{みじか}}く 切る
+    answer:
+      - 短
+    reviewed: false
+  - id: g3-短-003
+    type: kanji.write
+    skills:
+      - kanji:短
+    prompt: "{{たん}}きょり 走"
+    answer:
+      - 短
+    reviewed: false
+  - id: g3-談-001
+    type: kanji.write
+    skills:
+      - kanji:談
+    prompt: そう{{だん}}する
+    answer:
+      - 談
+    reviewed: false
+  - id: g3-談-002
+    type: kanji.write
+    skills:
+      - kanji:談
+    prompt: じょう{{だん}}で わらう
+    answer:
+      - 談
+    reviewed: false
+  - id: g3-談-003
+    type: kanji.write
+    skills:
+      - kanji:談
+    prompt: 先生と めん{{だん}}
+    answer:
+      - 談
+    reviewed: false
+  - id: g3-着-001
+    type: kanji.write
+    skills:
+      - kanji:着
+    prompt: ようふくを {{き}}る
+    answer:
+      - 着
+    reviewed: false
+  - id: g3-着-002
+    type: kanji.write
+    skills:
+      - kanji:着
+    prompt: えきに {{つ}}く
+    answer:
+      - 着
+    reviewed: false
+  - id: g3-着-003
+    type: kanji.write
+    skills:
+      - kanji:着
+    prompt: 一{{ちゃく}}で ゴール
+    answer:
+      - 着
+    reviewed: false
+  - id: g3-柱-001
+    type: kanji.write
+    skills:
+      - kanji:柱
+    prompt: 木の {{はしら}}
+    answer:
+      - 柱
+    reviewed: false
+  - id: g3-柱-002
+    type: kanji.write
+    skills:
+      - kanji:柱
+    prompt: 電{{ちゅう}}の 上に カラス
+    answer:
+      - 柱
+    reviewed: false
+  - id: g3-柱-003
+    type: kanji.write
+    skills:
+      - kanji:柱
+    prompt: 大きな {{はしら}}
+    answer:
+      - 柱
+    reviewed: false
+  - id: g3-注-001
+    type: kanji.write
+    skills:
+      - kanji:注
+    prompt: "{{ちゅう}}いする"
+    answer:
+      - 注
+    reviewed: false
+  - id: g3-注-002
+    type: kanji.write
+    skills:
+      - kanji:注
+    prompt: 水を {{そそ}}ぐ
+    answer:
+      - 注
+    reviewed: false
+  - id: g3-注-003
+    type: kanji.write
+    skills:
+      - kanji:注
+    prompt: ピザを {{ちゅう}}文する
+    answer:
+      - 注
+    reviewed: false
+  - id: g3-丁-001
+    type: kanji.write
+    skills:
+      - kanji:丁
+    prompt: 三{{ちょう}}目の 公園
+    answer:
+      - 丁
+    reviewed: false
+  - id: g3-丁-002
+    type: kanji.write
+    skills:
+      - kanji:丁
+    prompt: ほう{{ちょう}}で 切る
+    answer:
+      - 丁
+    reviewed: false
+  - id: g3-丁-003
+    type: kanji.write
+    skills:
+      - kanji:丁
+    prompt: 字を {{てい}}ねいに 書く
+    answer:
+      - 丁
+    reviewed: false
+  - id: g3-帳-001
+    type: kanji.write
+    skills:
+      - kanji:帳
+    prompt: 手{{ちょう}}に 書く
+    answer:
+      - 帳
+    reviewed: false
+  - id: g3-帳-002
+    type: kanji.write
+    skills:
+      - kanji:帳
+    prompt: れんらく{{ちょう}}を 見せる
+    answer:
+      - 帳
+    reviewed: false
+  - id: g3-帳-003
+    type: kanji.write
+    skills:
+      - kanji:帳
+    prompt: じゆう{{ちょう}}に 絵を かく
+    answer:
+      - 帳
+    reviewed: false
+  - id: g3-調-001
+    type: kanji.write
+    skills:
+      - kanji:調
+    prompt: 図書かんで {{しら}}べる
+    answer:
+      - 調
+    reviewed: false
+  - id: g3-調-002
+    type: kanji.write
+    skills:
+      - kanji:調
+    prompt: "{{ちょう}}子が いい"
+    answer:
+      - 調
+    reviewed: false
+  - id: g3-調-003
+    type: kanji.write
+    skills:
+      - kanji:調
+    prompt: 本で {{しら}}べる
+    answer:
+      - 調
+    reviewed: false
+  - id: g3-追-001
+    type: kanji.write
+    skills:
+      - kanji:追
+    prompt: ねこを {{お}}いかける
+    answer:
+      - 追
+    reviewed: false
+  - id: g3-追-002
+    type: kanji.write
+    skills:
+      - kanji:追
+    prompt: "{{お}}いかけっこ"
+    answer:
+      - 追
+    reviewed: false
+  - id: g3-追-003
+    type: kanji.write
+    skills:
+      - kanji:追
+    prompt: "{{つい}}かの もんだい"
+    answer:
+      - 追
+    reviewed: false
+  - id: g3-定-001
+    type: kanji.write
+    skills:
+      - kanji:定
+    prompt: あしたの よ{{てい}}
+    answer:
+      - 定
+    reviewed: false
+  - id: g3-定-002
+    type: kanji.write
+    skills:
+      - kanji:定
+    prompt: "{{じょう}}ぎで 線を ひく"
+    answer:
+      - 定
+    reviewed: false
+  - id: g3-定-003
+    type: kanji.write
+    skills:
+      - kanji:定
+    prompt: し{{てい}}せきに すわる
+    answer:
+      - 定
+    reviewed: false
+  - id: g3-庭-001
+    type: kanji.write
+    skills:
+      - kanji:庭
+    prompt: "{{にわ}}で あそぶ"
+    answer:
+      - 庭
+    reviewed: false
+  - id: g3-庭-002
+    type: kanji.write
+    skills:
+      - kanji:庭
+    prompt: 校{{てい}}を 走る
+    answer:
+      - 庭
+    reviewed: false
+  - id: g3-庭-003
+    type: kanji.write
+    skills:
+      - kanji:庭
+    prompt: "{{にわ}}に 花を うえる"
+    answer:
+      - 庭
+    reviewed: false
+  - id: g3-笛-001
+    type: kanji.write
+    skills:
+      - kanji:笛
+    prompt: "{{ふえ}}を ふく"
+    answer:
+      - 笛
+    reviewed: false
+  - id: g3-笛-002
+    type: kanji.write
+    skills:
+      - kanji:笛
+    prompt: 口{{ぶえ}}を ふく
+    answer:
+      - 笛
+    reviewed: false
+  - id: g3-笛-003
+    type: kanji.write
+    skills:
+      - kanji:笛
+    prompt: たて{{ぶえ}}の れんしゅう
+    answer:
+      - 笛
+    reviewed: false
+  - id: g3-鉄-001
+    type: kanji.write
+    skills:
+      - kanji:鉄
+    prompt: "{{てつ}}の よろい"
+    answer:
+      - 鉄
+    reviewed: false
+  - id: g3-鉄-002
+    type: kanji.write
+    skills:
+      - kanji:鉄
+    prompt: 地下{{てつ}}に のる
+    answer:
+      - 鉄
+    reviewed: false
+  - id: g3-鉄-003
+    type: kanji.write
+    skills:
+      - kanji:鉄
+    prompt: "{{てつ}}ぼうで さかあがり"
+    answer:
+      - 鉄
+    reviewed: false
+  - id: g3-転-001
+    type: kanji.write
+    skills:
+      - kanji:転
+    prompt: "{{ころ}}んで しまった"
+    answer:
+      - 転
+    reviewed: false
+  - id: g3-転-002
+    type: kanji.write
+    skills:
+      - kanji:転
+    prompt: 自{{てん}}車に のる
+    answer:
+      - 転
+    reviewed: false
+  - id: g3-転-003
+    type: kanji.write
+    skills:
+      - kanji:転
+    prompt: こまが 回{{てん}}する
+    answer:
+      - 転
+    reviewed: false
+  - id: g3-都-001
+    type: kanji.write
+    skills:
+      - kanji:都
+    prompt: 京{{と}}に 行く
+    answer:
+      - 都
+    reviewed: false
+  - id: g3-都-002
+    type: kanji.write
+    skills:
+      - kanji:都
+    prompt: 東京{{と}}に すむ
+    answer:
+      - 都
+    reviewed: false
+  - id: g3-都-003
+    type: kanji.write
+    skills:
+      - kanji:都
+    prompt: "{{みやこ}}の 王さま"
+    answer:
+      - 都
+    reviewed: false
+  - id: g3-度-001
+    type: kanji.write
+    skills:
+      - kanji:度
+    prompt: もう 一{{ど}}
+    answer:
+      - 度
+    reviewed: false
+  - id: g3-度-002
+    type: kanji.write
+    skills:
+      - kanji:度
+    prompt: へやの おん{{ど}}
+    answer:
+      - 度
+    reviewed: false
+  - id: g3-度-003
+    type: kanji.write
+    skills:
+      - kanji:度
+    prompt: 今{{ど}} あそぼう
+    answer:
+      - 度
+    reviewed: false
+  - id: g3-豆-001
+    type: kanji.write
+    skills:
+      - kanji:豆
+    prompt: せつ分に {{まめ}}まきを する
+    answer:
+      - 豆
+    reviewed: false
+  - id: g3-豆-002
+    type: kanji.write
+    skills:
+      - kanji:豆
+    prompt: "{{まめ}}を 食べる"
+    answer:
+      - 豆
+    reviewed: false
+  - id: g3-豆-003
+    type: kanji.write
+    skills:
+      - kanji:豆
+    prompt: なっ{{とう}}を 食べる
+    answer:
+      - 豆
+    reviewed: false
+  - id: g3-島-001
+    type: kanji.write
+    skills:
+      - kanji:島
+    prompt: "{{しま}}へ わたる"
+    answer:
+      - 島
+    reviewed: false
+  - id: g3-島-002
+    type: kanji.write
+    skills:
+      - kanji:島
+    prompt: たからの {{しま}}
+    answer:
+      - 島
+    reviewed: false
+  - id: g3-島-003
+    type: kanji.write
+    skills:
+      - kanji:島
+    prompt: む人{{とう}}で くらす
+    answer:
+      - 島
+    reviewed: false
+  - id: g3-投-001
+    type: kanji.write
+    skills:
+      - kanji:投
+    prompt: ボールを {{な}}げる
+    answer:
+      - 投
+    reviewed: false
+  - id: g3-投-002
+    type: kanji.write
+    skills:
+      - kanji:投
+    prompt: 石を {{な}}げる
+    answer:
+      - 投
+    reviewed: false
+  - id: g3-投-003
+    type: kanji.write
+    skills:
+      - kanji:投
+    prompt: "{{とう}}手が ふりかぶる"
+    answer:
+      - 投
+    reviewed: false
+  - id: g3-湯-001
+    type: kanji.write
+    skills:
+      - kanji:湯
+    prompt: お{{ゆ}}が わく
+    answer:
+      - 湯
+    reviewed: false
+  - id: g3-湯-002
+    type: kanji.write
+    skills:
+      - kanji:湯
+    prompt: "{{ゆ}}げが 出る"
+    answer:
+      - 湯
+    reviewed: false
+  - id: g3-湯-003
+    type: kanji.write
+    skills:
+      - kanji:湯
+    prompt: お{{ゆ}}に つかる
+    answer:
+      - 湯
+    reviewed: false
+  - id: g3-登-001
+    type: kanji.write
+    skills:
+      - kanji:登
+    prompt: 山に {{のぼ}}る
+    answer:
+      - 登
+    reviewed: false
+  - id: g3-登-002
+    type: kanji.write
+    skills:
+      - kanji:登
+    prompt: 木に {{のぼ}}る
+    answer:
+      - 登
+    reviewed: false
+  - id: g3-登-003
+    type: kanji.write
+    skills:
+      - kanji:登
+    prompt: "{{と}}山に 行く"
+    answer:
+      - 登
+    reviewed: false
+  - id: g3-等-001
+    type: kanji.write
+    skills:
+      - kanji:等
+    prompt: 一{{とう}}しょうを とる
+    answer:
+      - 等
+    reviewed: false
+  - id: g3-等-002
+    type: kanji.write
+    skills:
+      - kanji:等
+    prompt: びょう{{どう}}に 分ける
+    answer:
+      - 等
+    reviewed: false
+  - id: g3-等-003
+    type: kanji.write
+    skills:
+      - kanji:等
+    prompt: 二{{とう}}に なった
+    answer:
+      - 等
+    reviewed: false
+  - id: g3-動-001
+    type: kanji.write
+    skills:
+      - kanji:動
+    prompt: 体を {{うご}}かす
+    answer:
+      - 動
+    reviewed: false
+  - id: g3-動-002
+    type: kanji.write
+    skills:
+      - kanji:動
+    prompt: ロボットが {{うご}}く
+    answer:
+      - 動
+    reviewed: false
+  - id: g3-動-003
+    type: kanji.write
+    skills:
+      - kanji:動
+    prompt: "{{どう}}ぶつが すき"
+    answer:
+      - 動
+    reviewed: false
+  - id: g3-童-001
+    type: kanji.write
+    skills:
+      - kanji:童
+    prompt: "{{どう}}話を 読む"
+    answer:
+      - 童
+    reviewed: false
+  - id: g3-童-002
+    type: kanji.write
+    skills:
+      - kanji:童
+    prompt: "{{どう}}ようを 歌う"
+    answer:
+      - 童
+    reviewed: false
+  - id: g3-童-003
+    type: kanji.write
+    skills:
+      - kanji:童
+    prompt: じ{{どう}}会の 話し合い
+    answer:
+      - 童
+    reviewed: false
+  - id: g3-農-001
+    type: kanji.write
+    skills:
+      - kanji:農
+    prompt: "{{のう}}家の 人"
+    answer:
+      - 農
+    reviewed: false
+  - id: g3-農-002
+    type: kanji.write
+    skills:
+      - kanji:農
+    prompt: "{{のう}}ぎょうを する"
+    answer:
+      - 農
+    reviewed: false
+  - id: g3-農-003
+    type: kanji.write
+    skills:
+      - kanji:農
+    prompt: "{{のう}}場で 牛を 見る"
+    answer:
+      - 農
+    reviewed: false
+  - id: g3-波-001
+    type: kanji.write
+    skills:
+      - kanji:波
+    prompt: "{{なみ}}が くる"
+    answer:
+      - 波
+    reviewed: false
+  - id: g3-波-002
+    type: kanji.write
+    skills:
+      - kanji:波
+    prompt: 大きな {{なみ}}に のる
+    answer:
+      - 波
+    reviewed: false
+  - id: g3-波-003
+    type: kanji.write
+    skills:
+      - kanji:波
+    prompt: 電{{ぱ}}が とどく
+    answer:
+      - 波
+    reviewed: false
+  - id: g3-配-001
+    type: kanji.write
+    skills:
+      - kanji:配
+    prompt: プリントを {{くば}}る
+    answer:
+      - 配
+    reviewed: false
+  - id: g3-配-002
+    type: kanji.write
+    skills:
+      - kanji:配
+    prompt: 心{{ぱい}}しないで
+    answer:
+      - 配
+    reviewed: false
+  - id: g3-配-003
+    type: kanji.write
+    skills:
+      - kanji:配
+    prompt: ゆうびんを {{はい}}たつする
+    answer:
+      - 配
+    reviewed: false
+  - id: g3-倍-001
+    type: kanji.write
+    skills:
+      - kanji:倍
+    prompt: 二{{ばい}}の 力
+    answer:
+      - 倍
+    reviewed: false
+  - id: g3-倍-002
+    type: kanji.write
+    skills:
+      - kanji:倍
+    prompt: 三{{ばい}}の 大きさ
+    answer:
+      - 倍
+    reviewed: false
+  - id: g3-倍-003
+    type: kanji.write
+    skills:
+      - kanji:倍
+    prompt: ねだんが {{ばい}}に なった
+    answer:
+      - 倍
+    reviewed: false
+  - id: g3-畑-001
+    type: kanji.write
+    skills:
+      - kanji:畑
+    prompt: "{{はたけ}}で やさいを 作る"
+    answer:
+      - 畑
+    reviewed: false
+  - id: g3-畑-002
+    type: kanji.write
+    skills:
+      - kanji:畑
+    prompt: 田んぼと {{はたけ}}
+    answer:
+      - 畑
+    reviewed: false
+  - id: g3-畑-003
+    type: kanji.write
+    skills:
+      - kanji:畑
+    prompt: 麦{{ばたけ}}
+    answer:
+      - 畑
+    reviewed: false
+  - id: g3-発-001
+    type: kanji.write
+    skills:
+      - kanji:発
+    prompt: ゆうしゃが 出{{ぱつ}}する
+    answer:
+      - 発
+    reviewed: false
+  - id: g3-発-002
+    type: kanji.write
+    skills:
+      - kanji:発
+    prompt: たからを {{はっ}}見した
+    answer:
+      - 発
+    reviewed: false
+  - id: g3-発-003
+    type: kanji.write
+    skills:
+      - kanji:発
+    prompt: "{{はっ}}ぴょうする"
+    answer:
+      - 発
+    reviewed: false
+  - id: g3-反-001
+    type: kanji.write
+    skills:
+      - kanji:反
+    prompt: "{{はん}}たいの 道"
+    answer:
+      - 反
+    reviewed: false
+  - id: g3-反-002
+    type: kanji.write
+    skills:
+      - kanji:反
+    prompt: "{{はん}}せいする"
+    answer:
+      - 反
+    reviewed: false
+  - id: g3-反-003
+    type: kanji.write
+    skills:
+      - kanji:反
+    prompt: 体を {{そ}}らす
+    answer:
+      - 反
+    reviewed: false
+  - id: g3-坂-001
+    type: kanji.write
+    skills:
+      - kanji:坂
+    prompt: "{{さか}}を のぼる"
+    answer:
+      - 坂
+    reviewed: false
+  - id: g3-坂-002
+    type: kanji.write
+    skills:
+      - kanji:坂
+    prompt: 長い {{さか}}道
+    answer:
+      - 坂
+    reviewed: false
+  - id: g3-坂-003
+    type: kanji.write
+    skills:
+      - kanji:坂
+    prompt: 下り{{ざか}}
+    answer:
+      - 坂
+    reviewed: false
+  - id: g3-板-001
+    type: kanji.write
+    skills:
+      - kanji:板
+    prompt: 黒{{ばん}}に 書く
+    answer:
+      - 板
+    reviewed: false
+  - id: g3-板-002
+    type: kanji.write
+    skills:
+      - kanji:板
+    prompt: "{{いた}}を わる"
+    answer:
+      - 板
+    reviewed: false
+  - id: g3-板-003
+    type: kanji.write
+    skills:
+      - kanji:板
+    prompt: まな{{いた}}
+    answer:
+      - 板
+    reviewed: false
+  - id: g3-皮-001
+    type: kanji.write
+    skills:
+      - kanji:皮
+    prompt: りんごの {{かわ}}を むく
+    answer:
+      - 皮
+    reviewed: false
+  - id: g3-皮-002
+    type: kanji.write
+    skills:
+      - kanji:皮
+    prompt: バナナの {{かわ}}
+    answer:
+      - 皮
+    reviewed: false
+  - id: g3-皮-003
+    type: kanji.write
+    skills:
+      - kanji:皮
+    prompt: 毛{{がわ}}の コート
+    answer:
+      - 皮
+    reviewed: false
+  - id: g3-悲-001
+    type: kanji.write
+    skills:
+      - kanji:悲
+    prompt: "{{かな}}しい 話"
+    answer:
+      - 悲
+    reviewed: false
+  - id: g3-悲-002
+    type: kanji.write
+    skills:
+      - kanji:悲
+    prompt: "{{かな}}しくて なく"
+    answer:
+      - 悲
+    reviewed: false
+  - id: g3-悲-003
+    type: kanji.write
+    skills:
+      - kanji:悲
+    prompt: "{{ひ}}鳴を 上げる"
+    answer:
+      - 悲
+    reviewed: false
+  - id: g3-美-001
+    type: kanji.write
+    skills:
+      - kanji:美
+    prompt: "{{うつく}}しい けしき"
+    answer:
+      - 美
+    reviewed: false
+  - id: g3-美-002
+    type: kanji.write
+    skills:
+      - kanji:美
+    prompt: "{{び}}じゅつの 時間"
+    answer:
+      - 美
+    reviewed: false
+  - id: g3-美-003
+    type: kanji.write
+    skills:
+      - kanji:美
+    prompt: "{{うつく}}しい 花"
+    answer:
+      - 美
+    reviewed: false
+  - id: g3-鼻-001
+    type: kanji.write
+    skills:
+      - kanji:鼻
+    prompt: "{{はな}}を かむ"
+    answer:
+      - 鼻
+    reviewed: false
+  - id: g3-鼻-002
+    type: kanji.write
+    skills:
+      - kanji:鼻
+    prompt: ぞうの {{はな}}は 長い
+    answer:
+      - 鼻
+    reviewed: false
+  - id: g3-鼻-003
+    type: kanji.write
+    skills:
+      - kanji:鼻
+    prompt: "{{はな}}ぢが 出た"
+    answer:
+      - 鼻
+    reviewed: false
+  - id: g3-筆-001
+    type: kanji.write
+    skills:
+      - kanji:筆
+    prompt: "{{ふで}}で 書く"
+    answer:
+      - 筆
+    reviewed: false
+  - id: g3-筆-002
+    type: kanji.write
+    skills:
+      - kanji:筆
+    prompt: しゅうじの {{ふで}}
+    answer:
+      - 筆
+    reviewed: false
+  - id: g3-筆-003
+    type: kanji.write
+    skills:
+      - kanji:筆
+    prompt: えん{{ぴつ}}を けずる
+    answer:
+      - 筆
+    reviewed: false
+  - id: g3-氷-001
+    type: kanji.write
+    skills:
+      - kanji:氷
+    prompt: "{{こおり}}が とける"
+    answer:
+      - 氷
+    reviewed: false
+  - id: g3-氷-002
+    type: kanji.write
+    skills:
+      - kanji:氷
+    prompt: かき{{ごおり}}を 食べる
+    answer:
+      - 氷
+    reviewed: false
+  - id: g3-氷-003
+    type: kanji.write
+    skills:
+      - kanji:氷
+    prompt: "{{ひょう}}山に ぶつかる"
+    answer:
+      - 氷
+    reviewed: false
+  - id: g3-表-001
+    type: kanji.write
+    skills:
+      - kanji:表
+    prompt: "{{おもて}}と うら"
+    answer:
+      - 表
+    reviewed: false
+  - id: g3-表-002
+    type: kanji.write
+    skills:
+      - kanji:表
+    prompt: みんなの 前で はっ{{ぴょう}}する
+    answer:
+      - 表
+    reviewed: false
+  - id: g3-表-003
+    type: kanji.write
+    skills:
+      - kanji:表
+    prompt: 時こく{{ひょう}}を 見る
+    answer:
+      - 表
+    reviewed: false
+  - id: g3-病-001
+    type: kanji.write
+    skills:
+      - kanji:病
+    prompt: "{{びょう}}気が なおる"
+    answer:
+      - 病
+    reviewed: false
+  - id: g3-病-002
+    type: kanji.write
+    skills:
+      - kanji:病
+    prompt: "{{びょう}}いんに 行く"
+    answer:
+      - 病
+    reviewed: false
+  - id: g3-病-003
+    type: kanji.write
+    skills:
+      - kanji:病
+    prompt: "{{びょう}}気で 休む"
+    answer:
+      - 病
+    reviewed: false
+  - id: g3-秒-001
+    type: kanji.write
+    skills:
+      - kanji:秒
+    prompt: 十{{びょう}} まつ
+    answer:
+      - 秒
+    reviewed: false
+  - id: g3-秒-002
+    type: kanji.write
+    skills:
+      - kanji:秒
+    prompt: 一{{びょう}}で 答える
+    answer:
+      - 秒
+    reviewed: false
+  - id: g3-秒-003
+    type: kanji.write
+    skills:
+      - kanji:秒
+    prompt: "{{びょう}}しんが 回る"
+    answer:
+      - 秒
+    reviewed: false
+  - id: g3-品-001
+    type: kanji.write
+    skills:
+      - kanji:品
+    prompt: "{{しな}}ものを えらぶ"
+    answer:
+      - 品
+    reviewed: false
+  - id: g3-品-002
+    type: kanji.write
+    skills:
+      - kanji:品
+    prompt: 作{{ひん}}を かざる
+    answer:
+      - 品
+    reviewed: false
+  - id: g3-品-003
+    type: kanji.write
+    skills:
+      - kanji:品
+    prompt: しょう{{ひん}}を もらう
+    answer:
+      - 品
+    reviewed: false
+  - id: g3-負-001
+    type: kanji.write
+    skills:
+      - kanji:負
+    prompt: しあいに {{ま}}ける
+    answer:
+      - 負
+    reviewed: false
+  - id: g3-負-002
+    type: kanji.write
+    skills:
+      - kanji:負
+    prompt: "{{ま}}けないぞ"
+    answer:
+      - 負
+    reviewed: false
+  - id: g3-負-003
+    type: kanji.write
+    skills:
+      - kanji:負
+    prompt: にもつを せ{{お}}う
+    answer:
+      - 負
+    reviewed: false
+  - id: g3-部-001
+    type: kanji.write
+    skills:
+      - kanji:部
+    prompt: サッカー{{ぶ}}に 入る
+    answer:
+      - 部
+    reviewed: false
+  - id: g3-部-002
+    type: kanji.write
+    skills:
+      - kanji:部
+    prompt: ぜん{{ぶ}} 食べた
+    answer:
+      - 部
+    reviewed: false
+  - id: g3-部-003
+    type: kanji.write
+    skills:
+      - kanji:部
+    prompt: 上の {{ぶ}}分
+    answer:
+      - 部
+    reviewed: false
+  - id: g3-服-001
+    type: kanji.write
+    skills:
+      - kanji:服
+    prompt: "{{ふく}}を きる"
+    answer:
+      - 服
+    reviewed: false
+  - id: g3-服-002
+    type: kanji.write
+    skills:
+      - kanji:服
+    prompt: 体そう{{ふく}}に きがえる
+    answer:
+      - 服
+    reviewed: false
+  - id: g3-服-003
+    type: kanji.write
+    skills:
+      - kanji:服
+    prompt: よう{{ふく}}を 買う
+    answer:
+      - 服
+    reviewed: false
+  - id: g3-福-001
+    type: kanji.write
+    skills:
+      - kanji:福
+    prompt: "{{ふく}}の かみ"
+    answer:
+      - 福
+    reviewed: false
+  - id: g3-福-002
+    type: kanji.write
+    skills:
+      - kanji:福
+    prompt: "{{ふく}}わらいで あそぶ"
+    answer:
+      - 福
+    reviewed: false
+  - id: g3-福-003
+    type: kanji.write
+    skills:
+      - kanji:福
+    prompt: "{{ふく}}は うち"
+    answer:
+      - 福
+    reviewed: false
+  - id: g3-物-001
+    type: kanji.write
+    skills:
+      - kanji:物
+    prompt: 食べ{{もの}}を はこぶ
+    answer:
+      - 物
+    reviewed: false
+  - id: g3-物-002
+    type: kanji.write
+    skills:
+      - kanji:物
+    prompt: 生き{{もの}}が すき
+    answer:
+      - 物
+    reviewed: false
+  - id: g3-物-003
+    type: kanji.write
+    skills:
+      - kanji:物
+    prompt: 本{{もの}}の たから
+    answer:
+      - 物
+    reviewed: false
+  - id: g3-平-001
+    type: kanji.write
+    skills:
+      - kanji:平
+    prompt: "{{たい}}らな 道"
+    answer:
+      - 平
+    reviewed: false
+  - id: g3-平-002
+    type: kanji.write
+    skills:
+      - kanji:平
+    prompt: "{{ひら}}がなを 書く"
+    answer:
+      - 平
+    reviewed: false
+  - id: g3-平-003
+    type: kanji.write
+    skills:
+      - kanji:平
+    prompt: "{{へい}}わな 町"
+    answer:
+      - 平
+    reviewed: false
+  - id: g3-返-001
+    type: kanji.write
+    skills:
+      - kanji:返
+    prompt: 本を {{かえ}}す
+    answer:
+      - 返
+    reviewed: false
+  - id: g3-返-002
+    type: kanji.write
+    skills:
+      - kanji:返
+    prompt: "{{へん}}じを する"
+    answer:
+      - 返
+    reviewed: false
+  - id: g3-返-003
+    type: kanji.write
+    skills:
+      - kanji:返
+    prompt: ふり{{かえ}}る
+    answer:
+      - 返
+    reviewed: false
+  - id: g3-勉-001
+    type: kanji.write
+    skills:
+      - kanji:勉
+    prompt: "{{べん}}強を する"
+    answer:
+      - 勉
+    reviewed: false
+  - id: g3-勉-002
+    type: kanji.write
+    skills:
+      - kanji:勉
+    prompt: 毎日 {{べん}}強する
+    answer:
+      - 勉
+    reviewed: false
+  - id: g3-勉-003
+    type: kanji.write
+    skills:
+      - kanji:勉
+    prompt: "{{べん}}強づくえ"
+    answer:
+      - 勉
+    reviewed: false
+  - id: g3-放-001
+    type: kanji.write
+    skills:
+      - kanji:放
+    prompt: とりを 空に {{はな}}す
+    answer:
+      - 放
+    reviewed: false
+  - id: g3-放-002
+    type: kanji.write
+    skills:
+      - kanji:放
+    prompt: "{{ほう}}かごに あそぶ"
+    answer:
+      - 放
+    reviewed: false
+  - id: g3-放-003
+    type: kanji.write
+    skills:
+      - kanji:放
+    prompt: "{{ほう}}そうを 聞く"
+    answer:
+      - 放
+    reviewed: false
+  - id: g3-味-001
+    type: kanji.write
+    skills:
+      - kanji:味
+    prompt: "{{あじ}}を みる"
+    answer:
+      - 味
+    reviewed: false
+  - id: g3-味-002
+    type: kanji.write
+    skills:
+      - kanji:味
+    prompt: いい {{あじ}}が する
+    answer:
+      - 味
+    reviewed: false
+  - id: g3-味-003
+    type: kanji.write
+    skills:
+      - kanji:味
+    prompt: 虫に きょう{{み}}が ある
+    answer:
+      - 味
+    reviewed: false
+  - id: g3-命-001
+    type: kanji.write
+    skills:
+      - kanji:命
+    prompt: "{{いのち}}を 大切に"
+    answer:
+      - 命
+    reviewed: false
+  - id: g3-命-002
+    type: kanji.write
+    skills:
+      - kanji:命
+    prompt: "{{いのち}}の 水"
+    answer:
+      - 命
+    reviewed: false
+  - id: g3-命-003
+    type: kanji.write
+    skills:
+      - kanji:命
+    prompt: 一生けん{{めい}} 走る
+    answer:
+      - 命
+    reviewed: false
+  - id: g3-面-001
+    type: kanji.write
+    skills:
+      - kanji:面
+    prompt: お{{めん}}を かぶる
+    answer:
+      - 面
+    reviewed: false
+  - id: g3-面-002
+    type: kanji.write
+    skills:
+      - kanji:面
+    prompt: 画{{めん}}を 見る
+    answer:
+      - 面
+    reviewed: false
+  - id: g3-面-003
+    type: kanji.write
+    skills:
+      - kanji:面
+    prompt: 地{{めん}}に すわる
+    answer:
+      - 面
+    reviewed: false
+  - id: g3-問-001
+    type: kanji.write
+    skills:
+      - kanji:問
+    prompt: しつ{{もん}}が ある
+    answer:
+      - 問
+    reviewed: false
+  - id: g3-問-002
+    type: kanji.write
+    skills:
+      - kanji:問
+    prompt: なぞを {{と}}う
+    answer:
+      - 問
+    reviewed: false
+  - id: g3-問-003
+    type: kanji.write
+    skills:
+      - kanji:問
+    prompt: "{{もん}}だいを とく"
+    answer:
+      - 問
+    reviewed: false
+  - id: g3-役-001
+    type: kanji.write
+    skills:
+      - kanji:役
+    prompt: しゅ{{やく}}を えんじる
+    answer:
+      - 役
+    reviewed: false
+  - id: g3-役-002
+    type: kanji.write
+    skills:
+      - kanji:役
+    prompt: "{{やく}}に 立つ どうぐ"
+    answer:
+      - 役
+    reviewed: false
+  - id: g3-役-003
+    type: kanji.write
+    skills:
+      - kanji:役
+    prompt: 市{{やく}}しょ
+    answer:
+      - 役
+    reviewed: false
+  - id: g3-薬-001
+    type: kanji.write
+    skills:
+      - kanji:薬
+    prompt: "{{くすり}}を のむ"
+    answer:
+      - 薬
+    reviewed: false
+  - id: g3-薬-002
+    type: kanji.write
+    skills:
+      - kanji:薬
+    prompt: かぜ{{ぐすり}}
+    answer:
+      - 薬
+    reviewed: false
+  - id: g3-薬-003
+    type: kanji.write
+    skills:
+      - kanji:薬
+    prompt: "{{やっ}}きょく"
+    answer:
+      - 薬
+    reviewed: false
+  - id: g3-油-001
+    type: kanji.write
+    skills:
+      - kanji:油
+    prompt: "{{あぶら}}で あげる"
+    answer:
+      - 油
+    reviewed: false
+  - id: g3-油-002
+    type: kanji.write
+    skills:
+      - kanji:油
+    prompt: 石{{ゆ}}ストーブ
+    answer:
+      - 油
+    reviewed: false
+  - id: g3-油-003
+    type: kanji.write
+    skills:
+      - kanji:油
+    prompt: "{{ゆ}}だんするな"
+    answer:
+      - 油
+    reviewed: false
+  - id: g3-由-001
+    type: kanji.write
+    skills:
+      - kanji:由
+    prompt: 自{{ゆう}}に あそぶ
+    answer:
+      - 由
+    reviewed: false
+  - id: g3-由-002
+    type: kanji.write
+    skills:
+      - kanji:由
+    prompt: 理{{ゆう}}を 聞く
+    answer:
+      - 由
+    reviewed: false
+  - id: g3-由-003
+    type: kanji.write
+    skills:
+      - kanji:由
+    prompt: 自{{ゆう}}けんきゅう
+    answer:
+      - 由
+    reviewed: false
+  - id: g3-有-001
+    type: kanji.write
+    skills:
+      - kanji:有
+    prompt: "{{ゆう}}名な お店"
+    answer:
+      - 有
+    reviewed: false
+  - id: g3-有-002
+    type: kanji.write
+    skills:
+      - kanji:有
+    prompt: "{{ゆう}}名な 歌手"
+    answer:
+      - 有
+    reviewed: false
+  - id: g3-有-003
+    type: kanji.write
+    skills:
+      - kanji:有
+    prompt: "{{ゆう}}こうな まほう"
+    answer:
+      - 有
+    reviewed: false
+  - id: g3-遊-001
+    type: kanji.write
+    skills:
+      - kanji:遊
+    prompt: 公園で {{あそ}}ぶ
+    answer:
+      - 遊
+    reviewed: false
+  - id: g3-遊-002
+    type: kanji.write
+    skills:
+      - kanji:遊
+    prompt: 友だちと {{あそ}}ぶ
+    answer:
+      - 遊
+    reviewed: false
+  - id: g3-遊-003
+    type: kanji.write
+    skills:
+      - kanji:遊
+    prompt: "{{ゆう}}園地"
+    answer:
+      - 遊
+    reviewed: false
+  - id: g3-予-001
+    type: kanji.write
+    skills:
+      - kanji:予
+    prompt: あしたの {{よ}}てい
+    answer:
+      - 予
+    reviewed: false
+  - id: g3-予-002
+    type: kanji.write
+    skills:
+      - kanji:予
+    prompt: "{{よ}}そうが あたった"
+    answer:
+      - 予
+    reviewed: false
+  - id: g3-予-003
+    type: kanji.write
+    skills:
+      - kanji:予
+    prompt: 天気{{よ}}ほう
+    answer:
+      - 予
+    reviewed: false
+  - id: g3-羊-001
+    type: kanji.write
+    skills:
+      - kanji:羊
+    prompt: "{{ひつじ}}が いる"
+    answer:
+      - 羊
+    reviewed: false
+  - id: g3-羊-002
+    type: kanji.write
+    skills:
+      - kanji:羊
+    prompt: "{{ひつじ}}を かぞえる"
+    answer:
+      - 羊
+    reviewed: false
+  - id: g3-羊-003
+    type: kanji.write
+    skills:
+      - kanji:羊
+    prompt: "{{よう}}毛の セーター"
+    answer:
+      - 羊
+    reviewed: false
+  - id: g3-洋-001
+    type: kanji.write
+    skills:
+      - kanji:洋
+    prompt: "{{よう}}ふく"
+    answer:
+      - 洋
+    reviewed: false
+  - id: g3-洋-002
+    type: kanji.write
+    skills:
+      - kanji:洋
+    prompt: 西{{よう}}の おしろ
+    answer:
+      - 洋
+    reviewed: false
+  - id: g3-洋-003
+    type: kanji.write
+    skills:
+      - kanji:洋
+    prompt: 太へい{{よう}}
+    answer:
+      - 洋
+    reviewed: false
+  - id: g3-葉-001
+    type: kanji.write
+    skills:
+      - kanji:葉
+    prompt: 木の {{は}}
+    answer:
+      - 葉
+    reviewed: false
+  - id: g3-葉-002
+    type: kanji.write
+    skills:
+      - kanji:葉
+    prompt: 言{{ば}}を おぼえる
+    answer:
+      - 葉
+    reviewed: false
+  - id: g3-葉-003
+    type: kanji.write
+    skills:
+      - kanji:葉
+    prompt: おち{{ば}}を ひろう
+    answer:
+      - 葉
+    reviewed: false
+  - id: g3-陽-001
+    type: kanji.write
+    skills:
+      - kanji:陽
+    prompt: 太{{よう}}が のぼる
+    answer:
+      - 陽
+    reviewed: false
+  - id: g3-陽-002
+    type: kanji.write
+    skills:
+      - kanji:陽
+    prompt: "{{よう}}気な モンスター"
+    answer:
+      - 陽
+    reviewed: false
+  - id: g3-陽-003
+    type: kanji.write
+    skills:
+      - kanji:陽
+    prompt: 太{{よう}}の 光
+    answer:
+      - 陽
+    reviewed: false
+  - id: g3-様-001
+    type: kanji.write
+    skills:
+      - kanji:様
+    prompt: 王{{さま}}の いす
+    answer:
+      - 様
+    reviewed: false
+  - id: g3-様-002
+    type: kanji.write
+    skills:
+      - kanji:様
+    prompt: お日{{さま}}が 出た
+    answer:
+      - 様
+    reviewed: false
+  - id: g3-様-003
+    type: kanji.write
+    skills:
+      - kanji:様
+    prompt: しまも{{よう}}
+    answer:
+      - 様
+    reviewed: false
+  - id: g3-落-001
+    type: kanji.write
+    skills:
+      - kanji:落
+    prompt: りんごが {{お}}ちる
+    answer:
+      - 落
+    reviewed: false
+  - id: g3-落-002
+    type: kanji.write
+    skills:
+      - kanji:落
+    prompt: "{{お}}としものを とどける"
+    answer:
+      - 落
+    reviewed: false
+  - id: g3-落-003
+    type: kanji.write
+    skills:
+      - kanji:落
+    prompt: "{{らっ}}下する"
+    answer:
+      - 落
+    reviewed: false
+  - id: g3-流-001
+    type: kanji.write
+    skills:
+      - kanji:流
+    prompt: 川が {{なが}}れる
+    answer:
+      - 流
+    reviewed: false
+  - id: g3-流-002
+    type: kanji.write
+    skills:
+      - kanji:流
+    prompt: 水を {{なが}}す
+    answer:
+      - 流
+    reviewed: false
+  - id: g3-流-003
+    type: kanji.write
+    skills:
+      - kanji:流
+    prompt: "{{りゅう}}星が 光る"
+    answer:
+      - 流
+    reviewed: false
+  - id: g3-旅-001
+    type: kanji.write
+    skills:
+      - kanji:旅
+    prompt: "{{たび}}に 出る"
+    answer:
+      - 旅
+    reviewed: false
+  - id: g3-旅-002
+    type: kanji.write
+    skills:
+      - kanji:旅
+    prompt: "{{たび}}の なかま"
+    answer:
+      - 旅
+    reviewed: false
+  - id: g3-旅-003
+    type: kanji.write
+    skills:
+      - kanji:旅
+    prompt: "{{りょ}}行に 行く"
+    answer:
+      - 旅
+    reviewed: false
+  - id: g3-両-001
+    type: kanji.write
+    skills:
+      - kanji:両
+    prompt: "{{りょう}}手を 上げる"
+    answer:
+      - 両
+    reviewed: false
+  - id: g3-両-002
+    type: kanji.write
+    skills:
+      - kanji:両
+    prompt: "{{りょう}}親と 出かける"
+    answer:
+      - 両
+    reviewed: false
+  - id: g3-両-003
+    type: kanji.write
+    skills:
+      - kanji:両
+    prompt: "{{りょう}}方 ほしい"
+    answer:
+      - 両
+    reviewed: false
+  - id: g3-緑-001
+    type: kanji.write
+    skills:
+      - kanji:緑
+    prompt: "{{みどり}}の 森"
+    answer:
+      - 緑
+    reviewed: false
+  - id: g3-緑-002
+    type: kanji.write
+    skills:
+      - kanji:緑
+    prompt: "{{みどり}}色の ドラゴン"
+    answer:
+      - 緑
+    reviewed: false
+  - id: g3-緑-003
+    type: kanji.write
+    skills:
+      - kanji:緑
+    prompt: 新{{りょく}}が まぶしい
+    answer:
+      - 緑
+    reviewed: false
+  - id: g3-礼-001
+    type: kanji.write
+    skills:
+      - kanji:礼
+    prompt: お{{れい}}を 言う
+    answer:
+      - 礼
+    reviewed: false
+  - id: g3-礼-002
+    type: kanji.write
+    skills:
+      - kanji:礼
+    prompt: きりつ {{れい}}
+    answer:
+      - 礼
+    reviewed: false
+  - id: g3-礼-003
+    type: kanji.write
+    skills:
+      - kanji:礼
+    prompt: しつ{{れい}}します
+    answer:
+      - 礼
+    reviewed: false
+  - id: g3-列-001
+    type: kanji.write
+    skills:
+      - kanji:列
+    prompt: "{{れつ}}に ならぶ"
+    answer:
+      - 列
+    reviewed: false
+  - id: g3-列-002
+    type: kanji.write
+    skills:
+      - kanji:列
+    prompt: 一{{れつ}}に ならぶ
+    answer:
+      - 列
+    reviewed: false
+  - id: g3-列-003
+    type: kanji.write
+    skills:
+      - kanji:列
+    prompt: 行{{れつ}}が できる
+    answer:
+      - 列
+    reviewed: false
+  - id: g3-練-001
+    type: kanji.write
+    skills:
+      - kanji:練
+    prompt: "{{れん}}しゅうする"
+    answer:
+      - 練
+    reviewed: false
+  - id: g3-練-002
+    type: kanji.write
+    skills:
+      - kanji:練
+    prompt: 毎日 {{れん}}しゅうする
+    answer:
+      - 練
+    reviewed: false
+  - id: g3-練-003
+    type: kanji.write
+    skills:
+      - kanji:練
+    prompt: ゆうしゃの くん{{れん}}
+    answer:
+      - 練
+    reviewed: false
+  - id: g3-路-001
+    type: kanji.write
+    skills:
+      - kanji:路
+    prompt: 道{{ろ}}を わたる
+    answer:
+      - 路
+    reviewed: false
+  - id: g3-路-002
+    type: kanji.write
+    skills:
+      - kanji:路
+    prompt: 電車の 線{{ろ}}
+    answer:
+      - 路
+    reviewed: false
+  - id: g3-路-003
+    type: kanji.write
+    skills:
+      - kanji:路
+    prompt: 通{{ろ}}を 歩く
+    answer:
+      - 路
+    reviewed: false
+  - id: g3-和-001
+    type: kanji.write
+    skills:
+      - kanji:和
+    prompt: "{{わ}}食を 食べる"
+    answer:
+      - 和
+    reviewed: false
+  - id: g3-和-002
+    type: kanji.write
+    skills:
+      - kanji:和
+    prompt: "{{わ}}ふくを きる"
+    answer:
+      - 和
+    reviewed: false
+  - id: g3-和-003
+    type: kanji.write
+    skills:
+      - kanji:和
+    prompt: へい{{わ}}な 町
+    answer:
+      - 和
+    reviewed: false
+  - id: g3-宿題-001
+    type: kanji.write
+    skills:
+      - kanji:宿
+      - kanji:題
+    prompt: きょうの {{しゅくだい}}を する
+    answer:
+      - 宿題
+    reviewed: false
+  - id: g3-問題-001
+    type: kanji.write
+    skills:
+      - kanji:問
+      - kanji:題
+    prompt: むずかしい {{もんだい}}を とく
+    answer:
+      - 問題
+    reviewed: false
+  - id: g3-練習-001
+    type: kanji.write
+    skills:
+      - kanji:練
+      - kanji:習
+    prompt: 字の {{れんしゅう}}を する
+    answer:
+      - 練習
+    reviewed: false
+  - id: g3-世界-001
+    type: kanji.write
+    skills:
+      - kanji:世
+      - kanji:界
+    prompt: "{{せかい}}を すくう ゆうしゃ"
+    answer:
+      - 世界
+    reviewed: false
+  - id: g3-安全-001
+    type: kanji.write
+    skills:
+      - kanji:安
+      - kanji:全
+    prompt: "{{あんぜん}}な 道を 歩く"
+    answer:
+      - 安全
+    reviewed: false
+  - id: g3-運動-001
+    type: kanji.write
+    skills:
+      - kanji:運
+      - kanji:動
+    prompt: "{{うんどう}}会で 走る"
+    answer:
+      - 運動
+    reviewed: false
+  - id: g3-動物-001
+    type: kanji.write
+    skills:
+      - kanji:動
+      - kanji:物
+    prompt: "{{どうぶつ}}園に 行く"
+    answer:
+      - 動物
+    reviewed: false
+  - id: g3-植物-001
+    type: kanji.write
+    skills:
+      - kanji:植
+      - kanji:物
+    prompt: "{{しょくぶつ}}を そだてる"
+    answer:
+      - 植物
+    reviewed: false
+  - id: g3-写真-001
+    type: kanji.write
+    skills:
+      - kanji:写
+      - kanji:真
+    prompt: "{{しゃしん}}を とる"
+    answer:
+      - 写真
+    reviewed: false
+  - id: g3-研究-001
+    type: kanji.write
+    skills:
+      - kanji:研
+      - kanji:究
+    prompt: はかせの {{けんきゅう}}
+    answer:
+      - 研究
+    reviewed: false
+  - id: g3-相談-001
+    type: kanji.write
+    skills:
+      - kanji:相
+      - kanji:談
+    prompt: 先生に {{そうだん}}する
+    answer:
+      - 相談
+    reviewed: false
+  - id: g3-平和-001
+    type: kanji.write
+    skills:
+      - kanji:平
+      - kanji:和
+    prompt: "{{へいわ}}な 町に もどった"
+    answer:
+      - 平和
+    reviewed: false
+  - id: g3-反対-001
+    type: kanji.write
+    skills:
+      - kanji:反
+      - kanji:対
+    prompt: "{{はんたい}}の 方を 見る"
+    answer:
+      - 反対
+    reviewed: false
+  - id: g3-予定-001
+    type: kanji.write
+    skills:
+      - kanji:予
+      - kanji:定
+    prompt: あしたの {{よてい}}
+    answer:
+      - 予定
+    reviewed: false
+  - id: g3-注意-001
+    type: kanji.write
+    skills:
+      - kanji:注
+      - kanji:意
+    prompt: 車に {{ちゅうい}}する
+    answer:
+      - 注意
+    reviewed: false
+  - id: g3-発表-001
+    type: kanji.write
+    skills:
+      - kanji:発
+      - kanji:表
+    prompt: みんなの 前で {{はっぴょう}}する
+    answer:
+      - 発表
+    reviewed: false
+  - id: g3-進化-001
+    type: kanji.write
+    skills:
+      - kanji:進
+      - kanji:化
+    prompt: モンスターが {{しんか}}した
+    answer:
+      - 進化
+    reviewed: false
+  - id: g3-勝負-001
+    type: kanji.write
+    skills:
+      - kanji:勝
+      - kanji:負
+    prompt: いざ {{しょうぶ}}だ
+    answer:
+      - 勝負
+    reviewed: false
+  - id: g3-病院-001
+    type: kanji.write
+    skills:
+      - kanji:病
+      - kanji:院
+    prompt: "{{びょういん}}に 行く"
+    answer:
+      - 病院
+    reviewed: false
+  - id: g3-返事-001
+    type: kanji.write
+    skills:
+      - kanji:返
+      - kanji:事
+    prompt: 手紙の {{へんじ}}を 書く
+    answer:
+      - 返事
+    reviewed: false
+  - id: g3-仕事-001
+    type: kanji.write
+    skills:
+      - kanji:仕
+      - kanji:事
+    prompt: お父さんの {{しごと}}
+    answer:
+      - 仕事
+    reviewed: false
+  - id: g3-全部-001
+    type: kanji.write
+    skills:
+      - kanji:全
+      - kanji:部
+    prompt: "{{ぜんぶ}} 食べた"
+    answer:
+      - 全部
+    reviewed: false
+  - id: g3-洋服-001
+    type: kanji.write
+    skills:
+      - kanji:洋
+      - kanji:服
+    prompt: 新しい {{ようふく}}
+    answer:
+      - 洋服
+    reviewed: false
+  - id: g3-農業-001
+    type: kanji.write
+    skills:
+      - kanji:農
+      - kanji:業
+    prompt: "{{のうぎょう}}を する 人"
+    answer:
+      - 農業
+    reviewed: false
+  - id: g3-放送-001
+    type: kanji.write
+    skills:
+      - kanji:放
+      - kanji:送
+    prompt: テレビの {{ほうそう}}
+    answer:
+      - 放送
+    reviewed: false
+  - id: g3-温度-001
+    type: kanji.write
+    skills:
+      - kanji:温
+      - kanji:度
+    prompt: へやの {{おんど}}を はかる
+    answer:
+      - 温度
+    reviewed: false
+  - id: g3-意味-001
+    type: kanji.write
+    skills:
+      - kanji:意
+      - kanji:味
+    prompt: ことばの {{いみ}}
+    answer:
+      - 意味
+    reviewed: false
+  - id: g3-商品-001
+    type: kanji.write
+    skills:
+      - kanji:商
+      - kanji:品
+    prompt: お店の {{しょうひん}}
+    answer:
+      - 商品
+    reviewed: false
+  - id: g3-住所-001
+    type: kanji.write
+    skills:
+      - kanji:住
+      - kanji:所
+    prompt: "{{じゅうしょ}}を 書く"
+    answer:
+      - 住所
+    reviewed: false
+  - id: g3-整列-001
+    type: kanji.write
+    skills:
+      - kanji:整
+      - kanji:列
+    prompt: 校ていに {{せいれつ}}する
+    answer:
+      - 整列
+    reviewed: false
+  - id: g3-決勝-001
+    type: kanji.write
+    skills:
+      - kanji:決
+      - kanji:勝
+    prompt: "{{けっしょう}}に すすむ"
+    answer:
+      - 決勝
+    reviewed: false
+  - id: g3-予想-001
+    type: kanji.write
+    skills:
+      - kanji:予
+      - kanji:想
+    prompt: "{{よそう}}が あたった"
+    answer:
+      - 予想
+    reviewed: false
+  - id: g3-旅館-001
+    type: kanji.write
+    skills:
+      - kanji:旅
+      - kanji:館
+    prompt: "{{りょかん}}に とまる"
+    answer:
+      - 旅館
+    reviewed: false
+  - id: g3-鉄橋-001
+    type: kanji.write
+    skills:
+      - kanji:鉄
+      - kanji:橋
+    prompt: "{{てっきょう}}を 電車が 通る"
+    answer:
+      - 鉄橋
+    reviewed: false
+  - id: g3-期待-001
+    type: kanji.write
+    skills:
+      - kanji:期
+      - kanji:待
+    prompt: "{{きたい}}して まつ"
+    answer:
+      - 期待
+    reviewed: false
+  - id: g3-主役-001
+    type: kanji.write
+    skills:
+      - kanji:主
+      - kanji:役
+    prompt: げきの {{しゅやく}}
+    answer:
+      - 主役
+    reviewed: false
+  - id: g3-感想-001
+    type: kanji.write
+    skills:
+      - kanji:感
+      - kanji:想
+    prompt: 本の {{かんそう}}を 書く
+    answer:
+      - 感想
+    reviewed: false
+  - id: g3-昭和-001
+    type: kanji.write
+    skills:
+      - kanji:昭
+      - kanji:和
+    prompt: "{{しょうわ}}の 歌"
+    answer:
+      - 昭和
+    reviewed: false

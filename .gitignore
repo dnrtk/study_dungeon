@@ -1,0 +1,9 @@
+node_modules/
+dist/
+tools/.cache/
+data/
+server/web-dist/
+*.log
+test-results/
+playwright-report/
+.vite/

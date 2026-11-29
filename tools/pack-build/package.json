@@ -1,0 +1,7 @@
+{
+  "name": "@kd/pack-build",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node src/main.ts" },
+  "dependencies": { "yaml": "^2.8.0" }
+}

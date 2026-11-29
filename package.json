@@ -1,0 +1,15 @@
+{
+  "name": "kanji-dungeon",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter @kd/app build",
+    "dev": "pnpm --filter @kd/app dev",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "kanjivg-import": "node tools/kanjivg-import/src/main.ts",
+    "pack-lint": "node tools/pack-lint/src/main.ts",
+    "rejudge": "node tools/rejudge/src/main.ts"
+  },
+  "engines": { "node": ">=24" }
+}

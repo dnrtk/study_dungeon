@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "common": {
+    "resamplePoints": 32,
+    "mistouchLengthRatio": 0.02,
+    "mistouchMs": 50,
+    "dotLength": 14,
+    "reverseRatio": 0.7,
+    "minDirectionLength": 10,
+    "traceThreshold": 15,
+    "traceStartTolerance": 22,
+    "stars": { "three": 78, "two": 50 },
+    "beauty": {
+      "shapeWeight": 1.6,
+      "strokeCenterWeight": 120,
+      "strokeLengthWeight": 30,
+      "strokeAngleWeight": 25,
+      "groupSizeWeight": 35,
+      "groupCenterWeight": 120,
+      "aspectWeight": 30,
+      "tooSmallWeight": 40,
+      "offCenterWeight": 60
+    },
+    "hints": {
+      "strokeLengthLog": 0.3,
+      "strokeOffset": 9,
+      "groupSizeLog": 0.22,
+      "groupOffset": 7,
+      "tooSmall": 0.55,
+      "offCenter": 0.14,
+      "aspectLog": 0.3
+    }
+  },
+  "levels": {
+    "easy":   { "strokeCountTolerance": 1, "orderIsError": false, "directionIsError": false, "lengthRelationRatio": 0.9,  "shapeThreshold": 20, "minBeauty": 0 },
+    "normal": { "strokeCountTolerance": 0, "orderIsError": false, "directionIsError": true,  "lengthRelationRatio": 0.95, "shapeThreshold": 16, "minBeauty": 0 },
+    "strict": { "strokeCountTolerance": 0, "orderIsError": true,  "directionIsError": true,  "lengthRelationRatio": 1.0,  "shapeThreshold": 12, "minBeauty": 40 }
+  }
+}
