@@ -28,4 +28,4 @@
 
 - 開発時: `cd server && DATA_DIR=../data CONTENT_DIR=../content WEB_DIR=../web/app/dist go run ./cmd/server` と `pnpm dev`（Vite が /api を 8080 へプロキシ）。
 - 全テスト: `cd server && go test ./...` と `pnpm -r test` と `pnpm --filter @kd/app e2e`。
-- 要件からの意図的な差分は `docs/2026-11-30_実装レポート.html` に記録している。
+- 要件からの意図的な差分は `docs/2026-11-30_かんじダンジョン実装レポート.html` に記録している。

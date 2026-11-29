@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かんじダンジョン 実装レポート（Phase 0〜2）</title>
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #1f2335; --muted: #667085; --line: #e4e2da; --card: #fff;
+  --ok: #1f7a45; --ok-bg: #e7f6ec; --warn: #8a5a00; --warn-bg: #fff4d6; --ng: #b42318; --ng-bg: #fdecea; --note-bg: #eef2ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14161f; --fg: #e8eaf3; --muted: #9aa1b5; --line: #2e3346; --card: #1e2130;
+    --ok: #6fd49a; --ok-bg: #173325; --warn: #f3c86b; --warn-bg: #3a2f12; --ng: #ff8f84; --ng-bg: #3b1a17; --note-bg: #1f2547; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 1rem; line-height: 1.75; }
+main, header, nav { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1.5rem; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.3rem; border-bottom: 2px solid var(--line); padding-bottom: .2rem; margin-top: 2rem; } h3 { font-size: 1.05rem; }
+dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; }
+dl.meta dt { color: var(--muted); }
+dl.meta dd { margin: 0; }
+nav ol { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 2rem; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--card); font-size: .95rem; }
+th, td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+th { background: var(--note-bg); }
+.success { color: var(--ok); font-weight: 700; } .warning { color: var(--warn); font-weight: 700; } .error { color: var(--ng); font-weight: 700; } .muted { color: var(--muted); }
+.note, .callout { border-radius: 10px; padding: .7rem 1rem; margin: 1rem 0; }
+.note { background: var(--note-bg); } .callout.warning { background: var(--warn-bg); color: var(--fg); font-weight: 400; } .callout.success { background: var(--ok-bg); color: var(--fg); font-weight: 400; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .7rem 1rem; overflow-x: auto; font-family: "SF Mono", Menlo, Consolas, "Yu Gothic", monospace; font-size: .875rem; }
+code { font-family: "SF Mono", Menlo, Consolas, "Yu Gothic", monospace; font-size: .9em; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .5rem 1rem; margin: .6rem 0; }
+summary { cursor: pointer; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>かんじダンジョン 実装レポート（Phase 0〜2）</h1>
+  <dl class="meta">
+    <dt>作業日</dt><dd>2026-11-29 夜 〜 2026-11-30 早朝</dd>
+    <dt>対象</dt><dd><code>c:\ws\study_dungeon</code>（要件: <code>docs/requirements.md</code>）</dd>
+    <dt>使用モデル</dt><dd>Claude Opus 5.5（Claude Code）</dd>
+    <dt>コミット</dt><dd>main ブランチ（ローカルのみ、push なし）に Conventional Commits で 3 件</dd>
+    <dt>判断の方針</dt><dd>迷ったら「子どもが楽しんで学習できること」、時間制限で足りない所は「のめりこまない方」に倒した</dd>
+  </dl>
+</header>
+
+<nav aria-label="目次">
+  <ol>
+    <li><a href="#summary">結論</a></li>
+    <li><a href="#start">起動と最初の設定</a></li>
+    <li><a href="#status">フェーズ別の達成状況</a></li>
+    <li><a href="#tests">テスト結果</a></li>
+    <li><a href="#decisions">判断した点（要件との差分）</a></li>
+    <li><a href="#review">起きたら確認してほしいこと</a></li>
+    <li><a href="#next">未実装・次の作業</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="summary">
+  <h2>1. 結論</h2>
+  <p>Phase 0（土台）、Phase 1（学習の中核）、Phase 2（ゲームとテスト対策）の受け入れ基準を、実機確認を除いてすべて実装しました。<code>docker compose up -d --build</code> で起動でき、ブラウザで「ログイン → あいぼう選択 → まなぶ（みる・なぞる・かく）→ 再出題 → ボス戦（さいごの いちげき）→ クエストクリア → ダンジョン」まで通して動くことを、手元のブラウザ操作と Playwright の E2E テストで確認しています。</p>
+  <div class="callout warning">Android タブレット＋ペンでの実機確認（書き心地、遅延、パームリジェクション、画面の向き）はできていません。判定の閾値も合成データで仮決めしたものです。最初は「やさしい」設定で使い、判定ラボと「判定の上書き」で調整してください。</div>
+</section>
+
+<section id="start">
+  <h2>2. 起動と最初の設定</h2>
+  <pre><code class="language-bash">cd c:\ws\study_dungeon
+docker compose up -d --build     # http://&lt;家のサーバ&gt;:8080</code></pre>
+  <ol>
+    <li>最初に開くと保護者アカウント作成画面が出ます（パスワードは argon2id でハッシュ化）。</li>
+    <li>「子どもの登録」で名前・学年・アバター・PIN を登録します。</li>
+    <li><strong>「学習範囲」で学校で習った字だけを有効にしてください。</strong>初期値は「その学年までの全字」で、並びは配当表順（悪・安・暗…）です。</li>
+    <li>「例文の確認」で例文（838 問、すべて <code>reviewed: false</code>）を確認します。未確認でも出題されます（設定で止められます）。</li>
+  </ol>
+  <p class="muted">開発用データ（テスト中に作った「たろう」「じろう」）は <code>tools/.cache/devdata</code> にあり、Docker の <code>./data</code> とは別です。</p>
+</section>
+
+<section id="status">
+  <h2>3. フェーズ別の達成状況</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>受け入れ基準</th><th>状況</th><th>メモ</th></tr></thead>
+    <tbody>
+      <tr><th colspan="3">Phase 0</th></tr>
+      <tr><td>docker compose で起動、タブレット/PC から開ける</td><td class="success">✔</td><td>マルチステージ build、イメージ 59MB、ポート 8080、<code>./data</code>→<code>/data</code>、TZ=Asia/Tokyo</td></tr>
+      <tr><td>初回セットアップ、保護者ログイン、子ども登録と PIN ログイン</td><td class="success">✔</td><td>PIN 5 回失敗で 1 分ロック。保護者セッションは 30 分無操作で失効</td></tr>
+      <tr><td>kanjivg-import が 1026 字を変換し画数が全字一致（テスト付き）</td><td class="success">✔</td><td>学年別字数 80/160/200/202/193/191 を自動テストで確認</td></tr>
+      <tr><td>小3パック（200 字、各 3 文以上）が pack-lint を通る</td><td class="success">✔</td><td>単字 600 文＋熟語 38 問＋まなぶ 200。エラー 0（同音字の注意 358 件は警告のみ）</td></tr>
+      <tr><th colspan="3">Phase 1</th></tr>
+      <tr><td>ペンだけが線になり、手のひらでは何も起きない</td><td class="success">✔（合成イベント）</td><td>pointerType=pen のみ。指は設定で許可。E2E で指タップが描画されないことを確認。実機は未確認</td></tr>
+      <tr><td>判定（画数・形・筆順・向き・長さの関係・画/部品バランス）とフィクスチャ (a)〜(d)</td><td class="success">✔</td><td>(e) は運用後に <code>tools/rejudge --export-labeled</code> で追加する仕組みのみ</td></tr>
+      <tr><td>判定ラボで対応付けとスコアが見える</td><td class="success">✔</td><td>保存済み回答の読み込み、閾値を変えて即再判定</td></tr>
+      <tr><td>まなぶ・書き取り・熟語の書き取り</td><td class="success">✔</td><td>熟語はマスごとに判定し、各字のスキルに記録</td></tr>
+      <tr><td>スケジューラ（FSRS、当日再出題、ニガテ、掘り起こし、間隔上限、キュー）と 90 日シミュレーション</td><td class="success">✔</td><td>go-fsrs v4.0.0（最新版を確認して採用）。平均負荷 13.2 問/日、ノルマ超過 0 日</td></tr>
+      <tr><td>学習時間の計測と制限、利用時間帯、休憩の声かけ</td><td class="success">✔</td><td>15 秒ハートビート、非表示/3 分無操作は不計測、残り 3 分で予告、5 分の猶予</td></tr>
+      <tr><td>保護者画面一式</td><td class="success">✔</td><td>ダッシュボード、記憶マップ、漢字の詳細と書き順再生、判定の上書き（FSRS 再計算）、学習範囲、設定、例文確認</td></tr>
+      <tr><td>毎日のバックアップ</td><td class="success">✔</td><td>4 時の切り替わり後に VACUUM INTO、14 世代。実際に 2 日分作られたのを確認</td></tr>
+      <tr><th colspan="3">Phase 2</th></tr>
+      <tr><td>カード図鑑（ランク、さび、にげだした）と「さいごの いちげき」</td><td class="success">✔</td><td></td></tr>
+      <tr><td>報酬と台帳、台帳合計＝残高のテスト</td><td class="success">✔</td><td>不正解・わからないでも減らさず、少しもらえる</td></tr>
+      <tr><td>タマゴ、育成と進化（パーツ合成 SVG、30 種）、あいぼう</td><td class="success">✔</td><td>30 種×3 段階＝90 体が全部異なる SVG になることをテスト。名前はすべてオリジナル</td></tr>
+      <tr><td>ダンジョン（フロア、ターン制、ボス、チェックポイント、かんじまほう）</td><td class="success">✔</td><td>シード固定。コイン/アイテム/経験値はサーバで上限</td></tr>
+      <tr><td>おたのしみ解放と区切りのよい終了</td><td class="success">✔</td><td>バトル終了後に「きょうは ここまで」で保存</td></tr>
+      <tr><td>おみせ、連続日数とおやすみチケット</td><td class="success">✔</td><td>チケットは週 1 枚自動（上限 3）、保護者も配れる</td></tr>
+      <tr><td>テスト対策（前倒しとふりかえり）</td><td class="success">✔</td><td>10・5・2 日前、7・21・60 日後</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="tests">
+  <h2>4. テスト結果</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>対象</th><th>結果</th></tr></thead>
+    <tbody>
+      <tr><td>Go（app / auth / clock / scheduler / usage）</td><td class="success">全パス</td></tr>
+      <tr><td>judge（フィクスチャ a〜d ほか）</td><td class="success">53 passed / 1 skipped（e: データ待ち）</td></tr>
+      <tr><td>battle / monster-art / kanjivg-import / pack-lint</td><td class="success">5 / 2 / 3 / 5 passed</td></tr>
+      <tr><td>Playwright E2E（1280×800、ペン合成）</td><td class="success">1 passed：学習 1 日分 → ボス → クリア → ダンジョン → 保護者ダッシュボード</td></tr>
+      <tr><td>TypeScript 型チェック（全パッケージ）</td><td class="success">エラー 0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>確認中に見つけて直した主な不具合：回答直後に勝手に次の問題へ進む、筆順アニメで未描画の画が点で見える、書いている最中に右列の吹き出しの長さでキャンバスが左右にずれる、空配列が <code>null</code> で返り画面が落ちる。</p>
+</section>
+
+<section id="decisions">
+  <h2>5. 判断した点（要件との差分）</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>項目</th><th>判断</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td>おたのしみ時間の対象</td><td>ダンジョンに加えて<strong>モンスター小屋とおみせもおたのしみ時間で計測し、ノルマ達成までは開けない</strong>。ホームと図鑑は計測しない</td><td>のめりこみ防止。タマゴはホームでかえせるので学習の楽しみは残る</td></tr>
+      <tr><td>ノルマ後の追加学習</td><td>新しい字の上限に達し復習もなければ「ぜんぶ おわり」で終わる（同じ字の無限練習で時間を稼げない）</td><td>のめりこみ防止。初日はノルマが 3 問（新しい字 3 つ）と小さめ</td></tr>
+      <tr><td>今日だけ時間制限OFF</td><td>時間の上限は外すが、ノルマ達成でおたのしみが開く仕組みはそのまま。保護者が「＋5 分」すればノルマ前でも遊べる</td><td>「勉強せずに遊ぶ日」は保護者の明示操作に限る</td></tr>
+      <tr><td>ボス戦</td><td>同じ字を 2 回まちがえたら、お手本を写した上で命中扱いにしてボスを必ず倒せるようにした</td><td>疲れた子が抜けられなくなるのを防ぐ</td></tr>
+      <tr><td>当日の再出題</td><td>1 日 3 回まちがえた字はそれ以上再出題せず、ボス戦でまとめて出す</td><td>同上</td></tr>
+      <tr><td>なぞり書き</td><td>同じ画を 3 回失敗したら受け入れて先へ進む</td><td>行き詰まり防止</td></tr>
+      <tr><td>FSRS</td><td>go-fsrs <strong>v4.0.0</strong>、短期スケジューリング無効、日単位。Again は必ず翌日に出す</td><td>要件 4.3「当日中に数回 → 翌日 → 数日後」</td></tr>
+      <tr><td>ニガテ</td><td>「Again の回数」は学習初回の Again も含めて数え、ニガテが外れたら 0 に戻す</td><td>外れた直後に 1 回の失敗で再びニガテになるのを防ぐ</td></tr>
+      <tr><td>「学習中→復習中」</td><td>新しい字は初日は学習中、別の日に正解したら復習中</td><td>4.1 の状態遷移の解釈</td></tr>
+      <tr><td>例文の漢字</td><td>例文の中の漢字は主に 1・2 年の字にし、3 年の字は答えのマスだけにした</td><td>まだ習っていない 3 年の字で読めなくなるのを避ける。読みのルビは付けていない</td></tr>
+      <tr><td>熟語</td><td>マスにするのは 3 年の字だけ（1・2 年の字は文中に印字）</td><td>1・2 年の字のスキルを作らずに済み、パックが小 3 だけで閉じる</td></tr>
+      <tr><td>読みのデータ</td><td>KANJIDIC2 の読みで照合（小学校で習う読みの表は未入手）</td><td>pack-lint の読み照合は連濁・促音も許容</td></tr>
+      <tr><td>配当表の並び</td><td>学年内は最初の読みの五十音順で近似</td><td>配当表の正確な並びのデータが無いため。単元名は保護者が編集可能</td></tr>
+      <tr><td>SQLite 接続</td><td>WAL・接続 4 本</td><td>1 本だとトランザクション中の読み取りで固まった</td></tr>
+      <tr><td>sqlc</td><td>採用（Docker の sqlc/sqlc で生成）</td><td>要件どおり。生成コードはコミット済みなのでビルドに Docker は不要</td></tr>
+      <tr><td>効果音</td><td>Web Audio で合成、オン/オフ可（BGM は無し）</td><td>音源ファイル不要。BGM は集中を妨げるので見送り</td></tr>
+      <tr><td>フォント</td><td>BIZ UDP ゴシック（OFL）を同梱</td><td>外部通信なし</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="review">
+  <h2>6. 起きたら確認してほしいこと</h2>
+  <ol>
+    <li><strong>実機</strong>：タブレット＋ペンで書き心地、パームリジェクション、画面の大きさ（書くマスは最大 460px）。</li>
+    <li><strong>例文</strong>：838 問は私の下書きです。「例文の確認」で不自然な文を直すか無効にしてください（例：同じ読みの字が入りうる文）。<code>node tools/pack-lint/src/main.ts --verbose</code> で同音字の警告一覧が見られます。</li>
+    <li><strong>判定の甘さ/厳しさ</strong>：合成ノイズ（各画を最大 ±12 ずらす）でも「やさしい」で正解・★★ になる程度に設定しています。子どもの実際の字で判定ラボを使い、<code>web/packages/judge/judge-config.json</code> を調整してください。</li>
+    <li><strong>ゲームの数値</strong>：<code>content/game/*.json</code>（報酬・敵の強さなど）。序盤は 1 体だと 4 階あたりで全滅します。</li>
+    <li><strong>モンスターの名前と絵</strong>：オリジナルにしたつもりですが、既存作品に似ていると感じるものがあれば差し替えてください（<code>content/game/species.json</code>）。</li>
+  </ol>
+</section>
+
+<section id="next">
+  <h2>7. 未実装・次の作業</h2>
+  <ul>
+    <li>Phase 3 全般：画同士の関係・とめ/はね/はらい、上書きデータからの閾値提案、HTTPS/PWA、読みの問題（<code>kanji.read</code> は型だけ用意）、FSRS パラメータ最適化、小 4 パック。</li>
+    <li>SHOULD のうち未対応：OpenAPI による型生成、BGM、長期休み明けの「数日に分けて出す」は 1 日 30 問上限のみで対応。</li>
+    <li>3.4 (e) の実データフィクスチャ：運用後に <code>node tools/rejudge/src/main.ts --db data/kanji-dungeon.sqlite --export-labeled</code> で生成。</li>
+    <li>実機での E2E は未実施。</li>
+  </ul>
+  <details>
+    <summary>主なディレクトリ</summary>
+    <pre><code>server/            Go（api, app=サービス層, scheduler, usage, game, content, store(sqlc), auth, clock）
+web/app/           React（/kid と /parent）
+web/packages/      judge, item-types, monster-art, battle
+content/           kanjivg(1026字), kanji, packs/kanji-g3, game
+tools/             kanjivg-import, pack-build, pack-lint, rejudge
+docs/requirements.md  要件定義書（元の dcos/ からコピー）</code></pre>
+  </details>
+</section>
+</main>
+</body>
+</html>
