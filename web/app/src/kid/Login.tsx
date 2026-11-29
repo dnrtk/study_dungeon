@@ -1,0 +1,107 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { ApiError, get, post } from '../api';
+import { reasonText, ui } from '../text/kid';
+import { avatarEmoji } from './KidShell';
+
+interface ChildSummary {
+  id: number;
+  name: string;
+  avatar: string;
+  grade: number;
+  hasPin: boolean;
+}
+
+/** Child login: tap your avatar, then the 4-digit PIN (2.1). */
+export function KidLogin() {
+  const nav = useNavigate();
+  const qc = useQueryClient();
+  const children = useQuery({ queryKey: ['children-public'], queryFn: () => get<ChildSummary[]>('/auth/children') });
+  const [sel, setSel] = useState<ChildSummary | null>(null);
+  const [pin, setPin] = useState('');
+  const [err, setErr] = useState('');
+
+  const login = async (c: ChildSummary, p: string) => {
+    try {
+      await post('/auth/child/login', { childId: c.id, pin: p });
+      await qc.invalidateQueries();
+      nav('/kid', { replace: true });
+    } catch (e) {
+      setPin('');
+      if (e instanceof ApiError) setErr(e.code === 'pin_locked' ? ui.pinLocked : reasonText[e.code] ?? ui.pinWrong);
+      else setErr(ui.error);
+    }
+  };
+
+  const choose = (c: ChildSummary) => {
+    setErr('');
+    setPin('');
+    if (!c.hasPin) void login(c, '');
+    else setSel(c);
+  };
+
+  const press = (d: string) => {
+    if (!sel) return;
+    const next = (pin + d).slice(0, 4);
+    setPin(next);
+    if (next.length === 4) void login(sel, next);
+  };
+
+  return (
+    <div className="kd-login">
+      <h1 className="kd-logo">{ui.appName}</h1>
+      {!sel && (
+        <>
+          <h2>{ui.whoAreYou}</h2>
+          <div className="kd-avatar-grid">
+            {(children.data ?? []).map((c) => (
+              <button type="button" key={c.id} className="kd-avatar-btn" onClick={() => choose(c)}>
+                <span className="kd-avatar-big" aria-hidden="true">
+                  {avatarEmoji(c.avatar)}
+                </span>
+                <span>{c.name}</span>
+              </button>
+            ))}
+          </div>
+          {children.data && children.data.length === 0 && <p className="kd-muted">おうちの ひとに とうろくして もらってね</p>}
+        </>
+      )}
+      {sel && (
+        <div className="kd-pin">
+          <p className="kd-avatar-big" aria-hidden="true">
+            {avatarEmoji(sel.avatar)}
+          </p>
+          <h2>{ui.pin}</h2>
+          <div className="kd-pin-dots" aria-label={`${pin.length}もじ にゅうりょく`}>
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className={i < pin.length ? 'is-on' : ''} />
+            ))}
+          </div>
+          <div className="kd-pin-pad">
+            {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '←'].map((d, i) =>
+              d === '' ? (
+                <span key={i} />
+              ) : (
+                <button type="button" key={i} className="kd-pin-key" onClick={() => (d === '←' ? setPin(pin.slice(0, -1)) : press(d))} aria-label={d === '←' ? 'ひとつ けす' : d}>
+                  {d}
+                </button>
+              ),
+            )}
+          </div>
+          <button type="button" className="kd-btn is-soft" onClick={() => setSel(null)}>
+            もどる
+          </button>
+        </div>
+      )}
+      {err && (
+        <p className="kd-error" role="alert">
+          {err}
+        </p>
+      )}
+      <Link to="/parent/login" className="kd-parent-link">
+        {ui.parentLink}
+      </Link>
+    </div>
+  );
+}

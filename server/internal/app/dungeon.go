@@ -106,7 +106,7 @@ type FloorResult struct {
 func (a *App) SubmitFloor(ctx context.Context, childID, runID int64, in FloorInput) (FloorResult, error) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	var fr FloorResult
+	fr := FloorResult{Events: []game.Event{}}
 	err := a.St.Tx(ctx, func(q *db.Queries) error {
 		run, err := q.GetRun(ctx, db.GetRunParams{ID: runID, ChildID: childID})
 		if err != nil {

@@ -104,7 +104,7 @@ func (a *App) Dashboard(ctx context.Context, childID int64) (Dashboard, error) {
 	if err != nil {
 		return Dashboard{}, err
 	}
-	var db_ Dashboard
+	db_ := Dashboard{Nigate: []NigateRow{}, History: []DayStat{}}
 	db_.Child = ChildSummary{ID: d.child.ID, Name: d.child.Name, Avatar: d.child.Avatar, Grade: d.child.Grade, HasPin: d.child.PinHash != ""}
 	db_.Day = d.day
 	u, err := a.usageRow(ctx, q, childID, d.day)
@@ -249,7 +249,7 @@ func (a *App) SkillMap(ctx context.Context, childID int64) (map[string]any, erro
 	if err != nil {
 		return nil, err
 	}
-	var tiles []MapTile
+	tiles := []MapTile{}
 	for _, s := range d.cache.skills {
 		t := MapTile{SkillID: s.ID, Char: s.Data.Char, UnitID: s.UnitID, CourseID: s.CourseID, Grade: s.Grade, Status: scheduler.StatusNew, Category: "new", Enabled: enabled[s.ID]}
 		if st, ok := d.states.states[s.ID]; ok && st.Card.Reps > 0 {
@@ -271,7 +271,7 @@ func (a *App) SkillMap(ctx context.Context, childID int64) (map[string]any, erro
 		}
 		tiles = append(tiles, t)
 	}
-	var courses []db.Course
+	courses := []db.Course{}
 	for _, c := range d.cache.courses {
 		courses = append(courses, c)
 	}
@@ -334,7 +334,7 @@ func (a *App) AttemptDetail(ctx context.Context, attemptID int64) (map[string]an
 	if it := c.items[at.ItemID]; it != nil {
 		out["item"] = ItemView{ID: it.ID, Type: it.Type, Prompt: it.Prompt, Answer: it.Answer, Skills: it.Skills, Reviewed: it.Reviewed == 1}
 	}
-	var chars []map[string]string
+	chars := []map[string]string{}
 	for _, b := range boxes {
 		if si := c.byID[b.SkillID]; si != nil && len(si.StrokeData) > 8 {
 			chars = append(chars, map[string]string{"skillId": b.SkillID, "char": si.Data.Char, "code": si.StrokeData[8:]})
@@ -579,11 +579,11 @@ func (a *App) Scope(ctx context.Context, childID int64) (map[string]any, error) 
 		UnitID  string `json:"unitId"`
 		Enabled bool   `json:"enabled"`
 	}
-	var skills []sk
+	skills := []sk{}
 	for _, s := range c.skills {
 		skills = append(skills, sk{ID: s.ID, Char: s.Data.Char, UnitID: s.UnitID, Enabled: enabled[s.ID]})
 	}
-	var courses []db.Course
+	courses := []db.Course{}
 	for _, co := range c.courses {
 		courses = append(courses, co)
 	}

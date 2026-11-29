@@ -1,0 +1,36 @@
+import { Link } from 'react-router';
+
+/** このアプリについて: credits and licenses (3.1 requires the KanjiVG credit). */
+export function About() {
+  return (
+    <div className="p-shell">
+      <main className="p-main">
+        <section className="p-card">
+          <h1>このアプリについて</h1>
+          <p>かんじダンジョンは、家庭内で使う漢字の書き取り練習アプリです。外部へのデータ送信・広告・課金はありません。</p>
+          <h2>使わせていただいているデータ・素材</h2>
+          <ul className="p-credits">
+            <li>
+              <strong>KanjiVG</strong>（筆順・字形データ） © Ulrich Apel — <a href="https://kanjivg.tagaini.net/">kanjivg.tagaini.net</a>{' '}
+              — <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。アプリ内のお手本と筆順アニメはこのデータを変換して使っています。
+            </li>
+            <li>
+              <strong>KANJIDIC2</strong>（読み・学年） © Electronic Dictionary Research and Development Group — <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>
+            </li>
+            <li>
+              <strong>BIZ UDPゴシック</strong>（フォント） © The BIZ UDGothic Project Authors — SIL Open Font License 1.1
+            </li>
+            <li>
+              <strong>go-fsrs</strong>（復習スケジューラ FSRS） — MIT License
+            </li>
+            <li>React, React Router, TanStack Query, Vite（MIT）、modernc.org/sqlite（BSD-3-Clause）、goose（MIT）ほか。一覧はリポジトリの THIRD_PARTY.md を参照してください。</li>
+          </ul>
+          <p>モンスターの名前と絵はこのアプリのオリジナルです。効果音は Web Audio で合成しています。</p>
+          <p>
+            <Link to="/">もどる</Link>
+          </p>
+        </section>
+      </main>
+    </div>
+  );
+}

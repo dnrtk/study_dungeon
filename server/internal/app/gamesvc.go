@@ -205,7 +205,7 @@ func (a *App) Cards(ctx context.Context, childID int64) (map[string]any, error) 
 	if err != nil {
 		return nil, err
 	}
-	var cards []CardView
+	cards := []CardView{}
 	for _, s := range d.cache.skills {
 		cv := CardView{SkillID: s.ID, Char: s.Data.Char, CourseID: s.CourseID, Grade: s.Grade, Rank: scheduler.RankSilhouette, Status: scheduler.StatusNew, Type: s.MonsterType}
 		if len(s.StrokeData) > 8 {
@@ -218,7 +218,7 @@ func (a *App) Cards(ctx context.Context, childID int64) (map[string]any, error) 
 		}
 		cards = append(cards, cv)
 	}
-	var courses []map[string]any
+	courses := []map[string]any{}
 	for _, c := range d.cache.courses {
 		courses = append(courses, map[string]any{"id": c.ID, "grade": c.Grade, "title": c.Title})
 	}
@@ -237,7 +237,7 @@ func (a *App) CardDetail(ctx context.Context, childID int64, skillID string) (ma
 		return nil, ErrNotFound
 	}
 	out := map[string]any{"char": a.charInfo(d, skillID)}
-	var examples []string
+	examples := []string{}
 	for _, it := range d.eligibleWriteItems(skillID) {
 		if len(examples) < 3 {
 			examples = append(examples, it.Prompt)
@@ -459,7 +459,7 @@ func (a *App) Feed(ctx context.Context, childID, id int64, item string) ([]game.
 	}
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	var events []game.Event
+	events := []game.Event{}
 	err := a.St.Tx(ctx, func(q *db.Queries) error {
 		m, err := q.GetMonster(ctx, db.GetMonsterParams{ID: id, ChildID: childID})
 		if err != nil {
@@ -479,7 +479,8 @@ func (a *App) Feed(ctx context.Context, childID, id int64, item string) ([]game.
 		if err := gc.Add(ctx, game.KindExp, int(si.Value), "feed", 0, fmt.Sprintf("monster:%d", m.ID)); err != nil {
 			return err
 		}
-		events, err = gc.GrowMonster(ctx, a.Game, m, int(si.Value))
+		ev, err := gc.GrowMonster(ctx, a.Game, m, int(si.Value))
+		events = append(events, ev...)
 		return err
 	})
 	return events, err

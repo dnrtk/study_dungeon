@@ -2,25 +2,68 @@
   "_doc": "ダンジョンの数値。乱数はシード固定。1フロアのコインとアイテムはサーバで上限をかける。",
   "roomsMin": 3,
   "roomsMax": 5,
-  "roomWeights": { "enemy": 50, "treasure": 20, "spring": 15, "empty": 15 },
+  "roomWeights": {
+    "enemy": 50,
+    "treasure": 20,
+    "spring": 15,
+    "empty": 15
+  },
   "bossEvery": 5,
   "checkpointEvery": 5,
-  "enemyLevel": { "base": 1, "perFloor": 1.2 },
-  "enemiesPerBattle": [1, 2],
+  "enemyLevel": {
+    "base": 1,
+    "perFloor": 1.2
+  },
+  "enemiesPerBattle": [
+    1,
+    2
+  ],
   "bossHpMultiplier": 3,
   "bossLevelBonus": 3,
-  "treasureCoins": [4, 12],
+  "treasureCoins": [
+    4,
+    12
+  ],
   "treasureItemChance": 0.25,
-  "treasureItems": ["onigiri", "onigiri", "genki", "food"],
+  "treasureItems": [
+    "onigiri",
+    "onigiri",
+    "genki",
+    "food"
+  ],
   "springHeal": 0.5,
-  "enemyCoins": { "base": 2, "perLevel": 1 },
-  "enemyExp": { "base": 6, "perLevel": 3 },
+  "enemyCoins": {
+    "base": 2,
+    "perLevel": 1
+  },
+  "enemyExp": {
+    "base": 6,
+    "perLevel": 3
+  },
   "bossCoins": 25,
-  "coinCapPerFloor": { "base": 30, "perFloor": 4 },
+  "coinCapPerFloor": {
+    "base": 30,
+    "perFloor": 4
+  },
   "itemCapPerFloor": 3,
-  "expCapPerFloor": { "base": 120, "perFloor": 30 },
-  "attack": { "power": 40, "variance": 0.1 },
-  "skill": { "cooldown": 2, "accuracy": 0.9 },
-  "magic": { "manaCost": 5, "power": 110, "hitsAll": true },
-  "escapeChance": 0.7
+  "expCapPerFloor": {
+    "base": 120,
+    "perFloor": 30
+  },
+  "attack": {
+    "power": 40,
+    "variance": 0.1
+  },
+  "skill": {
+    "cooldown": 2,
+    "accuracy": 0.9
+  },
+  "magic": {
+    "manaCost": 5,
+    "power": 110,
+    "hitsAll": true
+  },
+  "escapeChance": 0.7,
+  "damageScale": 1.7,
+  "enemyStatScale": 0.62
 }

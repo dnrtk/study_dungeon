@@ -673,7 +673,7 @@ func (a *App) RecordAttempt(ctx context.Context, childID int64, in AttemptInput)
 		}
 		events = append(events, ev...)
 		res.Reward.Coins, res.Reward.Exp, res.Reward.EggSteps = grant.Coins, grant.Exp, grant.EggSteps
-		res.Events = events
+		res.Events = append([]game.Event{}, events...)
 		res.Progress, res.Boss = progressOf(p), bossOf(p)
 		return nil
 	})

@@ -7,3 +7,5 @@ server/web-dist/
 test-results/
 playwright-report/
 .vite/
+web/app/test-results/
+web/app/playwright-report/

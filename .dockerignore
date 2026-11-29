@@ -1,0 +1,9 @@
+**/node_modules
+tools/.cache
+data
+.git
+web/app/dist
+web/packages/monster-art/dist
+test-results
+playwright-report
+dcos

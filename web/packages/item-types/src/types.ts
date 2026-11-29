@@ -1,0 +1,111 @@
+import type { ReactNode, FC } from 'react';
+import type { InputStroke, Issue, JudgeConfig, KanjiTemplate, Strictness, TraceResult } from '@kd/judge';
+
+/** One answer character as served by the API. */
+export interface CharInfo {
+  skillId: string;
+  char: string;
+  code: string;
+  on: string[];
+  kun: string[];
+  strokes: number;
+}
+
+/** The question as served by POST /kid/study/next. */
+export interface QuestionLike {
+  token: string;
+  slot: string;
+  practice: boolean;
+  skillId: string;
+  item: { id: string; type: string; prompt: string; answer: string[]; skills: string[] };
+  chars: CharInfo[];
+  example?: string;
+}
+
+export interface BoxResult {
+  skillId: string;
+  correct: boolean;
+  score: number;
+  stars: number;
+  issues: string[];
+  strokes: InputStroke[];
+  judge?: unknown;
+}
+
+/** The common result every item type returns (6.1). */
+export interface ItemResult {
+  correct: boolean;
+  score: number;
+  /** 0..3 理解度 */
+  understanding: number;
+  hintUsed: boolean;
+  rewrote: boolean;
+  dontKnow: boolean;
+  durationMs: number;
+  firstStrokeMs: number;
+  judgeVersion: string;
+  boxSize: number;
+  boxes: BoxResult[];
+  detail?: unknown;
+}
+
+export interface Prefs {
+  showGrid: boolean;
+  allowFinger: boolean;
+  strictness: Strictness;
+}
+
+/** Child-facing words come from the app (web/app/src/text/kid.ts). */
+export interface KidText {
+  check: string;
+  undo: string;
+  clearAll: string;
+  dontKnow: string;
+  hint: string;
+  next: string;
+  nextBox: string;
+  again: string;
+  correct: string;
+  wrong: string;
+  watchModel: string;
+  traceModel: string;
+  copyModel: string;
+  writeAlone: string;
+  practiceTrace: string;
+  practiceCopy: string;
+  practiceNow: string;
+  learnWatch: string;
+  learnTrace: string;
+  learnWrite: string;
+  readingsOn: string;
+  readingsKun: string;
+  traceOops: (r: TraceResult, strokeNo: number) => string;
+  issue: (i: Issue, char: string) => string;
+  praise: (stars: number) => string;
+  strokeCount: (n: number) => string;
+}
+
+export interface ItemPluginProps {
+  question: QuestionLike;
+  templates: Record<string, KanjiTemplate>;
+  prefs: Prefs;
+  config: JudgeConfig;
+  text: KidText;
+  /** Size of the writing box in CSS px. */
+  boxSize: number;
+  /** Store the result (the app sends it to the server and shows rewards). */
+  onResult: (r: ItemResult) => void | Promise<void>;
+  /** Move on to the next question. */
+  onFinish: () => void;
+  /** Writing started / ended (used to delay the break reminder). */
+  onBusy?: (busy: boolean) => void;
+  partner?: ReactNode;
+  /** Plays sounds (optional). */
+  sound?: (name: 'ok' | 'ng' | 'stroke' | 'tap') => void;
+}
+
+/** A question format plugin: shows the question, takes the answer, grades it. */
+export interface ItemPlugin {
+  type: string;
+  Component: FC<ItemPluginProps>;
+}

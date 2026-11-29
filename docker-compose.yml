@@ -1,0 +1,12 @@
+services:
+  kanji-dungeon:
+    build: .
+    image: kanji-dungeon:latest
+    container_name: kanji-dungeon
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=Asia/Tokyo
+    restart: unless-stopped
