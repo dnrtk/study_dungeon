@@ -1,0 +1,11 @@
+{
+  "_doc": "タイプは部首にちなむ五つ。相性は五行の相剋 (木→土→水→火→金→木)。",
+  "order": ["moku", "hi", "do", "kin", "sui"],
+  "types": {
+    "moku": { "name": "もく", "radicalLabel": "きへん など", "strong": "do",   "palette": ["#7cc96b", "#4f9a45", "#c8eba0", "#2f6b2c", "#f6e27a"] },
+    "hi":   { "name": "ひ",   "radicalLabel": "ひへん など", "strong": "kin",  "palette": ["#ff8a5c", "#e4572e", "#ffd08a", "#9c2f17", "#ffe36e"] },
+    "do":   { "name": "ど",   "radicalLabel": "つちへん など", "strong": "sui", "palette": ["#c99b6d", "#9a6b43", "#ecd3a8", "#5e3d22", "#f2c14e"] },
+    "kin":  { "name": "きん", "radicalLabel": "かねへん など", "strong": "moku", "palette": ["#b8c4d6", "#7f8fa8", "#eef2f7", "#4a5568", "#ffd34d"] },
+    "sui":  { "name": "すい", "radicalLabel": "さんずい など", "strong": "hi",  "palette": ["#6cc4f0", "#3a8fd1", "#c4ecff", "#1f5a8f", "#fff1a8"] }
+  }
+}

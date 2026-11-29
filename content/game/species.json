@@ -1,0 +1,1752 @@
+{
+ "_doc": "モンスター30種 (各タイプ6種、うち2種はレア)。名前はオリジナル。パーツを組み合わせた SVG で描く。進化 (Lv10, Lv25) でパーツが増える。",
+ "starters": {
+  "moku": "meburin",
+  "hi": "pokka",
+  "do": "tsuchikko",
+  "kin": "nejikko",
+  "sui": "shizukun"
+ },
+ "species": [
+  {
+   "id": "meburin",
+   "type": "moku",
+   "rare": false,
+   "names": [
+    "メブリン",
+    "メブリーナ",
+    "オオメブリ"
+   ],
+   "parts": [
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "sprout"
+    },
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "round",
+     "wings": "none",
+     "tail": "leaf",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "sprout"
+    },
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "leaf",
+     "ears": "round",
+     "wings": "leaf",
+     "tail": "leaf",
+     "pattern": "belly",
+     "feet": "two",
+     "extra": "sprout"
+    }
+   ],
+   "stats": {
+    "hp": 46,
+    "atk": 12,
+    "def": 12,
+    "spd": 10
+   },
+   "skill": {
+    "name": "はっぱカッター",
+    "power": 60
+   }
+  },
+  {
+   "id": "konohacchi",
+   "type": "moku",
+   "rare": false,
+   "names": [
+    "コノハッチ",
+    "コノハード",
+    "コノハロード"
+   ],
+   "parts": [
+    {
+     "body": "drop",
+     "eyes": "dot",
+     "mouth": "tiny",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "sprout"
+    },
+    {
+     "body": "drop",
+     "eyes": "dot",
+     "mouth": "tiny",
+     "horns": "none",
+     "ears": "none",
+     "wings": "small",
+     "tail": "short",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "sprout"
+    },
+    {
+     "body": "drop",
+     "eyes": "dot",
+     "mouth": "tiny",
+     "horns": "antler",
+     "ears": "none",
+     "wings": "leaf",
+     "tail": "short",
+     "pattern": "stripes",
+     "feet": "none",
+     "extra": "sprout"
+    }
+   ],
+   "stats": {
+    "hp": 40,
+    "atk": 13,
+    "def": 10,
+    "spd": 13
+   },
+   "skill": {
+    "name": "このはの まい",
+    "power": 58
+   }
+  },
+  {
+   "id": "dongu",
+   "type": "moku",
+   "rare": false,
+   "names": [
+    "ドングー",
+    "ドングラン",
+    "ドングラード"
+   ],
+   "parts": [
+    {
+     "body": "square",
+     "eyes": "sleepy",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "cap"
+    },
+    {
+     "body": "square",
+     "eyes": "sleepy",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "cat",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "spots",
+     "feet": "two",
+     "extra": "cap"
+    },
+    {
+     "body": "square",
+     "eyes": "sleepy",
+     "mouth": "smile",
+     "horns": "two",
+     "ears": "cat",
+     "wings": "none",
+     "tail": "curl",
+     "pattern": "spots",
+     "feet": "four",
+     "extra": "cap"
+    }
+   ],
+   "stats": {
+    "hp": 52,
+    "atk": 11,
+    "def": 14,
+    "spd": 7
+   },
+   "skill": {
+    "name": "どんぐりアタック",
+    "power": 60
+   }
+  },
+  {
+   "id": "tsutamon",
+   "type": "moku",
+   "rare": false,
+   "names": [
+    "ツタモン",
+    "ツタノスケ",
+    "ツタノダイオウ"
+   ],
+   "parts": [
+    {
+     "body": "long",
+     "eyes": "wink",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "vine"
+    },
+    {
+     "body": "long",
+     "eyes": "wink",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "long",
+     "wings": "none",
+     "tail": "leaf",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "vine"
+    },
+    {
+     "body": "long",
+     "eyes": "wink",
+     "mouth": "cat",
+     "horns": "crown",
+     "ears": "long",
+     "wings": "leaf",
+     "tail": "leaf",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "vine"
+    }
+   ],
+   "stats": {
+    "hp": 44,
+    "atk": 14,
+    "def": 10,
+    "spd": 11
+   },
+   "skill": {
+    "name": "つたムチ",
+    "power": 62
+   }
+  },
+  {
+   "id": "kinokoro",
+   "type": "moku",
+   "rare": true,
+   "names": [
+    "キノコロ",
+    "キノコロン",
+    "キノコロード"
+   ],
+   "parts": [
+    {
+     "body": "blob",
+     "eyes": "sparkle",
+     "mouth": "tiny",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "spots",
+     "feet": "two",
+     "extra": "mushroom"
+    },
+    {
+     "body": "blob",
+     "eyes": "sparkle",
+     "mouth": "tiny",
+     "horns": "none",
+     "ears": "round",
+     "wings": "none",
+     "tail": "short",
+     "pattern": "spots",
+     "feet": "two",
+     "extra": "mushroom"
+    },
+    {
+     "body": "blob",
+     "eyes": "sparkle",
+     "mouth": "tiny",
+     "horns": "crown",
+     "ears": "round",
+     "wings": "feather",
+     "tail": "short",
+     "pattern": "spots",
+     "feet": "two",
+     "extra": "mushroom"
+    }
+   ],
+   "stats": {
+    "hp": 50,
+    "atk": 15,
+    "def": 13,
+    "spd": 12
+   },
+   "skill": {
+    "name": "ほうしの まほう",
+    "power": 70
+   }
+  },
+  {
+   "id": "jumokku",
+   "type": "moku",
+   "rare": true,
+   "names": [
+    "ジュモック",
+    "ジュモクス",
+    "ジュモクサス"
+   ],
+   "parts": [
+    {
+     "body": "tall",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "belly",
+     "feet": "two",
+     "extra": "sprout"
+    },
+    {
+     "body": "tall",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "antler",
+     "ears": "none",
+     "wings": "none",
+     "tail": "long",
+     "pattern": "belly",
+     "feet": "two",
+     "extra": "sprout"
+    },
+    {
+     "body": "tall",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "crown",
+     "ears": "none",
+     "wings": "leaf",
+     "tail": "long",
+     "pattern": "belly",
+     "feet": "two",
+     "extra": "sprout"
+    }
+   ],
+   "stats": {
+    "hp": 58,
+    "atk": 14,
+    "def": 15,
+    "spd": 9
+   },
+   "skill": {
+    "name": "もりの いのり",
+    "power": 72
+   }
+  },
+  {
+   "id": "pokka",
+   "type": "hi",
+   "rare": false,
+   "names": [
+    "ポッカ",
+    "ポッカラ",
+    "ポッカラドン"
+   ],
+   "parts": [
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "fang",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "tuft"
+    },
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "fang",
+     "horns": "none",
+     "ears": "cat",
+     "wings": "none",
+     "tail": "flame",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "tuft"
+    },
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "fang",
+     "horns": "two",
+     "ears": "cat",
+     "wings": "bat",
+     "tail": "flame",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "tuft"
+    }
+   ],
+   "stats": {
+    "hp": 42,
+    "atk": 15,
+    "def": 10,
+    "spd": 11
+   },
+   "skill": {
+    "name": "ひのこ パンチ",
+    "power": 62
+   }
+  },
+  {
+   "id": "hinokon",
+   "type": "hi",
+   "rare": false,
+   "names": [
+    "ヒノコン",
+    "ヒノコンガ",
+    "ヒノコンガー"
+   ],
+   "parts": [
+    {
+     "body": "drop",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "tuft"
+    },
+    {
+     "body": "drop",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "none",
+     "ears": "none",
+     "wings": "small",
+     "tail": "flame",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "tuft"
+    },
+    {
+     "body": "drop",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "flame",
+     "ears": "none",
+     "wings": "small",
+     "tail": "flame",
+     "pattern": "stripes",
+     "feet": "none",
+     "extra": "tuft"
+    }
+   ],
+   "stats": {
+    "hp": 38,
+    "atk": 16,
+    "def": 9,
+    "spd": 14
+   },
+   "skill": {
+    "name": "ほのおの うず",
+    "power": 60
+   }
+  },
+  {
+   "id": "rousokki",
+   "type": "hi",
+   "rare": false,
+   "names": [
+    "ロウソッキー",
+    "ロウソクマ",
+    "ロウソクマン"
+   ],
+   "parts": [
+    {
+     "body": "tall",
+     "eyes": "sleepy",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "candle"
+    },
+    {
+     "body": "tall",
+     "eyes": "sleepy",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "round",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "belly",
+     "feet": "two",
+     "extra": "candle"
+    },
+    {
+     "body": "tall",
+     "eyes": "sleepy",
+     "mouth": "smile",
+     "horns": "flame",
+     "ears": "round",
+     "wings": "small",
+     "tail": "none",
+     "pattern": "belly",
+     "feet": "two",
+     "extra": "candle"
+    }
+   ],
+   "stats": {
+    "hp": 44,
+    "atk": 14,
+    "def": 12,
+    "spd": 9
+   },
+   "skill": {
+    "name": "ともしび ビーム",
+    "power": 60
+   }
+  },
+  {
+   "id": "futsufutsu",
+   "type": "hi",
+   "rare": false,
+   "names": [
+    "フツフツ",
+    "フツフツン",
+    "フツフツドン"
+   ],
+   "parts": [
+    {
+     "body": "blob",
+     "eyes": "wink",
+     "mouth": "open",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "bubbles"
+    },
+    {
+     "body": "blob",
+     "eyes": "wink",
+     "mouth": "open",
+     "horns": "one",
+     "ears": "none",
+     "wings": "none",
+     "tail": "short",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "bubbles"
+    },
+    {
+     "body": "blob",
+     "eyes": "wink",
+     "mouth": "open",
+     "horns": "two",
+     "ears": "none",
+     "wings": "bat",
+     "tail": "short",
+     "pattern": "spots",
+     "feet": "two",
+     "extra": "bubbles"
+    }
+   ],
+   "stats": {
+    "hp": 50,
+    "atk": 13,
+    "def": 13,
+    "spd": 8
+   },
+   "skill": {
+    "name": "ぐつぐつ タックル",
+    "power": 62
+   }
+  },
+  {
+   "id": "homurabi",
+   "type": "hi",
+   "rare": true,
+   "names": [
+    "ホムラビ",
+    "ホムラビット",
+    "ホムラビオン"
+   ],
+   "parts": [
+    {
+     "body": "round",
+     "eyes": "sparkle",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "long",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "tuft"
+    },
+    {
+     "body": "round",
+     "eyes": "sparkle",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "long",
+     "wings": "none",
+     "tail": "flame",
+     "pattern": "star",
+     "feet": "two",
+     "extra": "tuft"
+    },
+    {
+     "body": "round",
+     "eyes": "sparkle",
+     "mouth": "cat",
+     "horns": "crown",
+     "ears": "long",
+     "wings": "feather",
+     "tail": "flame",
+     "pattern": "star",
+     "feet": "two",
+     "extra": "tuft"
+    }
+   ],
+   "stats": {
+    "hp": 46,
+    "atk": 17,
+    "def": 11,
+    "spd": 15
+   },
+   "skill": {
+    "name": "かえんぐるま",
+    "power": 72
+   }
+  },
+  {
+   "id": "taiyokko",
+   "type": "hi",
+   "rare": true,
+   "names": [
+    "タイヨッコ",
+    "タイヨーン",
+    "タイヨウオウ"
+   ],
+   "parts": [
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "sunrays"
+    },
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "none",
+     "wings": "small",
+     "tail": "none",
+     "pattern": "belly",
+     "feet": "none",
+     "extra": "sunrays"
+    },
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "crown",
+     "ears": "none",
+     "wings": "feather",
+     "tail": "none",
+     "pattern": "belly",
+     "feet": "none",
+     "extra": "sunrays"
+    }
+   ],
+   "stats": {
+    "hp": 54,
+    "atk": 16,
+    "def": 13,
+    "spd": 10
+   },
+   "skill": {
+    "name": "おひさま フラッシュ",
+    "power": 74
+   }
+  },
+  {
+   "id": "tsuchikko",
+   "type": "do",
+   "rare": false,
+   "names": [
+    "ツチッコ",
+    "ツチモグ",
+    "ツチモグラード"
+   ],
+   "parts": [
+    {
+     "body": "round",
+     "eyes": "dot",
+     "mouth": "tiny",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "rock"
+    },
+    {
+     "body": "round",
+     "eyes": "dot",
+     "mouth": "tiny",
+     "horns": "none",
+     "ears": "round",
+     "wings": "none",
+     "tail": "short",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "rock"
+    },
+    {
+     "body": "round",
+     "eyes": "dot",
+     "mouth": "tiny",
+     "horns": "two",
+     "ears": "round",
+     "wings": "none",
+     "tail": "short",
+     "pattern": "spots",
+     "feet": "two",
+     "extra": "rock"
+    }
+   ],
+   "stats": {
+    "hp": 52,
+    "atk": 12,
+    "def": 15,
+    "spd": 7
+   },
+   "skill": {
+    "name": "つちけむり",
+    "power": 58
+   }
+  },
+  {
+   "id": "ishimaru",
+   "type": "do",
+   "rare": false,
+   "names": [
+    "イシマル",
+    "イシマルク",
+    "イシマルガン"
+   ],
+   "parts": [
+    {
+     "body": "square",
+     "eyes": "sleepy",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "four",
+     "extra": "rock"
+    },
+    {
+     "body": "square",
+     "eyes": "sleepy",
+     "mouth": "smile",
+     "horns": "one",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "stripes",
+     "feet": "four",
+     "extra": "rock"
+    },
+    {
+     "body": "square",
+     "eyes": "sleepy",
+     "mouth": "smile",
+     "horns": "crystal",
+     "ears": "none",
+     "wings": "none",
+     "tail": "short",
+     "pattern": "stripes",
+     "feet": "four",
+     "extra": "rock"
+    }
+   ],
+   "stats": {
+    "hp": 56,
+    "atk": 13,
+    "def": 16,
+    "spd": 6
+   },
+   "skill": {
+    "name": "ごろごろ アタック",
+    "power": 62
+   }
+  },
+  {
+   "id": "sunapon",
+   "type": "do",
+   "rare": false,
+   "names": [
+    "スナポン",
+    "スナポンタ",
+    "スナポンタス"
+   ],
+   "parts": [
+    {
+     "body": "blob",
+     "eyes": "big",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "sand"
+    },
+    {
+     "body": "blob",
+     "eyes": "big",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "cat",
+     "wings": "none",
+     "tail": "curl",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "sand"
+    },
+    {
+     "body": "blob",
+     "eyes": "big",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "cat",
+     "wings": "small",
+     "tail": "curl",
+     "pattern": "spots",
+     "feet": "two",
+     "extra": "sand"
+    }
+   ],
+   "stats": {
+    "hp": 46,
+    "atk": 13,
+    "def": 13,
+    "spd": 10
+   },
+   "skill": {
+    "name": "すなあらし",
+    "power": 60
+   }
+  },
+  {
+   "id": "haniwan",
+   "type": "do",
+   "rare": false,
+   "names": [
+    "ハニワン",
+    "ハニワード",
+    "ハニワオウ"
+   ],
+   "parts": [
+    {
+     "body": "tall",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "clay"
+    },
+    {
+     "body": "tall",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "none",
+     "ears": "long",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "belly",
+     "feet": "none",
+     "extra": "clay"
+    },
+    {
+     "body": "tall",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "crown",
+     "ears": "long",
+     "wings": "small",
+     "tail": "none",
+     "pattern": "belly",
+     "feet": "none",
+     "extra": "clay"
+    }
+   ],
+   "stats": {
+    "hp": 50,
+    "atk": 12,
+    "def": 15,
+    "spd": 8
+   },
+   "skill": {
+    "name": "はにわ ビーム",
+    "power": 60
+   }
+  },
+  {
+   "id": "mogurin",
+   "type": "do",
+   "rare": true,
+   "names": [
+    "モグリン",
+    "モグリーノ",
+    "モグリオン"
+   ],
+   "parts": [
+    {
+     "body": "round",
+     "eyes": "sparkle",
+     "mouth": "fang",
+     "horns": "none",
+     "ears": "round",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "rock"
+    },
+    {
+     "body": "round",
+     "eyes": "sparkle",
+     "mouth": "fang",
+     "horns": "none",
+     "ears": "round",
+     "wings": "none",
+     "tail": "short",
+     "pattern": "belly",
+     "feet": "two",
+     "extra": "rock"
+    },
+    {
+     "body": "round",
+     "eyes": "sparkle",
+     "mouth": "fang",
+     "horns": "crystal",
+     "ears": "round",
+     "wings": "bat",
+     "tail": "short",
+     "pattern": "belly",
+     "feet": "two",
+     "extra": "rock"
+    }
+   ],
+   "stats": {
+    "hp": 58,
+    "atk": 15,
+    "def": 16,
+    "spd": 9
+   },
+   "skill": {
+    "name": "あなほり ドリル",
+    "power": 72
+   }
+  },
+  {
+   "id": "yamanoko",
+   "type": "do",
+   "rare": true,
+   "names": [
+    "ヤマノコ",
+    "ヤマノスケ",
+    "ヤマノオオキミ"
+   ],
+   "parts": [
+    {
+     "body": "tall",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "mountain"
+    },
+    {
+     "body": "tall",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "two",
+     "ears": "none",
+     "wings": "none",
+     "tail": "long",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "mountain"
+    },
+    {
+     "body": "tall",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "crown",
+     "ears": "none",
+     "wings": "none",
+     "tail": "long",
+     "pattern": "stripes",
+     "feet": "two",
+     "extra": "mountain"
+    }
+   ],
+   "stats": {
+    "hp": 62,
+    "atk": 14,
+    "def": 17,
+    "spd": 7
+   },
+   "skill": {
+    "name": "やまびこ ドーン",
+    "power": 74
+   }
+  },
+  {
+   "id": "nejikko",
+   "type": "kin",
+   "rare": false,
+   "names": [
+    "ネジッコ",
+    "ネジマキ",
+    "ネジマキング"
+   ],
+   "parts": [
+    {
+     "body": "square",
+     "eyes": "big",
+     "mouth": "tiny",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "bolt"
+    },
+    {
+     "body": "square",
+     "eyes": "big",
+     "mouth": "tiny",
+     "horns": "none",
+     "ears": "fin",
+     "wings": "none",
+     "tail": "curl",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "bolt"
+    },
+    {
+     "body": "square",
+     "eyes": "big",
+     "mouth": "tiny",
+     "horns": "crown",
+     "ears": "fin",
+     "wings": "small",
+     "tail": "curl",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "bolt"
+    }
+   ],
+   "stats": {
+    "hp": 44,
+    "atk": 14,
+    "def": 14,
+    "spd": 10
+   },
+   "skill": {
+    "name": "ねじねじ スピン",
+    "power": 60
+   }
+  },
+  {
+   "id": "suzurin",
+   "type": "kin",
+   "rare": false,
+   "names": [
+    "スズリン",
+    "スズリーン",
+    "スズリオン"
+   ],
+   "parts": [
+    {
+     "body": "drop",
+     "eyes": "wink",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "bell"
+    },
+    {
+     "body": "drop",
+     "eyes": "wink",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "cat",
+     "wings": "small",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "bell"
+    },
+    {
+     "body": "drop",
+     "eyes": "wink",
+     "mouth": "smile",
+     "horns": "two",
+     "ears": "cat",
+     "wings": "small",
+     "tail": "none",
+     "pattern": "star",
+     "feet": "none",
+     "extra": "bell"
+    }
+   ],
+   "stats": {
+    "hp": 40,
+    "atk": 13,
+    "def": 12,
+    "spd": 14
+   },
+   "skill": {
+    "name": "すずの ねいろ",
+    "power": 58
+   }
+  },
+  {
+   "id": "kirarin",
+   "type": "kin",
+   "rare": false,
+   "names": [
+    "キラリン",
+    "キララン",
+    "キラリオン"
+   ],
+   "parts": [
+    {
+     "body": "round",
+     "eyes": "sparkle",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "shine"
+    },
+    {
+     "body": "round",
+     "eyes": "sparkle",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "long",
+     "pattern": "star",
+     "feet": "two",
+     "extra": "shine"
+    },
+    {
+     "body": "round",
+     "eyes": "sparkle",
+     "mouth": "cat",
+     "horns": "crystal",
+     "ears": "none",
+     "wings": "feather",
+     "tail": "long",
+     "pattern": "star",
+     "feet": "two",
+     "extra": "shine"
+    }
+   ],
+   "stats": {
+    "hp": 42,
+    "atk": 15,
+    "def": 11,
+    "spd": 13
+   },
+   "skill": {
+    "name": "きらきら ビーム",
+    "power": 62
+   }
+  },
+  {
+   "id": "hagurumaan",
+   "type": "kin",
+   "rare": false,
+   "names": [
+    "ハグルマン",
+    "ハグルマー",
+    "ハグルマキシ"
+   ],
+   "parts": [
+    {
+     "body": "square",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "four",
+     "extra": "gear"
+    },
+    {
+     "body": "square",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "one",
+     "ears": "none",
+     "wings": "none",
+     "tail": "short",
+     "pattern": "none",
+     "feet": "four",
+     "extra": "gear"
+    },
+    {
+     "body": "square",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "two",
+     "ears": "none",
+     "wings": "bat",
+     "tail": "short",
+     "pattern": "none",
+     "feet": "four",
+     "extra": "gear"
+    }
+   ],
+   "stats": {
+    "hp": 52,
+    "atk": 14,
+    "def": 16,
+    "spd": 7
+   },
+   "skill": {
+    "name": "はぐるま カッター",
+    "power": 62
+   }
+  },
+  {
+   "id": "kobanko",
+   "type": "kin",
+   "rare": true,
+   "names": [
+    "コバンコ",
+    "コバンザム",
+    "コバンオウ"
+   ],
+   "parts": [
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "cat",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "coin"
+    },
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "cat",
+     "wings": "none",
+     "tail": "curl",
+     "pattern": "belly",
+     "feet": "two",
+     "extra": "coin"
+    },
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "crown",
+     "ears": "cat",
+     "wings": "feather",
+     "tail": "curl",
+     "pattern": "belly",
+     "feet": "two",
+     "extra": "coin"
+    }
+   ],
+   "stats": {
+    "hp": 50,
+    "atk": 16,
+    "def": 14,
+    "spd": 13
+   },
+   "skill": {
+    "name": "こばん シャワー",
+    "power": 72
+   }
+  },
+  {
+   "id": "yoroin",
+   "type": "kin",
+   "rare": true,
+   "names": [
+    "ヨロイン",
+    "ヨロイガ",
+    "ヨロイガード"
+   ],
+   "parts": [
+    {
+     "body": "tall",
+     "eyes": "sleepy",
+     "mouth": "fang",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "armor"
+    },
+    {
+     "body": "tall",
+     "eyes": "sleepy",
+     "mouth": "fang",
+     "horns": "one",
+     "ears": "none",
+     "wings": "none",
+     "tail": "long",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "armor"
+    },
+    {
+     "body": "tall",
+     "eyes": "sleepy",
+     "mouth": "fang",
+     "horns": "crown",
+     "ears": "none",
+     "wings": "bat",
+     "tail": "long",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "armor"
+    }
+   ],
+   "stats": {
+    "hp": 60,
+    "atk": 15,
+    "def": 18,
+    "spd": 6
+   },
+   "skill": {
+    "name": "てっぺき ガード",
+    "power": 72
+   }
+  },
+  {
+   "id": "shizukun",
+   "type": "sui",
+   "rare": false,
+   "names": [
+    "シズクン",
+    "シズクーン",
+    "シズクオー"
+   ],
+   "parts": [
+    {
+     "body": "drop",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "droplet"
+    },
+    {
+     "body": "drop",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "fin",
+     "wings": "none",
+     "tail": "fish",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "droplet"
+    },
+    {
+     "body": "drop",
+     "eyes": "big",
+     "mouth": "smile",
+     "horns": "crystal",
+     "ears": "fin",
+     "wings": "small",
+     "tail": "fish",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "droplet"
+    }
+   ],
+   "stats": {
+    "hp": 44,
+    "atk": 13,
+    "def": 12,
+    "spd": 12
+   },
+   "skill": {
+    "name": "みずでっぽう",
+    "power": 60
+   }
+  },
+  {
+   "id": "awapon",
+   "type": "sui",
+   "rare": false,
+   "names": [
+    "アワポン",
+    "アワポンタ",
+    "アワポンダイ"
+   ],
+   "parts": [
+    {
+     "body": "round",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "bubbles"
+    },
+    {
+     "body": "round",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "none",
+     "ears": "round",
+     "wings": "none",
+     "tail": "short",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "bubbles"
+    },
+    {
+     "body": "round",
+     "eyes": "dot",
+     "mouth": "open",
+     "horns": "two",
+     "ears": "round",
+     "wings": "none",
+     "tail": "short",
+     "pattern": "spots",
+     "feet": "two",
+     "extra": "bubbles"
+    }
+   ],
+   "stats": {
+    "hp": 46,
+    "atk": 12,
+    "def": 13,
+    "spd": 11
+   },
+   "skill": {
+    "name": "あわあわ ボム",
+    "power": 58
+   }
+  },
+  {
+   "id": "mizutama",
+   "type": "sui",
+   "rare": false,
+   "names": [
+    "ミズタマ",
+    "ミズタマル",
+    "ミズタマリオ"
+   ],
+   "parts": [
+    {
+     "body": "blob",
+     "eyes": "wink",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "spots",
+     "feet": "two",
+     "extra": "droplet"
+    },
+    {
+     "body": "blob",
+     "eyes": "wink",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "cat",
+     "wings": "none",
+     "tail": "fish",
+     "pattern": "spots",
+     "feet": "two",
+     "extra": "droplet"
+    },
+    {
+     "body": "blob",
+     "eyes": "wink",
+     "mouth": "cat",
+     "horns": "one",
+     "ears": "cat",
+     "wings": "feather",
+     "tail": "fish",
+     "pattern": "spots",
+     "feet": "two",
+     "extra": "droplet"
+    }
+   ],
+   "stats": {
+    "hp": 48,
+    "atk": 13,
+    "def": 13,
+    "spd": 10
+   },
+   "skill": {
+    "name": "みずたま ダンス",
+    "power": 60
+   }
+  },
+  {
+   "id": "kuragen",
+   "type": "sui",
+   "rare": false,
+   "names": [
+    "クラゲン",
+    "クラゲール",
+    "クラゲリオン"
+   ],
+   "parts": [
+    {
+     "body": "drop",
+     "eyes": "sleepy",
+     "mouth": "tiny",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "none",
+     "extra": "tentacles"
+    },
+    {
+     "body": "drop",
+     "eyes": "sleepy",
+     "mouth": "tiny",
+     "horns": "none",
+     "ears": "fin",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "stripes",
+     "feet": "none",
+     "extra": "tentacles"
+    },
+    {
+     "body": "drop",
+     "eyes": "sleepy",
+     "mouth": "tiny",
+     "horns": "crown",
+     "ears": "fin",
+     "wings": "small",
+     "tail": "none",
+     "pattern": "stripes",
+     "feet": "none",
+     "extra": "tentacles"
+    }
+   ],
+   "stats": {
+    "hp": 40,
+    "atk": 14,
+    "def": 11,
+    "spd": 13
+   },
+   "skill": {
+    "name": "ふわふわ タッチ",
+    "power": 62
+   }
+  },
+  {
+   "id": "naminori",
+   "type": "sui",
+   "rare": true,
+   "names": [
+    "ナミノリ",
+    "ナミノリス",
+    "ナミノリオン"
+   ],
+   "parts": [
+    {
+     "body": "long",
+     "eyes": "sparkle",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "none",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "wave"
+    },
+    {
+     "body": "long",
+     "eyes": "sparkle",
+     "mouth": "smile",
+     "horns": "none",
+     "ears": "long",
+     "wings": "none",
+     "tail": "fish",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "wave"
+    },
+    {
+     "body": "long",
+     "eyes": "sparkle",
+     "mouth": "smile",
+     "horns": "crystal",
+     "ears": "long",
+     "wings": "feather",
+     "tail": "fish",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "wave"
+    }
+   ],
+   "stats": {
+    "hp": 50,
+    "atk": 16,
+    "def": 13,
+    "spd": 14
+   },
+   "skill": {
+    "name": "ビッグウェーブ",
+    "power": 72
+   }
+  },
+  {
+   "id": "koorin",
+   "type": "sui",
+   "rare": true,
+   "names": [
+    "コオリン",
+    "コオリーナ",
+    "コオリオウ"
+   ],
+   "parts": [
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "cat",
+     "wings": "none",
+     "tail": "none",
+     "pattern": "none",
+     "feet": "two",
+     "extra": "snow"
+    },
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "cat",
+     "horns": "none",
+     "ears": "cat",
+     "wings": "none",
+     "tail": "long",
+     "pattern": "star",
+     "feet": "two",
+     "extra": "snow"
+    },
+    {
+     "body": "round",
+     "eyes": "big",
+     "mouth": "cat",
+     "horns": "crystal",
+     "ears": "cat",
+     "wings": "feather",
+     "tail": "long",
+     "pattern": "star",
+     "feet": "two",
+     "extra": "snow"
+    }
+   ],
+   "stats": {
+    "hp": 54,
+    "atk": 15,
+    "def": 15,
+    "spd": 11
+   },
+   "skill": {
+    "name": "こおりの いき",
+    "power": 74
+   }
+  }
+ ]
+}

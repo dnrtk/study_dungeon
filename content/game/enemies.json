@@ -1,0 +1,387 @@
+{
+ "_doc": "ダンジョンの敵。種族の絵を使う。レベルはフロアから計算。ボスは5フロアごと。",
+ "wild": [
+  {
+   "species": "meburin",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "konohacchi",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "dongu",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "tsutamon",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "pokka",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "hinokon",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "rousokki",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "futsufutsu",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "tsuchikko",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "ishimaru",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "sunapon",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "haniwan",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "nejikko",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "suzurin",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "kirarin",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "hagurumaan",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "shizukun",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "awapon",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "mizutama",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "kuragen",
+   "stage": 0,
+   "minFloor": 1
+  },
+  {
+   "species": "meburin",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "konohacchi",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "dongu",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "tsutamon",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "pokka",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "hinokon",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "rousokki",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "futsufutsu",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "tsuchikko",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "ishimaru",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "sunapon",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "haniwan",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "nejikko",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "suzurin",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "kirarin",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "hagurumaan",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "shizukun",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "awapon",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "mizutama",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "kuragen",
+   "stage": 1,
+   "minFloor": 8
+  },
+  {
+   "species": "meburin",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "konohacchi",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "dongu",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "tsutamon",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "kinokoro",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "jumokku",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "pokka",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "hinokon",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "rousokki",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "futsufutsu",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "homurabi",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "taiyokko",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "tsuchikko",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "ishimaru",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "sunapon",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "haniwan",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "mogurin",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "yamanoko",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "nejikko",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "suzurin",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "kirarin",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "hagurumaan",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "kobanko",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "yoroin",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "shizukun",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "awapon",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "mizutama",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "kuragen",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "naminori",
+   "stage": 2,
+   "minFloor": 20
+  },
+  {
+   "species": "koorin",
+   "stage": 2,
+   "minFloor": 20
+  }
+ ],
+ "bosses": [
+  {
+   "name": "おおきな フツフツドン",
+   "species": "futsufutsu",
+   "stage": 2
+  },
+  {
+   "name": "いわの イシマルガン",
+   "species": "ishimaru",
+   "stage": 2
+  },
+  {
+   "name": "あらしの クラゲリオン",
+   "species": "kuragen",
+   "stage": 2
+  },
+  {
+   "name": "もりの ジュモクサス",
+   "species": "jumokku",
+   "stage": 2
+  },
+  {
+   "name": "はがねの ヨロイガード",
+   "species": "yoroin",
+   "stage": 2
+  },
+  {
+   "name": "ほのおの タイヨウオウ",
+   "species": "taiyokko",
+   "stage": 2
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "_doc": "報酬の数値 (5.5)。不正解でも減らさない。わからない→お手本で書いた場合も少しもらえる。",
+  "correct": { "coins": 5, "exp": 10, "eggSteps": 1 },
+  "threeStarBonus": { "coins": 3 },
+  "manaPerStar": 1,
+  "practice": { "coins": 1, "exp": 3 },
+  "quota": { "coins": 10, "eggs": 1 },
+  "extraCorrectFunMin": 1,
+  "bossWin": { "coins": 15, "eggs": 1 },
+  "perfect": { "coins": 30 },
+  "nigateOvercome": { "rareEggs": 1, "medals": 1, "coins": 20 },
+  "cardGold": { "coins": 20 },
+  "streak7": { "rareEggs": 1 },
+  "weeklyTickets": 1,
+  "maxTickets": 3,
+  "eggStepsToHatch": 10,
+  "starterEggs": 1
+}

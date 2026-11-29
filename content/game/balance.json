@@ -1,0 +1,12 @@
+{
+  "_doc": "モンスターの成長。expToNext = base + perLevel * level。進化はレベル10と25。",
+  "expToNext": { "base": 20, "perLevel": 15 },
+  "maxLevel": 50,
+  "evolveLevels": [10, 25],
+  "statGrowthPerLevel": 0.09,
+  "stageStatBonus": [1.0, 1.25, 1.5],
+  "radicalBonusPerGold": 0.03,
+  "radicalBonusMax": 0.6,
+  "typeStrongMultiplier": 1.5,
+  "typeWeakMultiplier": 0.7
+}

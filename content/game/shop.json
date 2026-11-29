@@ -1,0 +1,10 @@
+{
+  "_doc": "おみせ。ガチャや期間限定はなし。",
+  "items": [
+    { "id": "onigiri",  "name": "おにぎり",       "price": 10, "kind": "heal",   "value": 0.3, "desc": "ダンジョンで HP を すこし かいふく" },
+    { "id": "genki",    "name": "げんきの みず",  "price": 25, "kind": "heal",   "value": 1.0, "desc": "ダンジョンで HP を ぜんぶ かいふく" },
+    { "id": "hane",     "name": "ふっかつの はね", "price": 40, "kind": "revive", "value": 0.5, "desc": "たおれた なかまが げんきに なる" },
+    { "id": "food",     "name": "モンスターフード", "price": 15, "kind": "food",   "value": 30,  "desc": "モンスターに あげると けいけんち +30" },
+    { "id": "gochisou", "name": "ごちそうフード",  "price": 40, "kind": "food",   "value": 100, "desc": "モンスターに あげると けいけんち +100" }
+  ]
+}
