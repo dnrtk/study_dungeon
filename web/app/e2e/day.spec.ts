@@ -101,10 +101,14 @@ test('a child studies today\'s quest (learn, retry, boss) and then plays the dun
   await page.getByRole('button', { name: '1階 から' }).click();
   await expect(page.getByText('地下 1階').first()).toBeVisible();
   await page.getByRole('button', { name: 'すすむ ▶' }).click();
-  for (let i = 0; i < 15 && (await page.locator('.kd-battle').count()); i++) {
-    await page.getByRole('button', { name: 'たたかう' }).click();
-    await page.waitForTimeout(1100);
+  // battles replay each turn as an animation; the commands are locked until it ends
+  await expect(page.locator('.kd-battle2')).toBeVisible();
+  for (let i = 0; i < 30 && (await page.locator('.kd-battle2').count()); i++) {
+    const attack = page.getByRole('button', { name: /たたかう/ });
+    if (await attack.isEnabled({ timeout: 500 }).catch(() => false)) await attack.click({ timeout: 2000 }).catch(() => undefined);
+    await page.waitForTimeout(800);
   }
+  await expect(page.locator('.kd-battle2')).toHaveCount(0, { timeout: 15000 });
   await page.getByRole('button', { name: '町へ もどる' }).click();
   await expect(page.locator('.kd-dungeon-town')).toBeVisible();
 

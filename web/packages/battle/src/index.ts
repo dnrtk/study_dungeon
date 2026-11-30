@@ -231,6 +231,9 @@ export type Command =
 
 export interface LogEntry {
   who: string;
+  /** Fighter keys (for animations). */
+  whoKey?: string;
+  targetKey?: string;
   action: string;
   target?: string;
   damage?: number;
@@ -277,7 +280,7 @@ export function act(prev: BattleState, cmd: Command, g: GameData): BattleState {
     const dmg = damage(att, def, power, g, rng);
     def.hp = Math.max(0, def.hp - dmg);
     const m = typeMultiplier(att.type, def.type, g);
-    s.log.push({ who: att.name, action, target: def.name, damage: dmg, effective: m > 1 ? 'strong' : m < 1 ? 'weak' : undefined, fainted: def.hp === 0 ? def.name : undefined });
+    s.log.push({ who: att.name, whoKey: att.key, action, target: def.name, targetKey: def.key, damage: dmg, effective: m > 1 ? 'strong' : m < 1 ? 'weak' : undefined, fainted: def.hp === 0 ? def.name : undefined });
   };
 
   switch (cmd.kind) {
@@ -292,7 +295,7 @@ export function act(prev: BattleState, cmd: Command, g: GameData): BattleState {
       me.cooldown = g.dungeon.skill.cooldown;
       if (t >= 0) {
         if (rng.next() < g.dungeon.skill.accuracy) hit(me, t, me.skillPower, 'skill');
-        else s.log.push({ who: me.name, action: 'skill', miss: true });
+        else s.log.push({ who: me.name, whoKey: me.key, action: 'skill', miss: true, targetKey: s.enemies[t].key });
       }
       break;
     }
@@ -307,19 +310,19 @@ export function act(prev: BattleState, cmd: Command, g: GameData): BattleState {
     case 'switch': {
       if (!s.party[cmd.to] || !alive(s.party[cmd.to]) || cmd.to === s.active) return prev;
       s.active = cmd.to;
-      s.log.push({ who: s.party[cmd.to].name, action: 'switch' });
+      s.log.push({ who: s.party[cmd.to].name, whoKey: s.party[cmd.to].key, action: 'switch' });
       break;
     }
     case 'run': {
       if (s.enemies.some((e) => e.boss)) {
-        s.log.push({ who: me.name, action: 'run', miss: true });
+        s.log.push({ who: me.name, whoKey: me.key, action: 'run', miss: true });
       } else if (rng.next() < g.dungeon.escapeChance) {
         s.outcome = 'fled';
-        s.log.push({ who: me.name, action: 'run' });
+        s.log.push({ who: me.name, whoKey: me.key, action: 'run' });
         s.rngState = rng.state();
         return s;
       } else {
-        s.log.push({ who: me.name, action: 'run', miss: true });
+        s.log.push({ who: me.name, whoKey: me.key, action: 'run', miss: true });
       }
       break;
     }
@@ -343,7 +346,7 @@ export function act(prev: BattleState, cmd: Command, g: GameData): BattleState {
     const dmg = damage(e, target, power, g, rng);
     target.hp = Math.max(0, target.hp - dmg);
     const m = typeMultiplier(e.type, target.type, g);
-    s.log.push({ who: e.name, action: useSkill ? 'skill' : 'attack', target: target.name, damage: dmg, effective: m > 1 ? 'strong' : m < 1 ? 'weak' : undefined, fainted: target.hp === 0 ? target.name : undefined });
+    s.log.push({ who: e.name, whoKey: e.key, action: useSkill ? 'skill' : 'attack', target: target.name, targetKey: target.key, damage: dmg, effective: m > 1 ? 'strong' : m < 1 ? 'weak' : undefined, fainted: target.hp === 0 ? target.name : undefined });
     if (!alive(target)) {
       const next = s.party.findIndex(alive);
       if (next < 0) {
@@ -351,7 +354,7 @@ export function act(prev: BattleState, cmd: Command, g: GameData): BattleState {
         break;
       }
       s.active = next;
-      s.log.push({ who: s.party[next].name, action: 'switch' });
+      s.log.push({ who: s.party[next].name, whoKey: s.party[next].key, action: 'switch' });
       target = s.party[next];
     }
   }

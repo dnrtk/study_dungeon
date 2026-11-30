@@ -20,6 +20,7 @@ import { ItemsPage, PacksPage } from './parent/Content';
 import { LabPage } from './parent/Lab';
 import { About } from './About';
 import './styles.css';
+import './battle.css';
 
 const qc = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } });
 

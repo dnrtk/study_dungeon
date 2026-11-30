@@ -103,6 +103,8 @@ func (s *Server) Handler() http.Handler {
 
 	// static content (KanjiVG templates and game data) and the web app
 	mux.Handle("GET /content/", http.StripPrefix("/content/", s.contentFiles()))
+	mux.HandleFunc("GET /bgm/index.json", s.bgmIndex)
+	mux.HandleFunc("GET /bgm/{file}", s.bgmFile)
 	mux.Handle("GET /", s.webApp())
 	return logRequests(mux)
 }
@@ -205,6 +207,45 @@ func logRequests(next http.Handler) http.Handler {
 }
 
 // ---------------------------------------------------------------- static
+
+// bgmTracks and bgmExts: optional music files the family puts in DATA_DIR/bgm (not bundled).
+var (
+	bgmTracks = []string{"dungeon", "battle", "boss"}
+	bgmExts   = []string{".ogg", ".m4a", ".mp3"}
+)
+
+func (s *Server) bgmPath(track string) (string, string) {
+	for _, ext := range bgmExts {
+		full := filepath.Join(s.App.DataDir, "bgm", track+ext)
+		if st, err := os.Stat(full); err == nil && st.Mode().IsRegular() {
+			return full, track + ext
+		}
+	}
+	return "", ""
+}
+
+// bgmIndex lists the tracks that have a file, e.g. {"battle": "/bgm/battle.ogg"}.
+func (s *Server) bgmIndex(w http.ResponseWriter, _ *http.Request) {
+	out := map[string]string{}
+	for _, t := range bgmTracks {
+		if _, name := s.bgmPath(t); name != "" {
+			out[t] = "/bgm/" + name
+		}
+	}
+	writeJSON(w, http.StatusOK, out)
+}
+
+func (s *Server) bgmFile(w http.ResponseWriter, r *http.Request) {
+	file := r.PathValue("file")
+	for _, t := range bgmTracks {
+		if full, name := s.bgmPath(t); name != "" && name == file {
+			w.Header().Set("Cache-Control", "no-cache")
+			http.ServeFile(w, r, full)
+			return
+		}
+	}
+	http.NotFound(w, r)
+}
 
 func (s *Server) contentFiles() http.Handler {
 	root := s.App.ContentDir

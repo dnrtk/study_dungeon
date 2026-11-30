@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { act, battleRewards, generateFloor, startBattle, type BattleState, type Command, type Fighter, type Floor, type TypeId } from '@kd/battle';
-import { ApiError, get, post, type FloorResult, type GameView, type MonsterView, type RunStart } from '../api';
+import { ApiError, get, post, type CardView, type FloorResult, type GameView, type MonsterView, type RunStart } from '../api';
+import { BattleScene } from './BattleScene';
+import { bgmEnabled, setBgm, setBgmEnabled } from '../lib/bgm';
 import { useKid } from './KidShell';
 import { useKidText } from '../text/KidTextContext';
 import { MonsterArt } from '../components/Art';
-import { useGameData, type AllGameData } from '../lib/gamedata';
+import { useGameData } from '../lib/gamedata';
 import { useToast } from '../components/Toast';
 
 const ROOM_ICON: Record<string, string> = { enemy: '⚔️', treasure: '🎁', spring: '⛲', empty: '・', stairs: '🪜', boss: '👑' };
@@ -55,90 +57,6 @@ interface Tally {
 }
 const emptyTally = (): Tally => ({ coins: 0, exp: 0, manaUsed: 0, itemsFound: {}, itemsUsed: {} });
 
-function Battle({ g, state, onCommand }: { g: AllGameData; state: BattleState; onCommand: (c: Command) => void }) {
-  const [swap, setSwap] = useState(false);
-  const { ui, typeName, battleLine } = useKidText();
-  const me = state.party[state.active];
-  const canMagic = state.mana >= g.battle.dungeon.magic.manaCost;
-  return (
-    <div className="kd-battle">
-      <div className="kd-battle-field">
-        <div className="kd-battle-enemies">
-          {state.enemies.map((e, i) => (
-            <div key={e.key} className={`kd-fighter${e.hp === 0 ? ' is-down' : ''}${e.boss ? ' is-boss' : ''}`}>
-              <MonsterArt species={e.species} stage={e.stage} size={e.boss ? 170 : 120} flip faded={e.hp === 0} />
-              <div className="kd-small">
-                {e.name} Lv.{e.level} <span className="kd-type-badge">{typeName[e.type]}</span>
-              </div>
-              <HpBar f={e} />
-              {state.outcome === 'ongoing' && e.hp > 0 && state.enemies.length > 1 && (
-                <button type="button" className="kd-btn is-soft is-small" onClick={() => onCommand({ kind: 'attack', target: i })}>
-                  {ui.aim}
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-        <div className="kd-battle-me">
-          <div className="kd-fighter">
-            <MonsterArt species={me.species} stage={me.stage} size={140} />
-            <div className="kd-small">
-              {me.name} Lv.{me.level} <span className="kd-type-badge">{typeName[me.type]}</span>
-            </div>
-            <HpBar f={me} />
-          </div>
-        </div>
-      </div>
-      <div className="kd-battle-log" aria-live="polite">
-        {state.log.map((l, i) => (
-          <p key={i}>{battleLine(l)}</p>
-        ))}
-      </div>
-      {state.outcome === 'ongoing' && !swap && (
-        <div className="kd-commands">
-          <button type="button" className="kd-btn is-main" onClick={() => onCommand({ kind: 'attack' })}>
-            {ui.attack}
-          </button>
-          <button type="button" className="kd-btn is-sub" disabled={me.cooldown > 0} onClick={() => onCommand({ kind: 'skill' })}>
-            {ui.skill}: {me.skillName}
-            {me.cooldown > 0 ? ui.cooldown(me.cooldown) : ''}
-          </button>
-          <button type="button" className="kd-btn is-magic" disabled={!canMagic} onClick={() => onCommand({ kind: 'magic' })}>
-            ✨ {ui.magic}（{state.mana}）
-          </button>
-          <button type="button" className="kd-btn is-sub" disabled={state.party.filter((p) => p.hp > 0).length < 2} onClick={() => setSwap(true)}>
-            {ui.swap}
-          </button>
-          <button type="button" className="kd-btn is-soft" onClick={() => onCommand({ kind: 'run' })}>
-            {ui.run}
-          </button>
-        </div>
-      )}
-      {swap && (
-        <div className="kd-commands">
-          {state.party.map((p, i) => (
-            <button
-              key={p.key}
-              type="button"
-              className="kd-btn is-sub"
-              disabled={p.hp === 0 || i === state.active}
-              onClick={() => {
-                setSwap(false);
-                onCommand({ kind: 'switch', to: i });
-              }}
-            >
-              {p.name}（{p.hp}）
-            </button>
-          ))}
-          <button type="button" className="kd-btn is-soft" onClick={() => setSwap(false)}>
-            {ui.back}
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
 /** ダンジョン (5.4): floors of 3–5 rooms, turn-based battles, bosses every 5 floors. */
 export function Dungeon() {
   const { today, setMode, refresh, sound, left } = useKid();
@@ -159,6 +77,18 @@ export function Dungeon() {
   const tally = useRef<Tally>(emptyTally());
   const [tick, setTick] = useState(0);
   useEffect(() => setMode(run ? 'fun' : 'idle'), [setMode, run]);
+  const cards = useQuery({ queryKey: ['cards'], queryFn: () => get<{ cards: CardView[] }>('/kid/cards'), staleTime: 60_000 });
+  const magicChars = (() => {
+    const cs = cards.data?.cards ?? [];
+    const strong = cs.filter((c) => c.rank === 'gold' || c.rank === 'legend' || c.rank === 'silver').map((c) => c.char);
+    return strong.length ? strong : cs.filter((c) => c.rank !== 'silhouette').map((c) => c.char);
+  })();
+  const [music, setMusic] = useState(bgmEnabled());
+
+  // BGM: only while walking the dungeon or fighting (fun time)
+  const track = !today.prefs.sound || !music || !run || ended ? null : battle ? (battle.enemies.some((e) => e.boss) ? 'boss' : 'battle') : 'dungeon';
+  useEffect(() => setBgm(track), [track]);
+  useEffect(() => () => setBgm(null), []);
 
   const timeUp = left.fun !== null && left.fun <= 0 && !today.status.fun.special;
 
@@ -256,31 +186,29 @@ export function Dungeon() {
     if (!battle) return;
     const s = act(battle, c, g.battle);
     if (s === battle) return;
-    sound(c.kind === 'magic' ? 'egg' : 'hit');
     setBattle(s);
     setTick(tick + 1);
-    if (s.outcome !== 'ongoing') {
-      setTimeout(() => {
-        tally.current.manaUsed += s.manaUsed;
-        setMana(s.mana);
-        setParty(s.party.map((p) => ({ ...p, cooldown: 0 })));
-        setBattle(null);
-        if (s.outcome === 'won') {
-          const r = battleRewards(s.enemies, g.battle);
-          tally.current.coins += r.coins;
-          tally.current.exp += r.exp;
-          setMsg(`${ui.win} 🪙${r.coins} ⭐${r.exp}`);
-          sound('win');
-          const wasBoss = floor?.rooms[room]?.kind === 'boss';
-          if (wasBoss) void submitFloor('cleared');
-          else if (timeUp) void submitFloor('timeup');
-        } else if (s.outcome === 'lost') {
-          void submitFloor('wiped');
-        } else {
-          setMsg(ui.fled);
-          if (timeUp) void submitFloor('timeup');
-        }
-      }, 900);
+  };
+
+  // called by the battle scene after the last animation of the battle
+  const settle = (s: BattleState) => {
+    tally.current.manaUsed += s.manaUsed;
+    setMana(s.mana);
+    setParty(s.party.map((p) => ({ ...p, cooldown: 0 })));
+    setBattle(null);
+    if (s.outcome === 'won') {
+      const r = battleRewards(s.enemies, g.battle);
+      tally.current.coins += r.coins;
+      tally.current.exp += r.exp;
+      setMsg(`${ui.win} 🪙${r.coins} ⭐${r.exp}`);
+      const wasBoss = floor?.rooms[room]?.kind === 'boss';
+      if (wasBoss) void submitFloor('cleared');
+      else if (timeUp) void submitFloor('timeup');
+    } else if (s.outcome === 'lost') {
+      void submitFloor('wiped');
+    } else {
+      setMsg(ui.fled);
+      if (timeUp) void submitFloor('timeup');
     }
   };
 
@@ -364,9 +292,21 @@ export function Dungeon() {
           ))}
         </div>
         <span className="kd-chip">✨ {battle ? battle.mana : mana}</span>
+        <button
+          type="button"
+          className={`kd-icon-btn kd-bgm-btn${music ? ' is-on' : ''}`}
+          aria-pressed={music}
+          aria-label={ui.bgm}
+          onClick={() => {
+            setBgmEnabled(!music);
+            setMusic(!music);
+          }}
+        >
+          {music ? '🎵' : '🔇'}
+        </button>
       </div>
       {battle ? (
-        <Battle g={g} state={battle} onCommand={onCommand} />
+        <BattleScene key={`${floor!.floor}-${room}`} g={g} state={battle} floor={floor!.floor} magicChars={magicChars} onCommand={onCommand} onSettled={settle} sound={sound} />
       ) : (
         <div className="kd-floor">
           <p className="kd-big-note" aria-live="polite">
