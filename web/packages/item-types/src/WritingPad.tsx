@@ -21,6 +21,49 @@ export interface WritingPadProps {
   disabled?: boolean;
   onPenDown?: () => void;
   label?: string;
+  /** Reports every pointerdown (for the parent's input check). */
+  onPointerInfo?: (info: PointerInfo) => void;
+}
+
+export interface PointerInfo {
+  type: string;
+  width: number;
+  height: number;
+  pressure: number;
+  verdict: InputVerdict;
+}
+
+const PEN_SEEN_KEY = 'kd-pen-seen';
+/** Contacts wider than this (CSS px) are treated as a palm when touch input is accepted. */
+const PALM_PX = 60;
+
+export type InputVerdict = 'pen' | 'mouse' | 'mouse-off' | 'finger-allowed' | 'palm-rejected' | 'touch' | 'too-large';
+
+/** Whether a pointerdown should draw (pure; see the WritingPad comment for the rules). */
+export function inputVerdict(type: string, width: number, height: number, o: { allowFinger: boolean; allowMouse: boolean; penSeen: boolean }): InputVerdict {
+  if (type === 'pen') return 'pen';
+  if (type === 'mouse') return o.allowMouse ? 'mouse' : 'mouse-off';
+  if (o.allowFinger) return 'finger-allowed';
+  if (o.penSeen) return 'palm-rejected';
+  return Math.max(width, height) <= PALM_PX ? 'touch' : 'too-large';
+}
+
+const DRAWS: ReadonlySet<InputVerdict> = new Set(['pen', 'mouse', 'finger-allowed', 'touch']);
+
+export function penSeen(): boolean {
+  try {
+    return localStorage.getItem(PEN_SEEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markPenSeen() {
+  try {
+    localStorage.setItem(PEN_SEEN_KEY, '1');
+  } catch {
+    /* storage unavailable */
+  }
 }
 
 const INK = '#23305a';
@@ -29,8 +72,12 @@ const NEXT = 'rgba(64, 156, 255, 0.55)';
 const MARK = 'rgba(235, 64, 52, 0.85)';
 
 /**
- * Handwriting canvas. Pointer Events: only pen draws (palm rejection); fingers only when the
- * parent allows it. touch-action: none + getCoalescedEvents() so no points are lost.
+ * Handwriting canvas (Pointer Events, touch-action: none + getCoalescedEvents()).
+ * Input rules:
+ * - an active pen (pointerType "pen") always draws, and once one has been used on this device
+ *   touches are ignored (palm rejection) unless the parent allows fingers;
+ * - on a device that has never reported a pen, touches draw too: passive (rubber/disc tip)
+ *   styluses are reported as "touch". Large contacts are still ignored as palms.
  * Each point records x, y, t (ms) and pressure.
  */
 export function WritingPad(props: WritingPadProps) {
@@ -50,6 +97,7 @@ export function WritingPad(props: WritingPadProps) {
     disabled,
     onPenDown,
     label,
+    onPointerInfo,
   } = props;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const current = useRef<InputPoint[] | null>(null);
@@ -143,9 +191,8 @@ export function WritingPad(props: WritingPadProps) {
   }, [redraw]);
 
   const accept = (e: PointerEvent | React.PointerEvent) => {
-    if (e.pointerType === 'pen') return true;
-    if (e.pointerType === 'mouse') return allowMouse;
-    return allowFinger;
+    if (e.pointerType === 'pen') markPenSeen();
+    return inputVerdict(e.pointerType, e.width || 0, e.height || 0, { allowFinger, allowMouse, penSeen: penSeen() });
   };
 
   const toPoint = (e: { clientX: number; clientY: number; pressure: number; pointerType?: string }, rect: DOMRect): InputPoint => ({
@@ -156,7 +203,9 @@ export function WritingPad(props: WritingPadProps) {
   });
 
   const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (disabled || !accept(e) || pointerId.current !== null) return;
+    const verdict = accept(e);
+    onPointerInfo?.({ type: e.pointerType || '(empty)', width: Math.round(e.width || 0), height: Math.round(e.height || 0), pressure: Math.round((e.pressure || 0) * 100) / 100, verdict });
+    if (disabled || !DRAWS.has(verdict) || pointerId.current !== null) return;
     e.preventDefault();
     const cv = canvasRef.current!;
     try {
@@ -213,6 +262,7 @@ export function WritingPad(props: WritingPadProps) {
       onPointerMove={onPointerMove}
       onPointerUp={finish}
       onPointerCancel={finish}
+      onLostPointerCapture={finish}
       onContextMenu={(e) => e.preventDefault()}
     />
   );

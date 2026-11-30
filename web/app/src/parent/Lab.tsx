@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { defaultConfig, judge, synthesize, type InputStroke, type JudgeConfig, type Strictness } from '@kd/judge';
-import { WritingPad } from '@kd/item-types';
+import { WritingPad, inputVerdict, penSeen, type InputVerdict, type PointerInfo } from '@kd/item-types';
 import { get } from '../api';
 import { useTemplates } from '../lib/templates';
 import { makeKidTexts } from '../text/kid';
@@ -8,6 +8,16 @@ import { makeKidTexts } from '../text/kid';
 const { kidText } = makeKidTexts({ grade: 0 });
 
 const SIZE = 320;
+
+const VERDICT_LABEL: Record<InputVerdict, string> = {
+  pen: '書ける（電池で動くペン）',
+  mouse: '書ける（マウス）',
+  'mouse-off': '書けない（マウス不可）',
+  'finger-allowed': '書ける（指の入力を許可中）',
+  'palm-rejected': '書けない（この端末では電池で動くペンが使われたため、手のひら対策で指・タッチペンを無視）',
+  touch: '書ける（指またはタッチペン）',
+  'too-large': '書けない（接触が大きいため手のひらとみなす）',
+};
 
 /**
  * 判定ラボ (3.3): write a character and see the stroke matching, per-stroke distances, scores
@@ -20,6 +30,7 @@ export function LabPage() {
   const [cfg, setCfg] = useState<JudgeConfig>(() => structuredClone(defaultConfig));
   const [attemptId, setAttemptId] = useState('');
   const [msg, setMsg] = useState('');
+  const [ptr, setPtr] = useState<PointerInfo | null>(null);
   const tpls = useTemplates(char ? [[...char][0]] : []);
   const tpl = tpls?.[[...char][0]];
   const result = useMemo(() => (tpl && strokes.length ? judge({ strokes, boxSize: SIZE, template: tpl, config: cfg, strictness }) : null), [tpl, strokes, cfg, strictness]);
@@ -64,7 +75,12 @@ export function LabPage() {
                 </select>
               </label>
             </div>
-            <WritingPad size={SIZE} strokes={strokes} onStrokesChange={setStrokes} startTime={performance.now()} allowFinger allowMouse showGrid template={tpl} model={result ? 'faint' : 'none'} highlight={result?.feedback.flatMap((f) => f.strokes)} />
+            <WritingPad size={SIZE} strokes={strokes} onStrokesChange={setStrokes} startTime={performance.now()} onPointerInfo={setPtr} allowFinger allowMouse showGrid template={tpl} model={result ? 'faint' : 'none'} highlight={result?.feedback.flatMap((f) => f.strokes)} />
+            <p className="p-muted" role="status">
+              {ptr
+                ? `入力の種類: ${ptr.type} ／ 接触の大きさ: ${ptr.width}×${ptr.height}px ／ 筆圧: ${ptr.pressure} → 子ども画面では（指の入力を許可していないとき）: ${VERDICT_LABEL[inputVerdict(ptr.type, ptr.width, ptr.height, { allowFinger: false, allowMouse: true, penSeen: penSeen() })]}`
+                : '入力チェック: ここにペンや指で触れると、タブレットが報告する入力の種類と、子ども画面で書けるかどうかを表示します。'}
+            </p>
             <div className="p-row">
               <button type="button" className="p-btn" onClick={() => setStrokes(strokes.slice(0, -1))}>
                 1画戻す

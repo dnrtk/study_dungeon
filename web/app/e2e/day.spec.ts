@@ -34,7 +34,9 @@ test('a child studies today\'s quest (learn, retry, boss) and then plays the dun
   s.default.windowEnd = '24:00';
   expect((await request.put(`/api/parent/children/${child.id}/settings`, { data: s })).ok()).toBe(true);
 
-  // the pen ignores finger touches: a touch on the login screen is fine, but not on the canvas
+  // the pen ignores finger touches: a touch on the login screen is fine, but not on the canvas.
+  // Palm rejection starts once an active pen has been used on the device.
+  await page.addInitScript(() => localStorage.setItem('kd-pen-seen', '1'));
   await page.goto('/login');
   await page.getByRole('button', { name: /たろう/ }).click();
   await page.getByRole('button', { name: /シズクン/ }).click();

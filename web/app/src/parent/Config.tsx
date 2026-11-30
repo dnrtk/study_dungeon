@@ -181,7 +181,7 @@ export function ChildSettingsPage() {
           </select>
         </label>
         <Check label="田の字の補助線を出す" value={s.showGrid} onChange={(v) => set('showGrid', v)} />
-        <Check label="指での入力を許可する" help="ペンをなくしたとき用。手のひらも線になりやすくなります" value={s.allowFinger} onChange={(v) => set('allowFinger', v)} />
+        <Check label="指での入力をいつも許可する" help="電池で動くペンを一度でも使った端末では、手のひらの誤入力を防ぐため指とタッチペン（ゴム先・ディスク先）の入力を無視します。ペンをなくしたときなどはここをオンにしてください。電池で動くペンを使っていない端末では、オフのままでも指とタッチペンで書けます。" value={s.allowFinger} onChange={(v) => set('allowFinger', v)} />
         <Check label="効果音" value={s.sound} onChange={(v) => set('sound', v)} />
       </section>
 

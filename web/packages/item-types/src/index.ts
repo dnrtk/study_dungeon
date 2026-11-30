@@ -5,7 +5,7 @@ import { kanjiWrite } from './KanjiWrite.tsx';
 import { kanjiLearn } from './KanjiLearn.tsx';
 
 export * from './types.ts';
-export { WritingPad, type WritingPadProps } from './WritingPad.tsx';
+export { WritingPad, inputVerdict, penSeen, type WritingPadProps, type PointerInfo, type InputVerdict } from './WritingPad.tsx';
 export { StrokeAnimator, StrokePreview } from './StrokeAnimator.tsx';
 export { Prompt, TracePractice, parsePrompt } from './parts.tsx';
 export { judgeSummary, understandingOf } from './KanjiWrite.tsx';
