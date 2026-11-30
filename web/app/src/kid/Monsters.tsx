@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ApiError, get, post, put, type GameView, type MonsterView } from '../api';
 import { useKid } from './KidShell';
-import { eventText, reasonText, typeName, ui } from '../text/kid';
+import { useKidText } from '../text/KidTextContext';
 import { MonsterArt } from '../components/Art';
 import { useGameData } from '../lib/gamedata';
 import { useToast } from '../components/Toast';
@@ -14,6 +14,7 @@ const KANA = [
 ];
 
 function KanaKeyboard({ initial, onDone, onCancel }: { initial: string; onDone: (s: string) => void; onCancel: () => void }) {
+  const { ui } = useKidText();
   const [v, setV] = useState(initial);
   return (
     <div className="kd-overlay" role="dialog" aria-modal="true" aria-label={ui.nickname}>
@@ -38,13 +39,13 @@ function KanaKeyboard({ initial, onDone, onCancel }: { initial: string; onDone: 
         </div>
         <div className="kd-row">
           <button type="button" className="kd-btn is-soft" onClick={onCancel}>
-            やめる
+            {ui.nameCancel}
           </button>
           <button type="button" className="kd-btn is-sub" onClick={() => setV([...v].slice(0, -1).join(''))}>
-            けす
+            {ui.nameErase}
           </button>
           <button type="button" className="kd-btn is-main" onClick={() => onDone(v)}>
-            けってい
+            {ui.nameOk}
           </button>
         </div>
       </div>
@@ -55,6 +56,7 @@ function KanaKeyboard({ initial, onDone, onCancel }: { initial: string; onDone: 
 /** モンスター小屋: partner, party (3), feeding and nicknames. */
 export function Monsters() {
   const { today, setMode, refresh, sound } = useKid();
+  const { ui, reasonText, typeName, eventText } = useKidText();
   const toast = useToast();
   const gd = useGameData();
   useEffect(() => setMode('fun'), [setMode]);
@@ -130,23 +132,23 @@ export function Monsters() {
                 <tr>
                   <th>HP</th>
                   <td>{current.stats.hp}</td>
-                  <th>こうげき</th>
+                  <th>{ui.statAtk}</th>
                   <td>{current.stats.atk}</td>
                 </tr>
                 <tr>
-                  <th>ぼうぎょ</th>
+                  <th>{ui.statDef}</th>
                   <td>{current.stats.def}</td>
-                  <th>すばやさ</th>
+                  <th>{ui.statSpd}</th>
                   <td>{current.stats.spd}</td>
                 </tr>
               </tbody>
             </table>
             <p className="kd-small">
-              わざ: {current.skillName}
+              {ui.skillOf(current.skillName)}
               {current.bonus > 0 && (
                 <>
                   <br />
-                  {gd.data.types[current.type]?.radicalLabel}の ゴールドカード {g.goldByType[current.type] ?? 0}まいで +{Math.round(current.bonus * 100)}%
+                  {ui.goldBonus(gd.data.types[current.type]?.radicalLabel ?? '', g.goldByType[current.type] ?? 0, Math.round(current.bonus * 100))}
                 </>
               )}
             </p>

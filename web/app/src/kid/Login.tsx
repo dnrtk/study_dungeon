@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, get, post } from '../api';
-import { reasonText, ui } from '../text/kid';
+import { makeKidTexts } from '../text/kid';
 import { avatarEmoji } from './KidShell';
 
 interface ChildSummary {
@@ -21,6 +21,10 @@ export function KidLogin() {
   const [sel, setSel] = useState<ChildSummary | null>(null);
   const [pin, setPin] = useState('');
   const [err, setErr] = useState('');
+  // 子どもを選ぶ前は、登録されている子のうち一番下の学年に合わせる
+  const kids = children.data ?? [];
+  const grade = sel ? sel.grade : kids.length ? Math.min(...kids.map((c) => c.grade)) : 0;
+  const { ui, reasonText } = useMemo(() => makeKidTexts({ grade }), [grade]);
 
   const login = async (c: ChildSummary, p: string) => {
     try {
@@ -64,7 +68,7 @@ export function KidLogin() {
               </button>
             ))}
           </div>
-          {children.data && children.data.length === 0 && <p className="kd-muted">おうちの ひとに とうろくして もらってね</p>}
+          {children.data && children.data.length === 0 && <p className="kd-muted">{ui.noChildren}</p>}
         </>
       )}
       {sel && (
@@ -90,7 +94,7 @@ export function KidLogin() {
             )}
           </div>
           <button type="button" className="kd-btn is-soft" onClick={() => setSel(null)}>
-            もどる
+            {ui.back}
           </button>
         </div>
       )}

@@ -1,119 +1,121 @@
 // 子ども向けの文言はすべてここに集める（CLAUDE.md ルール5）。
-// ひらがな中心。漢字は使わない（例文以外）。
+// 漢字を使う語は `{漢字|かな}` で書く。子どもの学年までに習う字だけでできた語は漢字で、
+// それ以外はかなで表示される（script.ts）。画面では useKidText() で取り出す。
 import type { Issue, TraceResult } from '@kd/judge';
 import type { KidText } from '@kd/item-types';
 import type { GameEvent } from '../api';
+import { resolveTexts, type ScriptOpts } from './script';
 
 const POS: Record<string, string> = {
-  left: 'ひだりがわ',
-  right: 'みぎがわ',
-  top: 'うえの ところ',
-  bottom: 'したの ところ',
-  kamae: 'そとがわ',
-  kamaec: 'そとがわ',
+  left: '{左|ひだり}がわ',
+  right: '{右|みぎ}がわ',
+  top: '{上|うえ}の ところ',
+  bottom: '{下|した}の ところ',
+  kamae: '{外|そと}がわ',
+  kamaec: '{外|そと}がわ',
   tare: 'たれの ところ',
   tarec: 'たれの ところ',
   nyo: 'にょうの ところ',
   nyoc: 'にょうの ところ',
 };
-const DIR: Record<string, string> = { left: 'ひだり', right: 'みぎ', up: 'うえ', down: 'した' };
+const DIR: Record<string, string> = { left: '{左|ひだり}', right: '{右|みぎ}', up: '{上|うえ}', down: '{下|した}' };
 
-export const kidText: KidText = {
-  check: 'こたえあわせ',
-  undo: 'けす',
-  clearAll: 'ぜんぶけす',
+const kidText: KidText = {
+  check: '{答|こた}え{合|あ}わせ',
+  undo: '{消|け}す',
+  clearAll: '{全部|ぜんぶ}{消|け}す',
   dontKnow: 'わからない',
   hint: 'ヒント',
-  next: 'つぎへ',
-  nextBox: 'つぎの マス',
-  again: 'もういちど みる',
-  correct: 'せいかい！',
+  next: '{次|つぎ}へ',
+  nextBox: '{次|つぎ}の マス',
+  again: 'もう{一|いち}ど {見|み}る',
+  correct: '{正解|せいかい}！',
   wrong: 'おしい！',
-  watchModel: 'ただしい かきかたを みてみよう',
-  traceModel: 'おてほんを なぞって かこう',
-  copyModel: 'おてほんを みながら かこう',
-  writeAlone: 'こんどは じぶんで かこう',
+  watchModel: '{正|ただ}しい {書|か}き{方|かた}を {見|み}てみよう',
+  traceModel: 'お{手本|てほん}を なぞって {書|か}こう',
+  copyModel: 'お{手本|てほん}を {見|み}ながら {書|か}こう',
+  writeAlone: 'こんどは {自分|じぶん}で {書|か}こう',
   practiceTrace: 'まずは なぞって みよう',
-  practiceCopy: 'おてほんを みながら かいてみよう（かけたら つぎへ）',
-  practiceNow: 'こんどは おてほん なしで かこう！',
-  learnWatch: '① みる',
+  practiceCopy: 'お{手本|てほん}を {見|み}ながら {書|か}いてみよう（{書|か}けたら {次|つぎ}へ）',
+  practiceNow: 'こんどは お{手本|てほん} なしで {書|か}こう！',
+  learnWatch: '① {見|み}る',
   learnTrace: '② なぞる',
-  learnWrite: '③ かく',
-  readingsOn: 'おんよみ',
-  readingsKun: 'くんよみ',
+  learnWrite: '③ {書|か}く',
+  readingsOn: '{音読|おんよ}み',
+  readingsKun: '{訓読|くんよ}み',
   traceOops: (r: TraceResult, n: number) =>
     r.reason === 'direction'
-      ? `${n}かくめは あかい てんから かこう`
+      ? `${n}{画目|かくめ}は {赤|あか}い {点|てん}から {書|か}こう`
       : r.reason === 'start'
-        ? `${n}かくめは あかい てんから かきはじめるよ`
-        : `${n}かくめを よく みて なぞろう`,
+        ? `${n}{画目|かくめ}は {赤|あか}い {点|てん}から {書|か}き{始|はじ}めるよ`
+        : `${n}{画目|かくめ}を よく {見|み}て なぞろう`,
   issue: (i: Issue, char: string) => {
     const p = i.params;
     switch (i.code) {
       case 'count':
-        return `「${char}」は ${p.expected}かく だよ（${p.actual}かく かいたね）`;
+        return `「${char}」は ${p.expected}{画|かく} だよ（${p.actual}{画|かく} {書|か}いたね）`;
       case 'shape':
-        return `${p.stroke}かくめの かたちを よく みてね`;
+        return `${p.stroke}{画目|かくめ}の {形|かたち}を よく {見|み}てね`;
       case 'length-relation':
-        return `${p.long}かくめは ${p.short}かくめより ながく かこう`;
+        return `${p.long}{画目|かくめ}は ${p.short}{画目|かくめ}より {長|なが}く {書|か}こう`;
       case 'order':
-        return `かきじゅんに ちゅうい！ ${p.stroke}かくめは ${p.position}ばんめに かくよ`;
+        return `{書|か}き{順|じゅん}に {注意|ちゅうい}！ ${p.stroke}{画目|かくめ}は ${p.position}{番目|ばんめ}に {書|か}くよ`;
       case 'direction':
-        return `${p.stroke}かくめは かく むきが はんたいだよ`;
+        return `${p.stroke}{画目|かくめ}は {書|か}く {向|む}きが {反対|はんたい}だよ`;
       case 'group-size':
-        return `${POS[String(p.position)] ?? 'その ぶぶん'}が ${p.is === 'big' ? 'おおきすぎる' : 'ちいさすぎる'}よ`;
+        return `${POS[String(p.position)] ?? 'その {部分|ぶぶん}'}が ${p.is === 'big' ? '{大|おお}きすぎる' : '{小|ちい}さすぎる'}よ`;
       case 'group-position':
-        return `${POS[String(p.position)] ?? 'その ぶぶん'}が ${DIR[String(p.dir)]}に ずれているよ`;
+        return `${POS[String(p.position)] ?? 'その {部分|ぶぶん}'}が ${DIR[String(p.dir)]}に ずれているよ`;
       case 'stroke-length':
-        return `${p.stroke}かくめを もうすこし ${p.want === 'longer' ? 'ながく' : 'みじかく'} かこう`;
+        return `${p.stroke}{画目|かくめ}を もう{少|すこ}し ${p.want === 'longer' ? '{長|なが}く' : '{短|みじか}く'} {書|か}こう`;
       case 'stroke-position':
-        return `${p.stroke}かくめを もうすこし ${DIR[String(p.dir)]}に かこう`;
+        return `${p.stroke}{画目|かくめ}を もう{少|すこ}し ${DIR[String(p.dir)]}に {書|か}こう`;
       case 'too-small':
-        return 'マスいっぱいに おおきく かこう';
+        return 'マスいっぱいに {大|おお}きく {書|か}こう';
       case 'off-center':
-        return 'マスの まんなかに かこう';
+        return 'マスの まん{中|なか}に {書|か}こう';
       case 'aspect':
-        return p.is === 'wide' ? 'すこし よこに ひろがりすぎ。ほっそり かこう' : 'すこし たてに のびすぎ。ずんぐり かこう';
+        return p.is === 'wide' ? '{少|すこ}し {横|よこ}に {広|ひろ}がりすぎ。ほっそり {書|か}こう' : '{少|すこ}し たてに のびすぎ。ずんぐり {書|か}こう';
       default:
-        return 'よく みて かこう';
+        return 'よく {見|み}て {書|か}こう';
     }
   },
   praise: (stars: number) => (stars >= 3 ? 'とっても きれい！ はなまる！' : stars === 2 ? 'いいね！ このちょうし！' : 'よく がんばったね！'),
-  strokeCount: (n: number) => `${n}かく`,
+  strokeCount: (n: number) => `${n}{画|かく}`,
 };
 
-export const slotBanner: Record<string, string> = {
-  review: 'ふくしゅう',
+const slotBanner: Record<string, string> = {
+  review: '{復習|ふくしゅう}',
   nigate: 'にげた カードを つかまえろ！',
   wake: 'さびおとし',
-  new: 'あたらしい カードを みつけた！',
-  retry: 'もういちど チャレンジ',
-  boss: 'さいごの いちげき！',
+  new: '{新|あたら}しい カードを {見|み}つけた！',
+  retry: 'もう{一|いち}ど チャレンジ',
+  boss: 'さいごの {一|いち}げき！',
   test: 'テスト たいさく',
-  extra: 'おまけ れんしゅう',
-  preview: 'さきどり れんしゅう',
+  extra: 'おまけ {練習|れんしゅう}',
+  preview: '{先|さき}どり {練習|れんしゅう}',
 };
 
-export const typeName: Record<string, string> = { moku: 'もく', hi: 'ひ', do: 'ど', kin: 'きん', sui: 'すい' };
+const typeName: Record<string, string> = { moku: '{木|もく}', hi: '{火|ひ}', do: '{土|ど}', kin: '{金|きん}', sui: '{水|すい}' };
 
-export const reasonText: Record<string, string> = {
-  study_time_up: 'きょうの べんきょうじかんは おしまい！ また あした ね',
-  fun_time_up: 'きょうの あそびじかんは おしまい！ また あした あそぼう',
-  fun_locked: 'きょうの クエストを クリアすると あそべるよ',
-  outside_hours: 'いまは つかえない じかんだよ。また あとでね',
+const reasonText: Record<string, string> = {
+  study_time_up: '{今日|きょう}の {勉強|べんきょう}{時間|じかん}は おしまい！ また {明日|あした} ね',
+  fun_time_up: '{今日|きょう}の {遊|あそ}び{時間|じかん}は おしまい！ また {明日|あした} {遊|あそ}ぼう',
+  fun_locked: '{今日|きょう}の クエストを クリアすると {遊|あそ}べるよ',
+  outside_hours: '{今|いま}は {使|つか}えない {時間|じかん}だよ。また あとでね',
 };
 
-export const partnerLines = {
+const partnerLines = {
   correct: ['やったね！', 'すごい！', 'そのちょうし！', 'かっこいい！', 'さすが！'],
-  wrong: ['いっしょに れんしゅうしよう', 'だいじょうぶ！ つぎは できるよ', 'おしい！ もうすこし！'],
-  idle: ['がんばろう！', 'ゆっくりで いいよ', 'ていねいに かこうね'],
+  wrong: ['いっしょに {練習|れんしゅう}しよう', 'だいじょうぶ！ {次|つぎ}は できるよ', 'おしい！ もう{少|すこ}し！'],
+  idle: ['がんばろう！', 'ゆっくりで いいよ', 'ていねいに {書|か}こうね'],
 };
 
-export function eventText(e: GameEvent): string | null {
+function eventText(e: GameEvent): string | null {
   const p = (e.params ?? {}) as Record<string, string | number | boolean>;
   switch (e.type) {
     case 'new_card':
-      return `あたらしい カード「${p.char}」を ゲット！`;
+      return `{新|あたら}しい カード「${p.char}」を ゲット！`;
     case 'card_gold':
       return `「${p.char}」が ゴールドカードに なった！`;
     case 'rust_removed':
@@ -125,7 +127,7 @@ export function eventText(e: GameEvent): string | null {
     case 'egg':
       return `${p.rare ? 'キラキラの ' : ''}${typeName[String(p.type)] ?? ''}タイプの タマゴを もらった！`;
     case 'egg_ready':
-      return 'タマゴが うまれそう！ ホームで かえそう';
+      return 'タマゴが {生|う}まれそう！ ホームで かえそう';
     case 'level_up':
       return `あいぼうが レベル ${p.level} に なった！`;
     case 'evolve':
@@ -133,98 +135,155 @@ export function eventText(e: GameEvent): string | null {
     case 'boss_win':
       return 'ニガテンを やっつけた！';
     case 'perfect':
-      return 'パーフェクト！ ぜんぶ せいかい！';
+      return 'パーフェクト！ {全部|ぜんぶ} {正解|せいかい}！';
     case 'quota_achieved':
-      return 'きょうの クエスト クリア！';
+      return '{今日|きょう}の クエスト クリア！';
     case 'streak':
-      return `${p.days}にち れんぞく クリア！`;
+      return `${p.days}{日|にち} {連続|れんぞく} クリア！`;
     case 'ticket_used':
-      return 'おやすみチケットで れんぞくを まもったよ';
+      return 'おやすみチケットで {連続|れんぞく}を まもったよ';
     case 'deepest':
-      return `${p.floor}かいまで すすんだ！`;
+      return `${p.floor}{階|かい}まで すすんだ！`;
     default:
       return null;
   }
 }
 
-export const ui = {
+const ui = {
   appName: 'かんじダンジョン',
-  whoAreYou: 'だれが あそぶ？',
-  pin: 'ひみつの ばんごう',
-  pinWrong: 'ばんごうが ちがうよ',
-  pinLocked: 'すこし まってから もういちど',
-  parentLink: 'おうちの ひと',
+  whoAreYou: 'だれが {遊|あそ}ぶ？',
+  noChildren: 'お{家|うち}の {人|ひと}に {登録|とうろく}して もらってね',
+  pin: 'ひみつの {番号|ばんごう}',
+  pinWrong: '{番号|ばんごう}が ちがうよ',
+  pinLocked: '{少|すこ}し まってから もう{一|いち}ど',
+  back: 'もどる',
+  parentLink: 'お{家|うち}の {人|ひと}',
   home: 'ホーム',
-  quest: 'きょうの クエスト',
-  questStart: 'クエストに いく',
-  questMore: 'もっと べんきょうする',
+  quest: '{今日|きょう}の クエスト',
+  questStart: 'クエストに {行|い}く',
+  questMore: 'もっと {勉強|べんきょう}する',
   questDone: 'クリア！',
+  play: '{遊|あそ}ぶ',
   dungeon: 'ダンジョン',
-  cards: 'かんじずかん',
-  monsters: 'モンスターごや',
-  shop: 'おみせ',
+  cards: '{漢字|かんじ}ずかん',
+  openCards: '{漢字|かんじ}ずかんを ひらく',
+  cardStats: (gold: number, review: number) => `ゴールド ${gold}まい ・ {復習中|ふくしゅうちゅう} ${review}まい`,
+  cardsFound: (found: number, all: number) => `${found} / ${all} まい {見|み}つけた`,
+  monsters: 'モンスター{小屋|ごや}',
+  shop: 'お{店|みせ}',
   coins: 'コイン',
   mana: 'マナ',
-  streak: 'れんぞく',
+  streak: '{連続|れんぞく}',
   tickets: 'おやすみチケット',
-  studyLeft: 'べんきょう のこり',
-  funLeft: 'あそび のこり',
-  special: 'きょうは とくべつ！',
-  warn3min: 'あと 3ぷんで おわりだよ。きりの いい ところまで やろう',
-  breakTitle: 'めを やすめよう',
-  breakBody: 'まどの そとや とおくを みて、めを やすめてね',
-  breakDone: 'つづける',
-  timeUpStudy: 'きょうの べんきょうは ここまで！',
-  timeUpFun: 'きょうは ここまで！ つづきは また あした',
-  celebrateTitle: 'きょうの クエスト クリア！',
-  funUnlocked: (min: number) => `ダンジョンで ${min}ぷん あそべるよ！`,
-  allDone: 'きょうの べんきょうは ぜんぶ おわり！ よく がんばったね',
+  studyLeft: '{勉強|べんきょう} {残|のこ}り',
+  funLeft: '{遊|あそ}び {残|のこ}り',
+  special: '{今日|きょう}は {特別|とくべつ}！',
+  warn3min: 'あと 3{分|ぷん}で おわりだよ。きりの いい ところまで やろう',
+  breakTitle: '{目|め}を {休|やす}めよう',
+  breakBody: '{窓|まど}の {外|そと}や {遠|とお}くを {見|み}て、{目|め}を {休|やす}めてね',
+  breakDone: '{続|つづ}ける',
+  timeUpStudy: '{今日|きょう}の {勉強|べんきょう}は ここまで！',
+  timeUpFun: '{今日|きょう}は ここまで！ {続|つづ}きは また {明日|あした}',
+  celebrateTitle: '{今日|きょう}の クエスト クリア！',
+  funUnlocked: (min: number) => `ダンジョンで ${min}{分|ぷん} {遊|あそ}べるよ！`,
+  funMinGain: (min: number) => `+${min}{分|ぷん}`,
+  hooray: 'やったー！',
+  allDone: '{今日|きょう}の {勉強|べんきょう}は {全部|ぜんぶ} おわり！ よく がんばったね',
   backHome: 'ホームへ もどる',
+  rustyCard: 'さびた カード',
   eggs: 'タマゴ',
   hatch: 'かえす！',
-  hatched: (name: string) => `${name}が うまれた！`,
-  eggSteps: (s: number, n: number) => `あと ${n - s}もん せいかいで うまれる`,
-  chooseStarter: 'さいしょの あいぼうを えらんでね',
+  hatched: (name: string) => `${name}が {生|う}まれた！`,
+  eggSteps: (s: number, n: number) => `あと ${n - s}{問|もん} {正解|せいかい}で {生|う}まれる`,
+  chooseStarter: 'さいしょの あいぼうを {選|えら}んでね',
   partner: 'あいぼう',
   party: 'パーティ',
   setPartner: 'あいぼうに する',
-  inParty: 'パーティに いれる',
-  outParty: 'パーティから はずす',
+  inParty: 'パーティに {入|い}れる',
+  outParty: 'パーティから {外|はず}す',
   feed: 'エサを あげる',
-  nickname: 'なまえを つける',
+  nickname: '{名前|なまえ}を つける',
+  nameCancel: 'やめる',
+  nameErase: '{消|け}す',
+  nameOk: 'けってい',
   level: 'レベル',
-  buy: 'かう',
+  statAtk: 'こうげき',
+  statDef: 'ぼうぎょ',
+  statSpd: 'すばやさ',
+  skillOf: (name: string) => `わざ: ${name}`,
+  goldBonus: (label: string, n: number, pct: number) => `${label}の ゴールドカード ${n}まいで +${pct}%`,
+  buy: '{買|か}う',
   notEnough: 'コインが たりないよ',
-  bought: 'かったよ！',
-  have: 'もっている',
-  start: 'しゅっぱつ！',
-  startFrom: (f: number) => `${f}かい から`,
-  resumeFrom: (f: number) => `つづき（${f}かい）から`,
-  floor: (f: number) => `ちか ${f}かい`,
+  bought: '{買|か}ったよ！',
+  have: '{持|も}っている',
+  needParty: 'で パーティを きめてね',
+  deepest: (f: number, mana: number) => `さいこう ${f}{階|かい} ・ ✨マナ ${mana}`,
+  start: '{出発|しゅっぱつ}！',
+  startFrom: (f: number) => `${f}{階|かい} から`,
+  resumeFrom: (f: number) => `{続|つづ}き（${f}{階|かい}）から`,
+  floor: (f: number) => `{地下|ちか} ${f}{階|かい}`,
+  advance: 'すすむ ▶',
   attack: 'たたかう',
+  aim: 'ねらう',
   skill: 'わざ',
-  magic: 'かんじまほう',
+  magic: '{漢字|かんじ}まほう',
   swap: 'こうたい',
   run: 'にげる',
-  win: 'かった！',
-  lost: 'みんな つかれちゃった… まちに もどろう',
+  cooldown: (n: number) => `（あと${n}）`,
+  win: '{勝|か}った！',
+  lost: 'みんな つかれちゃった… {町|まち}に もどろう',
   fled: 'うまく にげた！',
-  stairs: 'つぎの かいへ',
-  treasure: 'たからばこ！',
-  spring: 'かいふくの いずみ',
-  empty: 'なにも ない へや',
-  toTown: 'まちへ もどる',
+  seeYou: 'またね！',
+  enemyAppears: 'モンスターが あらわれた！',
+  bossAppears: 'ボスが あらわれた！',
+  springHealed: (spring: string) => `${spring}で {元気|げんき}に なった！`,
+  stairs: '{次|つぎ}の {階|かい}へ',
+  treasure: '{宝|たから}{箱|ばこ}！',
+  spring: '{回復|かいふく}の いずみ',
+  empty: '{何|なに}も ない {部屋|へや}',
+  toTown: '{町|まち}へ もどる',
   logout: 'おわる',
-  cardLocked: 'まだ みつけていない',
+  cardLocked: 'まだ {見|み}つけていない',
   cardFled: 'にげだした！',
   cardRusty: 'さびている',
-  bestWriting: 'いちばん きれいに かけた じ',
-  examples: 'れいぶん',
-  sound: 'おと',
+  bestWriting: '{一番|いちばん} きれいに {書|か}けた {字|じ}',
+  examples: '{例文|れいぶん}',
+  sound: '{音|おと}',
   bossName: 'ニガテン',
-  bossCritical: 'かいしんの いちげき！',
+  bossCritical: 'かいしんの {一|いち}げき！',
   bossHit: 'こうげき！',
-  loading: 'よみこみちゅう…',
-  error: 'うまく いかなかったよ。もういちど ためしてね',
+  loading: '{読|よ}みこみ{中|ちゅう}…',
+  error: 'うまく いかなかったよ。もう{一|いち}ど ためしてね',
   about: 'このアプリについて',
 };
+
+interface LogLine {
+  action: string;
+  who: string;
+  target?: string;
+  damage?: number;
+  miss?: boolean;
+  effective?: string;
+  fainted?: string | null;
+}
+
+function battleLine(l: LogLine): string {
+  if (l.action === 'switch') return `${l.who} が でてきた！`;
+  if (l.action === 'run') return l.miss ? 'にげられなかった！' : 'うまく にげた！';
+  if (l.miss) return `${l.who} の わざは はずれた`;
+  const what = l.action === 'magic' ? ui.magic : l.action === 'skill' ? ui.skill : 'こうげき';
+  let s = `${l.who} の ${what}！ ${l.target} に ${l.damage}`;
+  if (l.effective === 'strong') s += ' こうかは ばつぐん！';
+  if (l.effective === 'weak') s += ' いまひとつ…';
+  if (l.fainted) s += ` ${l.fainted} は たおれた`;
+  return s;
+}
+
+const RAW = { kidText, slotBanner, typeName, reasonText, partnerLines, eventText, battleLine, ui };
+
+export type KidTexts = typeof RAW;
+
+/** 学年（と出題中に隠す字）に合わせて文言を作る。 */
+export function makeKidTexts(o: ScriptOpts): KidTexts {
+  return resolveTexts(RAW, o);
+}

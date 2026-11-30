@@ -3,7 +3,9 @@ import { defaultConfig, judge, synthesize, type InputStroke, type JudgeConfig, t
 import { WritingPad } from '@kd/item-types';
 import { get } from '../api';
 import { useTemplates } from '../lib/templates';
-import { kidText } from '../text/kid';
+import { makeKidTexts } from '../text/kid';
+
+const { kidText } = makeKidTexts({ grade: 0 });
 
 const SIZE = 320;
 

@@ -38,7 +38,7 @@ test('a child studies today\'s quest (learn, retry, boss) and then plays the dun
   await page.goto('/login');
   await page.getByRole('button', { name: /たろう/ }).click();
   await page.getByRole('button', { name: /シズクン/ }).click();
-  await Promise.all([page.waitForResponse('**/api/kid/study/next'), page.getByRole('button', { name: 'クエストに いく' }).click()]);
+  await Promise.all([page.waitForResponse('**/api/kid/study/next'), page.getByRole('button', { name: 'クエストに 行く' }).click()]);
 
   let celebrated = false;
   let sawBoss = false;
@@ -53,7 +53,7 @@ test('a child studies today\'s quest (learn, retry, boss) and then plays the dun
     const learn = page.locator('.kd-learn-char');
     if (await learn.count()) {
       const ch = (await learn.innerText()).trim();
-      await page.getByRole('button', { name: 'つぎへ' }).click(); // watch → trace
+      await page.getByRole('button', { name: /^(次|つぎ)へ$/ }).click(); // watch → trace
       if (!wrongDone) {
         // a finger touch must not draw (palm rejection)
         const before = await page.locator('canvas.kd-writing-pad').screenshot();
@@ -61,49 +61,49 @@ test('a child studies today\'s quest (learn, retry, boss) and then plays the dun
         expect(await page.locator('canvas.kd-writing-pad').screenshot()).toEqual(before);
       }
       await write(page, ch);
-      await page.waitForSelector('.kd-steps li.is-now:has-text("かく")');
+      await page.locator('.kd-steps li.is-now', { hasText: /(書|か)く/ }).waitFor();
       if (!wrongDone) {
         await write(page, '一'); // a wrong answer first: the model is shown and traced
-        await page.getByRole('button', { name: 'こたえあわせ' }).click();
+        await page.getByRole('button', { name: /^(答|こた)え(合|あ)わせ$/ }).click();
         await expect(page.locator('.kd-feedback.is-ng')).toBeVisible();
-        await page.getByRole('button', { name: 'もういちど みる' }).click();
+        await page.getByRole('button', { name: /^もう(一|いち)ど (見|み)る$/ }).click();
         await page.waitForSelector('[data-phase="fix"]', { timeout: 30000 });
         await write(page, ch, 1);
         wrongDone = true;
       } else {
         await write(page, ch);
-        await page.getByRole('button', { name: 'こたえあわせ' }).click();
+        await page.getByRole('button', { name: /^(答|こた)え(合|あ)わせ$/ }).click();
         await expect(page.locator('.kd-feedback.is-ok')).toBeVisible();
       }
-      await Promise.all([page.waitForResponse('**/api/kid/study/next'), page.getByRole('button', { name: 'つぎへ' }).click()]);
+      await Promise.all([page.waitForResponse('**/api/kid/study/next'), page.getByRole('button', { name: /^(次|つぎ)へ$/ }).click()]);
       continue;
     }
     // writing question: read the answer from the API (the question is idempotent while open)
     const next = await (await page.request.post('/api/kid/study/next', { data: {} })).json();
     const chars = [...next.question.item.answer.join('')] as string[];
     for (let b = 0; b < chars.length; b++) {
-      if (b > 0) await page.getByRole('button', { name: 'つぎの マス' }).click();
+      if (b > 0) await page.getByRole('button', { name: /^(次|つぎ)の マス$/ }).click();
       await write(page, chars[b]);
     }
-    await page.getByRole('button', { name: 'こたえあわせ' }).click();
+    await page.getByRole('button', { name: /^(答|こた)え(合|あ)わせ$/ }).click();
     await expect(page.locator('.kd-feedback')).toBeVisible();
-    await Promise.all([page.waitForResponse('**/api/kid/study/next'), page.getByRole('button', { name: 'つぎへ' }).click()]);
+    await Promise.all([page.waitForResponse('**/api/kid/study/next'), page.getByRole('button', { name: /^(次|つぎ)へ$/ }).click()]);
   }
   expect(celebrated).toBe(true);
   expect(sawBoss).toBe(true);
-  await expect(page.getByText('ダンジョンで 10ぷん あそべるよ！')).toBeVisible();
+  await expect(page.getByText('ダンジョンで 10分 遊べるよ！')).toBeVisible();
 
   // the dungeon opens after the quest
   await page.getByRole('button', { name: 'ホームへ もどる' }).click();
   await page.getByRole('link', { name: /ダンジョン/ }).click();
-  await page.getByRole('button', { name: '1かい から' }).click();
-  await expect(page.getByText('ちか 1かい').first()).toBeVisible();
+  await page.getByRole('button', { name: '1階 から' }).click();
+  await expect(page.getByText('地下 1階').first()).toBeVisible();
   await page.getByRole('button', { name: 'すすむ ▶' }).click();
   for (let i = 0; i < 15 && (await page.locator('.kd-battle').count()); i++) {
     await page.getByRole('button', { name: 'たたかう' }).click();
     await page.waitForTimeout(1100);
   }
-  await page.getByRole('button', { name: 'まちへ もどる' }).click();
+  await page.getByRole('button', { name: '町へ もどる' }).click();
   await expect(page.locator('.kd-dungeon-town')).toBeVisible();
 
   // parent sees the answers on the dashboard

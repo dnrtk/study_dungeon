@@ -1,8 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Outlet, useNavigate } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, get, post, type KidView, type UsageStatus } from '../api';
-import { ui } from '../text/kid';
+import { makeKidTexts } from '../text/kid';
+import { KidTextProvider } from '../text/KidTextContext';
 import { useToast } from '../components/Toast';
 import { play, setSoundEnabled, soundEnabled, type SoundName } from '../lib/sound';
 
@@ -49,6 +50,8 @@ export function KidShell() {
   const lastInput = useRef(Date.now());
   const warned = useRef<{ study: boolean; fun: boolean }>({ study: false, fun: false });
   const [breakLeft, setBreakLeft] = useState<number | null>(null);
+  const grade = q.data?.child.grade ?? 0;
+  const { ui } = useMemo(() => makeKidTexts({ grade }), [grade]);
 
   useEffect(() => {
     if (q.error instanceof ApiError && q.error.status === 401) nav('/login', { replace: true });
@@ -114,7 +117,7 @@ export function KidShell() {
       });
     }, 1000);
     return () => clearInterval(t);
-  }, [mode, q.data, toast]);
+  }, [mode, q.data, toast, ui]);
 
   // めを やすめよう
   const breakDue = q.data?.status.breakDue ?? false;
@@ -143,6 +146,7 @@ export function KidShell() {
   const ctx: KidCtx = { today, refresh, setMode, setBusy, sound, left };
   return (
     <Ctx.Provider value={ctx}>
+      <KidTextProvider grade={grade}>
       <div className={`kd-kid mode-${mode}`}>
         <header className="kd-kid-header">
           <Link to="/kid" className="kd-home-link" aria-label={ui.home}>
@@ -219,6 +223,7 @@ export function KidShell() {
           </div>
         )}
       </div>
+      </KidTextProvider>
     </Ctx.Provider>
   );
 }

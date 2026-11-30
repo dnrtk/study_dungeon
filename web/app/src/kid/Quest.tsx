@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { defaultConfig } from '@kd/judge';
 import { pluginFor, type ItemResult } from '@kd/item-types';
 import { ApiError, attemptBody, post, type AttemptResult, type BossView, type GameEvent, type NextResult } from '../api';
 import { useKid } from './KidShell';
 import { Partner } from './Home';
-import { eventText, kidText, partnerLines, reasonText, slotBanner, ui } from '../text/kid';
+import { makeKidTexts } from '../text/kid';
+import { useKidText } from '../text/KidTextContext';
 import { useTemplates } from '../lib/templates';
 import { BossArt, EggArt } from '../components/Art';
 import { useToast } from '../components/Toast';
@@ -21,9 +22,11 @@ export function useBoxSize(): number {
   return s;
 }
 
-const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+type LineKind = 'idle' | 'correct' | 'wrong';
+const pickLine = (kind: LineKind) => ({ kind, n: Math.floor(Math.random() * 100) });
 
 function Celebrate({ events, perfect, onMore, onHome, funMin }: { events: GameEvent[]; perfect?: boolean; onMore: () => void; onHome: () => void; funMin: number }) {
+  const { ui, eventText } = useKidText();
   return (
     <div className="kd-celebrate-page">
       <div className="kd-confetti" aria-hidden="true">
@@ -64,7 +67,7 @@ export function Quest() {
   const boxSize = useBoxSize();
   const [step, setStep] = useState<NextResult | null>(null);
   const [closed, setClosed] = useState<string | null>(null);
-  const [line, setLine] = useState(pick(partnerLines.idle));
+  const [line, setLine] = useState(pickLine('idle'));
   const [mood, setMood] = useState<'happy' | 'cheer' | 'idle'>('idle');
   const [boss, setBoss] = useState<BossView | null>(null);
   const [hit, setHit] = useState<string | null>(null);
@@ -73,7 +76,7 @@ export function Quest() {
 
   const loadNext = useCallback(async () => {
     setMood('idle');
-    setLine(pick(partnerLines.idle));
+    setLine(pickLine('idle'));
     try {
       const r = await post<NextResult>('/kid/study/next');
       setStep(r);
@@ -97,6 +100,14 @@ export function Quest() {
   }, []);
 
   const q = step?.question;
+  // 出題中の答えの字は、画面の文言では かな にする（答えが見えてしまわないように）
+  const hideKey = q ? q.chars.map((c) => c.char).join('') : '';
+  const { ui, kidText, partnerLines, reasonText, slotBanner, eventText } = useMemo(
+    () => makeKidTexts({ grade: today.child.grade, hide: hideKey ? new Set(hideKey) : undefined }),
+    [today.child.grade, hideKey],
+  );
+  const lines = partnerLines[line.kind];
+  const lineText = lines[line.n % lines.length];
   const templates = useTemplates(q ? q.chars.map((c) => c.char) : []);
 
   const submit = async (r: ItemResult) => {
@@ -104,7 +115,7 @@ export function Quest() {
     try {
       const res = await post<AttemptResult>('/kid/attempts', attemptBody(q, r));
       setMood(res.correct ? 'happy' : 'cheer');
-      setLine(pick(res.correct ? partnerLines.correct : partnerLines.wrong));
+      setLine(pickLine(res.correct ? 'correct' : 'wrong'));
       if (res.boss) setBoss(res.boss);
       if (res.bossHit) {
         setHit(res.critical ? ui.bossCritical : ui.bossHit);
@@ -114,7 +125,7 @@ export function Quest() {
       const gains: string[] = [];
       if (res.reward.coins) gains.push(`🪙+${res.reward.coins}`);
       if (res.reward.mana) gains.push(`✨+${res.reward.mana}`);
-      if (res.reward.funMin) gains.push(`⏱️+${res.reward.funMin}ぷん`);
+      if (res.reward.funMin) gains.push(`⏱️${ui.funMinGain(res.reward.funMin)}`);
       if (gains.length) toast(gains.join('  '), 'good');
       for (const ev of res.events) {
         const t = eventText(ev);
@@ -165,7 +176,7 @@ export function Quest() {
     <div className={`kd-quest slot-${q.slot}`}>
       <div className="kd-quest-top">
         <span className={`kd-banner slot-${q.slot}`}>{slotBanner[q.slot] ?? ''}</span>
-        {target?.rusty && q.slot === 'wake' && <span className="kd-rust-tag">さびた カード</span>}
+        {target?.rusty && q.slot === 'wake' && <span className="kd-rust-tag">{ui.rustyCard}</span>}
         {!step.progress.achieved && (
           <span className="kd-quest-progress" aria-label="すすみぐあい">
             {step.progress.done} / {step.progress.target}
@@ -196,7 +207,7 @@ export function Quest() {
           onResult={submit}
           onFinish={finish}
           onBusy={setBusy}
-          partner={<Partner m={today.partner} line={line} mood={mood} />}
+          partner={<Partner m={today.partner} line={lineText} mood={mood} />}
           sound={sound}
         />
       ) : (

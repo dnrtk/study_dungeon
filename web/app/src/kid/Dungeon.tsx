@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { act, battleRewards, generateFloor, startBattle, type BattleState, type Command, type Fighter, type Floor, type TypeId } from '@kd/battle';
 import { ApiError, get, post, type FloorResult, type GameView, type MonsterView, type RunStart } from '../api';
 import { useKid } from './KidShell';
-import { eventText, reasonText, typeName, ui } from '../text/kid';
+import { useKidText } from '../text/KidTextContext';
 import { MonsterArt } from '../components/Art';
 import { useGameData, type AllGameData } from '../lib/gamedata';
 import { useToast } from '../components/Toast';
@@ -55,20 +55,9 @@ interface Tally {
 }
 const emptyTally = (): Tally => ({ coins: 0, exp: 0, manaUsed: 0, itemsFound: {}, itemsUsed: {} });
 
-function logLine(l: BattleState['log'][number]): string {
-  if (l.action === 'switch') return `${l.who} が でてきた！`;
-  if (l.action === 'run') return l.miss ? 'にげられなかった！' : 'うまく にげた！';
-  if (l.miss) return `${l.who} の わざは はずれた`;
-  const what = l.action === 'magic' ? 'かんじまほう' : l.action === 'skill' ? 'わざ' : 'こうげき';
-  let s = `${l.who} の ${what}！ ${l.target} に ${l.damage}`;
-  if (l.effective === 'strong') s += ' こうかは ばつぐん！';
-  if (l.effective === 'weak') s += ' いまひとつ…';
-  if (l.fainted) s += ` ${l.fainted} は たおれた`;
-  return s;
-}
-
 function Battle({ g, state, onCommand }: { g: AllGameData; state: BattleState; onCommand: (c: Command) => void }) {
   const [swap, setSwap] = useState(false);
+  const { ui, typeName, battleLine } = useKidText();
   const me = state.party[state.active];
   const canMagic = state.mana >= g.battle.dungeon.magic.manaCost;
   return (
@@ -84,7 +73,7 @@ function Battle({ g, state, onCommand }: { g: AllGameData; state: BattleState; o
               <HpBar f={e} />
               {state.outcome === 'ongoing' && e.hp > 0 && state.enemies.length > 1 && (
                 <button type="button" className="kd-btn is-soft is-small" onClick={() => onCommand({ kind: 'attack', target: i })}>
-                  ねらう
+                  {ui.aim}
                 </button>
               )}
             </div>
@@ -102,7 +91,7 @@ function Battle({ g, state, onCommand }: { g: AllGameData; state: BattleState; o
       </div>
       <div className="kd-battle-log" aria-live="polite">
         {state.log.map((l, i) => (
-          <p key={i}>{logLine(l)}</p>
+          <p key={i}>{battleLine(l)}</p>
         ))}
       </div>
       {state.outcome === 'ongoing' && !swap && (
@@ -112,7 +101,7 @@ function Battle({ g, state, onCommand }: { g: AllGameData; state: BattleState; o
           </button>
           <button type="button" className="kd-btn is-sub" disabled={me.cooldown > 0} onClick={() => onCommand({ kind: 'skill' })}>
             {ui.skill}: {me.skillName}
-            {me.cooldown > 0 ? `（あと${me.cooldown}）` : ''}
+            {me.cooldown > 0 ? ui.cooldown(me.cooldown) : ''}
           </button>
           <button type="button" className="kd-btn is-magic" disabled={!canMagic} onClick={() => onCommand({ kind: 'magic' })}>
             ✨ {ui.magic}（{state.mana}）
@@ -142,7 +131,7 @@ function Battle({ g, state, onCommand }: { g: AllGameData; state: BattleState; o
             </button>
           ))}
           <button type="button" className="kd-btn is-soft" onClick={() => setSwap(false)}>
-            もどる
+            {ui.back}
           </button>
         </div>
       )}
@@ -153,6 +142,7 @@ function Battle({ g, state, onCommand }: { g: AllGameData; state: BattleState; o
 /** ダンジョン (5.4): floors of 3–5 rooms, turn-based battles, bosses every 5 floors. */
 export function Dungeon() {
   const { today, setMode, refresh, sound, left } = useKid();
+  const { ui, reasonText, eventText } = useKidText();
   const nav = useNavigate();
   const toast = useToast();
   const gd = useGameData();
@@ -217,7 +207,7 @@ export function Dungeon() {
         setMsg(ui.floor(r.nextFloor));
         sound('win');
       } else {
-        setEnded(outcome === 'wiped' ? ui.lost : outcome === 'timeup' || timeUp ? ui.timeUpFun : 'またね！');
+        setEnded(outcome === 'wiped' ? ui.lost : outcome === 'timeup' || timeUp ? ui.timeUpFun : ui.seeYou);
         void gq.refetch();
       }
     } catch (e) {
@@ -235,7 +225,7 @@ export function Dungeon() {
       case 'enemy':
       case 'boss':
         setBattle(startBattle(party, r.enemies!, mana, (run!.seed ^ (floor.floor * 977 + i * 131)) >>> 0));
-        setMsg(r.kind === 'boss' ? 'ボスが あらわれた！' : 'モンスターが あらわれた！');
+        setMsg(r.kind === 'boss' ? ui.bossAppears : ui.enemyAppears);
         break;
       case 'treasure': {
         tally.current.coins += r.coins ?? 0;
@@ -251,7 +241,7 @@ export function Dungeon() {
       }
       case 'spring':
         setParty((ps) => ps.map((p) => ({ ...p, hp: p.hp > 0 ? Math.min(p.maxHp, p.hp + Math.round(p.maxHp * g.battle.dungeon.springHeal)) : p.hp })));
-        setMsg(`${ui.spring}で げんきに なった！`);
+        setMsg(ui.springHealed(ui.spring));
         break;
       case 'stairs':
         setMsg(ui.stairs);
@@ -333,12 +323,12 @@ export function Dungeon() {
               ))}
               {party0.length === 0 && (
                 <p>
-                  <Link to="/kid/monsters">{ui.monsters}</Link>で パーティを きめてね
+                  <Link to="/kid/monsters">{ui.monsters}</Link>{ui.needParty}
                 </p>
               )}
             </div>
             <p className="kd-muted">
-              さいこう {gv.deepest}かい ・ ✨マナ {gv.mana}
+              {ui.deepest(gv.deepest, gv.mana)}
             </p>
             <div className="kd-row is-wrap">
               {gv.resume > 1 && !gv.checkpoints.includes(gv.resume) && (
@@ -393,7 +383,7 @@ export function Dungeon() {
           <div className="kd-row is-wrap">
             {room < floor!.rooms.length - 1 && (
               <button type="button" className="kd-btn is-main is-big" onClick={enterNext}>
-                すすむ ▶
+                {ui.advance}
               </button>
             )}
             {Object.entries(inv)

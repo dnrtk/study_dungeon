@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ApiError, get, post, type GameView } from '../api';
 import { useKid } from './KidShell';
-import { reasonText, ui } from '../text/kid';
+import { useKidText } from '../text/KidTextContext';
 import { useGameData } from '../lib/gamedata';
 import { useToast } from '../components/Toast';
 
@@ -12,6 +12,7 @@ const ICON: Record<string, string> = { onigiri: '🍙', genki: '🧃', hane: '�
 /** おみせ: coins buy healing items and monster food. No gacha, no limited-time offers. */
 export function Shop() {
   const { today, setMode, refresh, sound } = useKid();
+  const { ui, reasonText } = useKidText();
   const toast = useToast();
   const gd = useGameData();
   useEffect(() => setMode('fun'), [setMode]);

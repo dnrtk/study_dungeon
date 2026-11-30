@@ -4,7 +4,7 @@ import { StrokeAnimator, StrokePreview } from '@kd/item-types';
 import type { InputStroke } from '@kd/judge';
 import { get, type CardView } from '../api';
 import { useKid } from './KidShell';
-import { ui } from '../text/kid';
+import { useKidText } from '../text/KidTextContext';
 import { useTemplates } from '../lib/templates';
 
 const RANK_LABEL: Record<string, string> = { silhouette: '？', bronze: 'ブロンズ', silver: 'シルバー', gold: 'ゴールド', legend: 'レジェンド' };
@@ -17,6 +17,7 @@ interface CardDetail {
 }
 
 function Detail({ card, onClose }: { card: CardView; onClose: () => void }) {
+  const { ui, kidText } = useKidText();
   const d = useQuery({ queryKey: ['card', card.skillId], queryFn: () => get<CardDetail>(`/kid/cards/${encodeURIComponent(card.skillId)}`) });
   const tpl = useTemplates([card.char]);
   const [replay, setReplay] = useState(0);
@@ -41,12 +42,12 @@ function Detail({ card, onClose }: { card: CardView; onClose: () => void }) {
             {d.data && (
               <>
                 <p>
-                  <span className="kd-tag">くんよみ</span> {d.data.char.kun.slice(0, 4).map((k) => k.replace(/^-|-$/g, '').replace('.', '（') + (k.includes('.') ? '）' : '')).join('、') || 'ー'}
+                  <span className="kd-tag">{kidText.readingsKun}</span> {d.data.char.kun.slice(0, 4).map((k) => k.replace(/^-|-$/g, '').replace('.', '（') + (k.includes('.') ? '）' : '')).join('、') || 'ー'}
                 </p>
                 <p>
-                  <span className="kd-tag">おんよみ</span> {d.data.char.on.slice(0, 3).join('、') || 'ー'}
+                  <span className="kd-tag">{kidText.readingsOn}</span> {d.data.char.on.slice(0, 3).join('、') || 'ー'}
                 </p>
-                <p className="kd-muted">{d.data.char.strokes}かく</p>
+                <p className="kd-muted">{kidText.strokeCount(d.data.char.strokes)}</p>
                 <h3>{ui.examples}</h3>
                 <ul className="kd-examples">
                   {d.data.examples.map((e, i) => (
@@ -73,6 +74,7 @@ function Detail({ card, onClose }: { card: CardView; onClose: () => void }) {
 /** 漢字カード図鑑 (5.1): the rank of each card is the memory state of that character. */
 export function Cards() {
   const { setMode, today } = useKid();
+  const { ui } = useKidText();
   useEffect(() => setMode('idle'), [setMode]);
   const q = useQuery({ queryKey: ['cards'], queryFn: () => get<{ cards: CardView[]; courses: { id: string; grade: number; title: string }[]; childGrade: number }>('/kid/cards') });
   const [course, setCourse] = useState<string | null>(null);
@@ -94,7 +96,7 @@ export function Cards() {
           ))}
         </div>
         <p className="kd-muted">
-          {found} / {cards.length} まい みつけた
+          {ui.cardsFound(found, cards.length)}
         </p>
       </div>
       <div className="kd-card-grid">

@@ -22,7 +22,7 @@ describe('education kanji (学年別漢字配当表 2020)', () => {
       expect(t.strokeCount, m.char).toBe(m.strokeCount);
       for (const s of t.strokes) expect(s.points.length).toBe(32);
     }
-  });
+  }, 60_000); // reads 1026 files; slow when every workspace test runs in parallel
   it('detects the 土/士 length relation', () => {
     const tsuchi = JSON.parse(readFileSync(join(ROOT, 'content/kanjivg/0571f.json'), 'utf8'));
     const samurai = JSON.parse(readFileSync(join(ROOT, 'content/kanjivg/058eb.json'), 'utf8'));

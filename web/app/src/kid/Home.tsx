@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { post, type MonsterView } from '../api';
 import { useKid } from './KidShell';
-import { partnerLines, reasonText, typeName, ui } from '../text/kid';
+import { useKidText } from '../text/KidTextContext';
 import { EggArt, MonsterArt } from '../components/Art';
 import { useGameData } from '../lib/gamedata';
 
 function StarterChooser() {
   const { refresh, sound } = useKid();
+  const { ui, typeName } = useKidText();
   const { data } = useGameData();
   const [busy, setBusy] = useState(false);
   if (!data) return null;
@@ -57,6 +58,7 @@ export function Partner({ m, line, mood }: { m: MonsterView | null; line?: strin
 
 export function KidHome() {
   const { today, refresh, setMode, sound } = useKid();
+  const { ui, partnerLines, reasonText, typeName } = useKidText();
   const nav = useNavigate();
   const [hatched, setHatched] = useState<MonsterView | null>(null);
   const [line, setLine] = useState(partnerLines.idle[0]);
@@ -104,7 +106,7 @@ export function KidHome() {
           </section>
 
           <section className="kd-card kd-fun-card">
-            <h2>あそぶ</h2>
+            <h2>{ui.play}</h2>
             {funOpen ? (
               <div className="kd-fun-buttons">
                 <Link to="/kid/dungeon" className="kd-btn is-fun is-big">
@@ -125,10 +127,10 @@ export function KidHome() {
           <section className="kd-card kd-cards-card">
             <h2>{ui.cards}</h2>
             <p className="kd-muted">
-              ゴールド {today.counts.mastered ?? 0}まい ・ ふくしゅうちゅう {(today.counts.review ?? 0) + (today.counts.learning ?? 0)}まい
+              {ui.cardStats(today.counts.mastered ?? 0, (today.counts.review ?? 0) + (today.counts.learning ?? 0))}
             </p>
             <Link to="/kid/cards" className="kd-btn is-sub">
-              📖 {ui.cards}を ひらく
+              📖 {ui.openCards}
             </Link>
           </section>
 
@@ -169,7 +171,7 @@ export function KidHome() {
             <MonsterArt species={hatched.species} stage={0} size={200} className="kd-pop" />
             <h2>{ui.hatched(hatched.name)}</h2>
             <button type="button" className="kd-btn is-main">
-              やったー！
+              {ui.hooray}
             </button>
           </div>
         </div>
