@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"regexp"
 	"sort"
+	"strings"
 	"unicode/utf8"
 
 	"kanjidungeon/server/internal/game"
@@ -207,6 +208,9 @@ func (a *App) Cards(ctx context.Context, childID int64) (map[string]any, error) 
 	}
 	cards := []CardView{}
 	for _, s := range d.cache.skills {
+		if !strings.HasPrefix(s.ID, "kanji:") {
+			continue // the 漢字カード図鑑 holds characters only; 四字熟語 have their own skills
+		}
 		cv := CardView{SkillID: s.ID, Char: s.Data.Char, CourseID: s.CourseID, Grade: s.Grade, Rank: scheduler.RankSilhouette, Status: scheduler.StatusNew, Type: s.MonsterType}
 		if len(s.StrokeData) > 8 {
 			cv.Code = s.StrokeData[8:]

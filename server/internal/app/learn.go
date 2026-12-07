@@ -228,6 +228,8 @@ type ItemView struct {
 	Answer   []string `json:"answer"`
 	Skills   []string `json:"skills"`
 	Reviewed bool     `json:"reviewed"`
+	// Data is the format-specific payload (四字熟語: reading, meaning, choices, blanks).
+	Data json.RawMessage `json:"data,omitempty"`
 }
 
 // Progress of the day's quest.
@@ -301,7 +303,7 @@ func (a *App) pickItem(ctx context.Context, q *db.Queries, d *dayCtx, skillID, s
 			return d.cache.items[si.LearnItem], nil
 		}
 	}
-	if pi := d.cache.items[preferItem]; pi != nil && pi.Type == "kanji.learn" {
+	if pi := d.cache.items[preferItem]; pi != nil && isLearnType(pi.Type) {
 		return pi, nil // a missed first lesson is repeated as a lesson
 	}
 	items := d.eligibleWriteItems(skillID)
@@ -366,7 +368,7 @@ func (a *App) serve(ctx context.Context, q *db.Queries, d *dayCtx, p *scheduler.
 
 func (a *App) questionView(d *dayCtx, s *scheduler.Serving, it *itemInfo) *Question {
 	qv := &Question{Token: s.Token, Slot: s.Kind, Source: s.Source, Practice: s.Practice, SkillID: s.SkillID,
-		Item: ItemView{ID: it.ID, Type: it.Type, Prompt: it.Prompt, Answer: it.Answer, Skills: it.Skills, Reviewed: it.Reviewed == 1}}
+		Item: ItemView{ID: it.ID, Type: it.Type, Prompt: it.Prompt, Answer: it.Answer, Skills: it.Skills, Reviewed: it.Reviewed == 1, Data: json.RawMessage(it.Data)}}
 	for _, sk := range it.Skills {
 		qv.Chars = append(qv.Chars, a.charInfo(d, sk))
 	}

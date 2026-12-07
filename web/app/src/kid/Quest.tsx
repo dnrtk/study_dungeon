@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { defaultConfig } from '@kd/judge';
-import { pluginFor, type ItemResult } from '@kd/item-types';
+import { noTemplateTypes, pluginFor, type ItemResult } from '@kd/item-types';
 import { ApiError, attemptBody, post, type AttemptResult, type BossView, type GameEvent, type NextResult } from '../api';
 import { useKid } from './KidShell';
 import { Partner } from './Home';
@@ -108,7 +108,9 @@ export function Quest() {
   );
   const lines = partnerLines[line.kind];
   const lineText = lines[line.n % lines.length];
-  const templates = useTemplates(q ? q.chars.map((c) => c.char) : []);
+  // 四字熟語のスキルの char は熟語全体なので、1字ずつに分けてお手本を読み込む
+  const templateChars = q && !noTemplateTypes.includes(q.item.type) ? [...new Set(q.chars.flatMap((c) => [...c.char]))] : [];
+  const templates = useTemplates(templateChars);
 
   const submit = async (r: ItemResult) => {
     if (!q) return;

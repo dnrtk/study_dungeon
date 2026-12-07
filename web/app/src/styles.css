@@ -1811,3 +1811,77 @@ pre {
   overflow-x: auto;
   font-size: 0.8rem;
 }
+
+/* 四字熟語 */
+.kd-yoji-meaning {
+  background: #fff;
+  border-radius: 18px;
+  padding: 0.6rem 1rem;
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  line-height: 1.7;
+  box-shadow: 0 3px 0 var(--line);
+}
+.kd-yoji-reading {
+  display: block;
+  font-size: 0.8em;
+  color: #c0392b;
+  font-weight: 700;
+}
+.kd-yoji-cells {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 0.6rem 0;
+}
+.kd-box-given {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-style: solid;
+  background: #f1ece0;
+}
+.kd-yoji-idiom {
+  text-align: center;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 0.6rem 0;
+}
+.kd-yoji-idiom rt {
+  font-size: 0.3em;
+  letter-spacing: 0.1em;
+  color: #c0392b;
+}
+.kd-yoji-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+.kd-btn.is-choice {
+  text-align: left;
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+  line-height: 1.5;
+  white-space: normal;
+}
+.kd-btn.is-choice.is-ok {
+  outline: 4px solid var(--ok);
+}
+.kd-btn.is-choice.is-ng {
+  outline: 4px solid var(--ng);
+}
+.kd-yoji-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  line-height: 1.8;
+  box-shadow: 0 3px 0 var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.kd-yoji-example {
+  color: #555;
+}

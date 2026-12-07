@@ -43,3 +43,26 @@ describe('kanji-g3 pack', () => {
     expect(errs.some((e) => e.where === 'y')).toBe(true);
   });
 });
+
+describe('yoji packs (四字熟語)', () => {
+  const grades = [3, 4, 5, 6];
+  const load = (g: number) => YAML.parse(readFileSync(join(ROOT, `content/packs/yoji-g${g}/pack.yaml`), 'utf8')) as Pack;
+  it.each(grades)('yoji-g%i passes pack-lint without errors', (g) => {
+    const pack = load(g);
+    expect(pack.skills.length).toBeGreaterThan(0);
+    expect(lintPack(pack, kanji).filter((f) => f.level === 'error')).toEqual([]);
+    // 4 question formats per idiom: learn, write, fill ×2, meaning
+    expect(pack.items.length).toBe(pack.skills.length * 5);
+  });
+  it('flags an idiom whose kanji are learned after the idiom grade, and leaked answers', () => {
+    const pack = load(3);
+    const bad: Pack = {
+      ...pack,
+      skills: [...pack.skills, { id: 'yoji:天下無敵', char: '天下無敵', grade: 3 }],
+      items: pack.items.map((it) => (it.id === 'y3-一石二鳥-write' ? { ...it, prompt: '一つの ことで 二つの とくを する' } : it)),
+    };
+    const msgs = lintPack(bad, kanji).filter((f) => f.level === 'error').map((f) => `${f.where}: ${f.message}`);
+    expect(msgs.some((m) => m.startsWith('yoji:天下無敵') && m.includes('敵'))).toBe(true);
+    expect(msgs.some((m) => m.startsWith('y3-一石二鳥-write') && m.includes('答えの熟語'))).toBe(true);
+  });
+});

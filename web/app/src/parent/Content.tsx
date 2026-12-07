@@ -52,6 +52,8 @@ function ItemEditor({ it, onSaved }: { it: ItemRow; onSaved: () => void }) {
 }
 
 /** 例文の確認・編集・無効化 (2.4). Unreviewed sentences are shown as 要確認. */
+const QUESTION_TYPES = ['kanji.write', 'yoji.write', 'yoji.fill', 'yoji.meaning'];
+
 export function ItemsPage() {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ['p-items'], queryFn: () => get<ItemRow[]>('/parent/items') });
@@ -61,7 +63,7 @@ export function ItemsPage() {
   const rows = useMemo(
     () =>
       (q.data ?? [])
-        .filter((i) => i.type === 'kanji.write')
+        .filter((i) => QUESTION_TYPES.includes(i.type))
         .filter((i) => (filter === 'todo' ? !i.reviewed && !i.disabled : filter === 'off' ? i.disabled : true))
         .filter((i) => !search || i.answer.join('').includes(search) || i.prompt.includes(search)),
     [q.data, filter, search],
@@ -74,7 +76,7 @@ export function ItemsPage() {
       </p>
       <div className="p-filter">
         <button type="button" className={filter === 'todo' ? 'is-on' : ''} onClick={() => setFilter('todo')}>
-          要確認（{(q.data ?? []).filter((i) => i.type === 'kanji.write' && !i.reviewed && !i.disabled).length}）
+          要確認（{(q.data ?? []).filter((i) => QUESTION_TYPES.includes(i.type) && !i.reviewed && !i.disabled).length}）
         </button>
         <button type="button" className={filter === 'all' ? 'is-on' : ''} onClick={() => setFilter('all')}>
           すべて

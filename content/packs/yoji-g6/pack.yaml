@@ -1,0 +1,691 @@
+# かんじダンジョン コンテンツパック yoji-g6（四字熟語）
+# 意味・つかい方・学年は Claude Code の下書き。問題は reviewed: false（保護者が管理画面で確認する）。
+# 学年は「熟語として習う学年」の目安。学校の教科書に合わせて直してよい。
+pack: yoji-g6
+version: 1
+subject: yoji
+subject_title: 四字熟語
+course:
+  id: yoji-g6
+  grade: 6
+  title: 6ねんせいの よじじゅくご
+units:
+  - id: y6-u01
+    title: たんげん 1
+    skills:
+      - yoji:半信半疑
+      - yoji:天下無敵
+      - yoji:一日千秋
+      - yoji:異口同音
+      - yoji:起承転結
+      - yoji:自画自賛
+      - yoji:大器晩成
+      - yoji:臨機応変
+      - yoji:天変地異
+      - yoji:前代未聞
+  - id: y6-u02
+    title: たんげん 2
+    skills:
+      - yoji:一刀両断
+skills:
+  - id: yoji:半信半疑
+    char: 半信半疑
+    grade: 6
+    readings:
+      on: []
+      kun: []
+  - id: yoji:天下無敵
+    char: 天下無敵
+    grade: 6
+    readings:
+      on: []
+      kun: []
+  - id: yoji:一日千秋
+    char: 一日千秋
+    grade: 6
+    readings:
+      on: []
+      kun: []
+  - id: yoji:異口同音
+    char: 異口同音
+    grade: 6
+    readings:
+      on: []
+      kun: []
+  - id: yoji:起承転結
+    char: 起承転結
+    grade: 6
+    readings:
+      on: []
+      kun: []
+  - id: yoji:自画自賛
+    char: 自画自賛
+    grade: 6
+    readings:
+      on: []
+      kun: []
+  - id: yoji:大器晩成
+    char: 大器晩成
+    grade: 6
+    readings:
+      on: []
+      kun: []
+  - id: yoji:臨機応変
+    char: 臨機応変
+    grade: 6
+    readings:
+      on: []
+      kun: []
+  - id: yoji:天変地異
+    char: 天変地異
+    grade: 6
+    readings:
+      on: []
+      kun: []
+  - id: yoji:前代未聞
+    char: 前代未聞
+    grade: 6
+    readings:
+      on: []
+      kun: []
+  - id: yoji:一刀両断
+    char: 一刀両断
+    grade: 6
+    readings:
+      on: []
+      kun: []
+items:
+  - id: y6-半信半疑-learn
+    type: yoji.learn
+    skills: &a1
+      - yoji:半信半疑
+    answer: &a2
+      - 半信半疑
+    prompt: ""
+    data:
+      reading: はんしんはんぎ
+      meaning: ほんとうか どうか、はんぶん しんじて、はんぶん うたがうこと。
+      example: その はなしを 半信半疑で 聞いた。
+    reviewed: true
+  - id: y6-半信半疑-write
+    type: yoji.write
+    skills: *a1
+    answer: *a2
+    prompt: ほんとうか どうか、はんぶん しんじて、はんぶん うたがうこと。
+    data:
+      reading: はんしんはんぎ
+    reviewed: false
+  - id: y6-半信半疑-fill1
+    type: yoji.fill
+    skills: *a1
+    answer: *a2
+    prompt: ほんとうか どうか、はんぶん しんじて、はんぶん うたがうこと。
+    data:
+      reading: はんしんはんぎ
+      blanks:
+        - 2
+    reviewed: false
+  - id: y6-半信半疑-fill2
+    type: yoji.fill
+    skills: *a1
+    answer: *a2
+    prompt: ほんとうか どうか、はんぶん しんじて、はんぶん うたがうこと。
+    data:
+      reading: はんしんはんぎ
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y6-半信半疑-meaning
+    type: yoji.meaning
+    skills: *a1
+    answer: *a2
+    prompt: ""
+    data:
+      reading: はんしんはんぎ
+      meaning: ほんとうか どうか、はんぶん しんじて、はんぶん うたがうこと。
+      distractors:
+        - りっぱな 人は、おそく なってから 力を あらわすと いうこと。
+        - ひとに よって、かんがえや すきな ものが ちがうこと。
+        - あらゆる ほうこう。あちこち。
+    reviewed: false
+  - id: y6-天下無敵-learn
+    type: yoji.learn
+    skills: &a3
+      - yoji:天下無敵
+    answer: &a4
+      - 天下無敵
+    prompt: ""
+    data:
+      reading: てんかむてき
+      meaning: せかいじゅうに てきが いないほど つよいこと。
+      example: 天下無敵の ゆうしゃを めざす。
+    reviewed: true
+  - id: y6-天下無敵-write
+    type: yoji.write
+    skills: *a3
+    answer: *a4
+    prompt: せかいじゅうに てきが いないほど つよいこと。
+    data:
+      reading: てんかむてき
+    reviewed: false
+  - id: y6-天下無敵-fill1
+    type: yoji.fill
+    skills: *a3
+    answer: *a4
+    prompt: せかいじゅうに てきが いないほど つよいこと。
+    data:
+      reading: てんかむてき
+      blanks:
+        - 2
+    reviewed: false
+  - id: y6-天下無敵-fill2
+    type: yoji.fill
+    skills: *a3
+    answer: *a4
+    prompt: せかいじゅうに てきが いないほど つよいこと。
+    data:
+      reading: てんかむてき
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y6-天下無敵-meaning
+    type: yoji.meaning
+    skills: *a3
+    answer: *a4
+    prompt: ""
+    data:
+      reading: てんかむてき
+      meaning: せかいじゅうに てきが いないほど つよいこと。
+      distractors:
+        - さきに しかけた ほうが かつと いうこと。
+        - むかしの ことを まなんで、あたらしい ちしきを えること。
+        - ぐちを いわずに、しなければ ならない ことを やりとげること。
+    reviewed: false
+  - id: y6-一日千秋-learn
+    type: yoji.learn
+    skills: &a5
+      - yoji:一日千秋
+    answer: &a6
+      - 一日千秋
+    prompt: ""
+    data:
+      reading: いちじつせんしゅう
+      meaning: とても まちどおしく かんじること。
+      example: えんそくの 日を 一日千秋の おもいで まつ。
+    reviewed: true
+  - id: y6-一日千秋-write
+    type: yoji.write
+    skills: *a5
+    answer: *a6
+    prompt: とても まちどおしく かんじること。
+    data:
+      reading: いちじつせんしゅう
+    reviewed: false
+  - id: y6-一日千秋-fill1
+    type: yoji.fill
+    skills: *a5
+    answer: *a6
+    prompt: とても まちどおしく かんじること。
+    data:
+      reading: いちじつせんしゅう
+      blanks:
+        - 0
+    reviewed: false
+  - id: y6-一日千秋-fill2
+    type: yoji.fill
+    skills: *a5
+    answer: *a6
+    prompt: とても まちどおしく かんじること。
+    data:
+      reading: いちじつせんしゅう
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y6-一日千秋-meaning
+    type: yoji.meaning
+    skills: *a5
+    answer: *a6
+    prompt: ""
+    data:
+      reading: いちじつせんしゅう
+      meaning: とても まちどおしく かんじること。
+      distractors:
+        - しぜんの うつくしい けしきの こと。
+        - ほうがくを あらわす ことば。また、あちこちの こと。
+        - つよい ものが よわい ものを たべて いきて いくこと。
+    reviewed: false
+  - id: y6-異口同音-learn
+    type: yoji.learn
+    skills: &a7
+      - yoji:異口同音
+    answer: &a8
+      - 異口同音
+    prompt: ""
+    data:
+      reading: いくどうおん
+      meaning: みんなが おなじことを いうこと。
+      example: みんなが 異口同音に さんせいした。
+    reviewed: true
+  - id: y6-異口同音-write
+    type: yoji.write
+    skills: *a7
+    answer: *a8
+    prompt: みんなが おなじことを いうこと。
+    data:
+      reading: いくどうおん
+    reviewed: false
+  - id: y6-異口同音-fill1
+    type: yoji.fill
+    skills: *a7
+    answer: *a8
+    prompt: みんなが おなじことを いうこと。
+    data:
+      reading: いくどうおん
+      blanks:
+        - 1
+    reviewed: false
+  - id: y6-異口同音-fill2
+    type: yoji.fill
+    skills: *a7
+    answer: *a8
+    prompt: みんなが おなじことを いうこと。
+    data:
+      reading: いくどうおん
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y6-異口同音-meaning
+    type: yoji.meaning
+    skills: *a7
+    answer: *a8
+    prompt: ""
+    data:
+      reading: いくどうおん
+      meaning: みんなが おなじことを いうこと。
+      distractors:
+        - あらゆる ほうこう。あちこち。
+        - まいにち どんどん すすんで いくこと。
+        - ほんとうか どうか、はんぶん しんじて、はんぶん うたがうこと。
+    reviewed: false
+  - id: y6-起承転結-learn
+    type: yoji.learn
+    skills: &a9
+      - yoji:起承転結
+    answer: &a10
+      - 起承転結
+    prompt: ""
+    data:
+      reading: きしょうてんけつ
+      meaning: ぶんしょうや はなしの じゅんじょ。はじまり、うけ、てんかい、むすび。
+      example: 作文は 起承転結を 考えて 書く。
+    reviewed: true
+  - id: y6-起承転結-write
+    type: yoji.write
+    skills: *a9
+    answer: *a10
+    prompt: ぶんしょうや はなしの じゅんじょ。はじまり、うけ、てんかい、むすび。
+    data:
+      reading: きしょうてんけつ
+    reviewed: false
+  - id: y6-起承転結-fill1
+    type: yoji.fill
+    skills: *a9
+    answer: *a10
+    prompt: ぶんしょうや はなしの じゅんじょ。はじまり、うけ、てんかい、むすび。
+    data:
+      reading: きしょうてんけつ
+      blanks:
+        - 2
+    reviewed: false
+  - id: y6-起承転結-fill2
+    type: yoji.fill
+    skills: *a9
+    answer: *a10
+    prompt: ぶんしょうや はなしの じゅんじょ。はじまり、うけ、てんかい、むすび。
+    data:
+      reading: きしょうてんけつ
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y6-起承転結-meaning
+    type: yoji.meaning
+    skills: *a9
+    answer: *a10
+    prompt: ""
+    data:
+      reading: きしょうてんけつ
+      meaning: ぶんしょうや はなしの じゅんじょ。はじまり、うけ、てんかい、むすび。
+      distractors:
+        - よい ところも あれば、わるい ところも あること。
+        - ひとつ ひとつが みんな ちがって いること。
+        - いままでに なかったし、これからも ないだろうと いうこと。
+    reviewed: false
+  - id: y6-自画自賛-learn
+    type: yoji.learn
+    skills: &a11
+      - yoji:自画自賛
+    answer: &a12
+      - 自画自賛
+    prompt: ""
+    data:
+      reading: じがじさん
+      meaning: じぶんで じぶんを ほめること。
+      example: じぶんの 作品を 自画自賛した。
+    reviewed: true
+  - id: y6-自画自賛-write
+    type: yoji.write
+    skills: *a11
+    answer: *a12
+    prompt: じぶんで じぶんを ほめること。
+    data:
+      reading: じがじさん
+    reviewed: false
+  - id: y6-自画自賛-fill1
+    type: yoji.fill
+    skills: *a11
+    answer: *a12
+    prompt: じぶんで じぶんを ほめること。
+    data:
+      reading: じがじさん
+      blanks:
+        - 3
+    reviewed: false
+  - id: y6-自画自賛-fill2
+    type: yoji.fill
+    skills: *a11
+    answer: *a12
+    prompt: じぶんで じぶんを ほめること。
+    data:
+      reading: じがじさん
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y6-自画自賛-meaning
+    type: yoji.meaning
+    skills: *a11
+    answer: *a12
+    prompt: ""
+    data:
+      reading: じがじさん
+      meaning: じぶんで じぶんを ほめること。
+      distractors:
+        - ゆうきが ぐんと わいて くること。
+        - いちねんじゅう やすみなく ひらいて いること。
+        - とても まちどおしく かんじること。
+    reviewed: false
+  - id: y6-大器晩成-learn
+    type: yoji.learn
+    skills: &a13
+      - yoji:大器晩成
+    answer: &a14
+      - 大器晩成
+    prompt: ""
+    data:
+      reading: たいきばんせい
+      meaning: りっぱな 人は、おそく なってから 力を あらわすと いうこと。
+      example: かれは 大器晩成の タイプだ。
+    reviewed: true
+  - id: y6-大器晩成-write
+    type: yoji.write
+    skills: *a13
+    answer: *a14
+    prompt: りっぱな 人は、おそく なってから 力を あらわすと いうこと。
+    data:
+      reading: たいきばんせい
+    reviewed: false
+  - id: y6-大器晩成-fill1
+    type: yoji.fill
+    skills: *a13
+    answer: *a14
+    prompt: りっぱな 人は、おそく なってから 力を あらわすと いうこと。
+    data:
+      reading: たいきばんせい
+      blanks:
+        - 0
+    reviewed: false
+  - id: y6-大器晩成-fill2
+    type: yoji.fill
+    skills: *a13
+    answer: *a14
+    prompt: りっぱな 人は、おそく なってから 力を あらわすと いうこと。
+    data:
+      reading: たいきばんせい
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y6-大器晩成-meaning
+    type: yoji.meaning
+    skills: *a13
+    answer: *a14
+    prompt: ""
+    data:
+      reading: たいきばんせい
+      meaning: りっぱな 人は、おそく なってから 力を あらわすと いうこと。
+      distractors:
+        - ひとつも わるい ところが ないこと。
+        - なまえだけで、ちゃんと した なかみが ないこと。
+        - ほとんど まちがいないと いうこと。
+    reviewed: false
+  - id: y6-臨機応変-learn
+    type: yoji.learn
+    skills: &a15
+      - yoji:臨機応変
+    answer: &a16
+      - 臨機応変
+    prompt: ""
+    data:
+      reading: りんきおうへん
+      meaning: その ばに あわせて、うまく たいおうする こと。
+      example: あいてに あわせて 臨機応変に うごく。
+    reviewed: true
+  - id: y6-臨機応変-write
+    type: yoji.write
+    skills: *a15
+    answer: *a16
+    prompt: その ばに あわせて、うまく たいおうする こと。
+    data:
+      reading: りんきおうへん
+    reviewed: false
+  - id: y6-臨機応変-fill1
+    type: yoji.fill
+    skills: *a15
+    answer: *a16
+    prompt: その ばに あわせて、うまく たいおうする こと。
+    data:
+      reading: りんきおうへん
+      blanks:
+        - 1
+    reviewed: false
+  - id: y6-臨機応変-fill2
+    type: yoji.fill
+    skills: *a15
+    answer: *a16
+    prompt: その ばに あわせて、うまく たいおうする こと。
+    data:
+      reading: りんきおうへん
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y6-臨機応変-meaning
+    type: yoji.meaning
+    skills: *a15
+    answer: *a16
+    prompt: ""
+    data:
+      reading: りんきおうへん
+      meaning: その ばに あわせて、うまく たいおうする こと。
+      distractors:
+        - かくしごとが なく、ただしくて りっぱなこと。
+        - じぶんで じぶんを ほめること。
+        - ひとに よって、かんがえや すきな ものが ちがうこと。
+    reviewed: false
+  - id: y6-天変地異-learn
+    type: yoji.learn
+    skills: &a17
+      - yoji:天変地異
+    answer: &a18
+      - 天変地異
+    prompt: ""
+    data:
+      reading: てんぺんちい
+      meaning: しぜんの 力で おこる、めずらしい できごと。
+      example: 天変地異に そなえて じゅんびを しておく。
+    reviewed: true
+  - id: y6-天変地異-write
+    type: yoji.write
+    skills: *a17
+    answer: *a18
+    prompt: しぜんの 力で おこる、めずらしい できごと。
+    data:
+      reading: てんぺんちい
+    reviewed: false
+  - id: y6-天変地異-fill1
+    type: yoji.fill
+    skills: *a17
+    answer: *a18
+    prompt: しぜんの 力で おこる、めずらしい できごと。
+    data:
+      reading: てんぺんちい
+      blanks:
+        - 3
+    reviewed: false
+  - id: y6-天変地異-fill2
+    type: yoji.fill
+    skills: *a17
+    answer: *a18
+    prompt: しぜんの 力で おこる、めずらしい できごと。
+    data:
+      reading: てんぺんちい
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y6-天変地異-meaning
+    type: yoji.meaning
+    skills: *a17
+    answer: *a18
+    prompt: ""
+    data:
+      reading: てんぺんちい
+      meaning: しぜんの 力で おこる、めずらしい できごと。
+      distractors:
+        - ほとんど まちがいないと いうこと。
+        - むかしから いままで、どこの くにでも。
+        - ことばに ださなくても、おたがいの きもちが つたわること。
+    reviewed: false
+  - id: y6-前代未聞-learn
+    type: yoji.learn
+    skills: &a19
+      - yoji:前代未聞
+    answer: &a20
+      - 前代未聞
+    prompt: ""
+    data:
+      reading: ぜんだいみもん
+      meaning: いままで きいた ことが ない、めずらしい できごと。
+      example: 前代未聞の 大じけんが おきた。
+    reviewed: true
+  - id: y6-前代未聞-write
+    type: yoji.write
+    skills: *a19
+    answer: *a20
+    prompt: いままで きいた ことが ない、めずらしい できごと。
+    data:
+      reading: ぜんだいみもん
+    reviewed: false
+  - id: y6-前代未聞-fill1
+    type: yoji.fill
+    skills: *a19
+    answer: *a20
+    prompt: いままで きいた ことが ない、めずらしい できごと。
+    data:
+      reading: ぜんだいみもん
+      blanks:
+        - 0
+    reviewed: false
+  - id: y6-前代未聞-fill2
+    type: yoji.fill
+    skills: *a19
+    answer: *a20
+    prompt: いままで きいた ことが ない、めずらしい できごと。
+    data:
+      reading: ぜんだいみもん
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y6-前代未聞-meaning
+    type: yoji.meaning
+    skills: *a19
+    answer: *a20
+    prompt: ""
+    data:
+      reading: ぜんだいみもん
+      meaning: いままで きいた ことが ない、めずらしい できごと。
+      distractors:
+        - なんど しっぱいしても、あきらめずに また がんばること。
+        - ほんの みじかい じかん。
+        - はじめから おわりまでの すべて。
+    reviewed: false
+  - id: y6-一刀両断-learn
+    type: yoji.learn
+    skills: &a21
+      - yoji:一刀両断
+    answer: &a22
+      - 一刀両断
+    prompt: ""
+    data:
+      reading: いっとうりょうだん
+      meaning: おもいきって、きっぱりと けっだんを くだすこと。
+      example: ゆうしゃは モンスターを 一刀両断した。
+    reviewed: true
+  - id: y6-一刀両断-write
+    type: yoji.write
+    skills: *a21
+    answer: *a22
+    prompt: おもいきって、きっぱりと けっだんを くだすこと。
+    data:
+      reading: いっとうりょうだん
+    reviewed: false
+  - id: y6-一刀両断-fill1
+    type: yoji.fill
+    skills: *a21
+    answer: *a22
+    prompt: おもいきって、きっぱりと けっだんを くだすこと。
+    data:
+      reading: いっとうりょうだん
+      blanks:
+        - 1
+    reviewed: false
+  - id: y6-一刀両断-fill2
+    type: yoji.fill
+    skills: *a21
+    answer: *a22
+    prompt: おもいきって、きっぱりと けっだんを くだすこと。
+    data:
+      reading: いっとうりょうだん
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y6-一刀両断-meaning
+    type: yoji.meaning
+    skills: *a21
+    answer: *a22
+    prompt: ""
+    data:
+      reading: いっとうりょうだん
+      meaning: おもいきって、きっぱりと けっだんを くだすこと。
+      distractors:
+        - まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+        - さきに しかけた ほうが かつと いうこと。
+        - むかしの ことを まなんで、あたらしい ちしきを えること。
+    reviewed: false

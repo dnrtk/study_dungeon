@@ -143,6 +143,21 @@ type contentCache struct {
 	units   []db.Unit
 }
 
+// isQuestionType: item types that are asked in reviews (書き取り and the 四字熟語 modes).
+func isQuestionType(t string) bool {
+	switch t {
+	case "kanji.write", "yoji.write", "yoji.fill", "yoji.meaning":
+		return true
+	}
+	return false
+}
+
+// isLearnType: item types of the first lesson of a skill.
+func isLearnType(t string) bool { return t == "kanji.learn" || t == "yoji.learn" }
+
+// isYojiType: 四字熟語 items have one box per item (the whole idiom is one skill).
+func isYojiType(t string) bool { return len(t) > 5 && t[:5] == "yoji." }
+
 // InvalidateContent drops the cache after imports or edits.
 func (a *App) InvalidateContent() {
 	a.cacheMu.Lock()
@@ -207,10 +222,10 @@ func (a *App) content(ctx context.Context) (*contentCache, error) {
 			if si == nil {
 				continue
 			}
-			switch ii.Type {
-			case "kanji.write":
+			switch {
+			case isQuestionType(ii.Type):
 				si.WriteItems = append(si.WriteItems, ii.ID)
-			case "kanji.learn":
+			case isLearnType(ii.Type):
 				si.LearnItem = ii.ID
 			}
 		}

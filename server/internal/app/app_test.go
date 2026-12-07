@@ -345,3 +345,63 @@ func hasEvent(evs []game.Event, typ string) bool {
 	}
 	return false
 }
+
+// 四字熟語: 熟語1つが1スキル。まなぶ → 書く/穴埋め/意味の選択が、1つの box で記録される。
+func TestYojiModes(t *testing.T) {
+	e := newEnv(t)
+	ctx := e.ctx
+	if _, err := e.a.ChooseStarter(ctx, e.child, "sui"); err != nil {
+		t.Fatal(err)
+	}
+	const skill = "yoji:一石二鳥"
+	c, _ := e.a.content(ctx)
+	if c.byID[skill] == nil || c.byID[skill].Grade != 3 || c.byID[skill].LearnItem == "" || len(c.byID[skill].WriteItems) != 4 {
+		t.Fatalf("yoji skill not imported as expected: %+v", c.byID[skill])
+	}
+	flags := map[string]bool{}
+	for _, s := range c.skills {
+		flags[s.ID] = s.ID == skill
+	}
+	if err := e.a.SetScope(ctx, e.child, flags); err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]bool{}
+	for day := 0; day < 90 && len(seen) < 4; day++ {
+		for i := 0; i < 20; i++ {
+			n, err := e.a.Next(ctx, e.child)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if n.Question == nil {
+				break
+			}
+			q := n.Question
+			if q.SkillID != skill || len(q.Item.Skills) != 1 {
+				t.Fatalf("unexpected question %+v", q)
+			}
+			var data struct {
+				Reading string `json:"reading"`
+			}
+			if err := json.Unmarshal(q.Item.Data, &data); err != nil || data.Reading != "いっせきにちょう" {
+				t.Fatalf("item data not served: %s (%v)", q.Item.Data, err)
+			}
+			seen[q.Item.Type] = true
+			e.answer(t, q, true, 2)
+		}
+		e.clk.Advance(24 * time.Hour)
+	}
+	for _, typ := range []string{"yoji.learn", "yoji.write", "yoji.fill", "yoji.meaning"} {
+		if !seen[typ] {
+			t.Errorf("never asked %s (seen %v)", typ, seen)
+		}
+	}
+	cards, err := e.a.Cards(ctx, e.child)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, cv := range cards["cards"].([]CardView) {
+		if cv.SkillID == skill {
+			t.Fatal("yoji skills must not appear in the kanji card collection")
+		}
+	}
+}
