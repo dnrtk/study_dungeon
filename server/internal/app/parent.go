@@ -160,7 +160,7 @@ func (a *App) Dashboard(ctx context.Context, childID int64) (Dashboard, error) {
 	}
 	db_.ScopeDefault = n == 0
 	for _, it := range d.cache.items {
-		if it.Type == "kanji.write" && it.Reviewed == 0 && it.Disabled == 0 {
+		if isQuestionType(it.Type) && it.Reviewed == 0 && it.Disabled == 0 {
 			db_.Unreviewed++
 		}
 	}

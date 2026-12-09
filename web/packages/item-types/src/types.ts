@@ -17,7 +17,7 @@ export interface QuestionLike {
   slot: string;
   practice: boolean;
   skillId: string;
-  item: { id: string; type: string; prompt: string; answer: string[]; skills: string[] };
+  item: { id: string; type: string; prompt: string; answer: string[]; skills: string[]; data?: Record<string, unknown> };
   chars: CharInfo[];
   example?: string;
 }
@@ -79,6 +79,13 @@ export interface KidText {
   learnWrite: string;
   readingsOn: string;
   readingsKun: string;
+  yojiWriteQ: string;
+  yojiFillQ: string;
+  yojiChoiceQ: string;
+  yojiReading: string;
+  yojiMeaning: string;
+  yojiRemember: string;
+  yojiAnswer: string;
   traceOops: (r: TraceResult, strokeNo: number) => string;
   issue: (i: Issue, char: string) => string;
   praise: (stars: number) => string;
