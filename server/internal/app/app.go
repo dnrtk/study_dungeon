@@ -155,9 +155,6 @@ func isQuestionType(t string) bool {
 // isLearnType: item types of the first lesson of a skill.
 func isLearnType(t string) bool { return t == "kanji.learn" || t == "yoji.learn" }
 
-// isYojiType: 四字熟語 items have one box per item (the whole idiom is one skill).
-func isYojiType(t string) bool { return len(t) > 5 && t[:5] == "yoji." }
-
 // InvalidateContent drops the cache after imports or edits.
 func (a *App) InvalidateContent() {
 	a.cacheMu.Lock()
