@@ -73,6 +73,8 @@ export function Quest() {
   const [hit, setHit] = useState<string | null>(null);
 
   useEffect(() => setMode('study'), [setMode]);
+  // 書いている途中で「もどる」を押しても、休憩の声かけが止まったままにならないようにする
+  useEffect(() => () => setBusy(false), [setBusy]);
 
   const loadNext = useCallback(async () => {
     setMood('idle');

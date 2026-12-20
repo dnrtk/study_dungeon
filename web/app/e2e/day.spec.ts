@@ -101,6 +101,11 @@ test('a child studies today\'s quest (learn, retry, boss) and then plays the dun
   await page.getByRole('button', { name: '1階 から' }).click();
   await expect(page.getByText('地下 1階').first()).toBeVisible();
   await page.getByRole('button', { name: 'すすむ ▶' }).click();
+  // "back" during a battle asks first, and staying keeps the battle
+  await expect(page.locator('.kd-battle2')).toBeVisible();
+  await page.getByRole('button', { name: 'もどる', exact: true }).click();
+  await page.getByRole('button', { name: 'つづける' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   // battles replay each turn as an animation; the commands are locked until it ends
   await expect(page.locator('.kd-battle2')).toBeVisible();
   for (let i = 0; i < 30 && (await page.locator('.kd-battle2').count()); i++) {
@@ -111,10 +116,64 @@ test('a child studies today\'s quest (learn, retry, boss) and then plays the dun
   await expect(page.locator('.kd-battle2')).toHaveCount(0, { timeout: 15000 });
   await page.getByRole('button', { name: '町へ もどる' }).click();
   await expect(page.locator('.kd-dungeon-town')).toBeVisible();
+  // leaving through "back" in the middle of a battle returns to the town, then home
+  await page.getByRole('button', { name: /から$/ }).first().click();
+  await page.getByRole('button', { name: 'すすむ ▶' }).click();
+  await expect(page.locator('.kd-battle2')).toBeVisible();
+  await page.getByRole('button', { name: 'もどる', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'もどる' }).click();
+  await expect(page.locator('.kd-dungeon-town')).toBeVisible();
+  await page.getByRole('button', { name: 'もどる', exact: true }).click();
+  await expect(page).toHaveURL(/\/kid$/);
 
   // parent sees the answers on the dashboard
   expect((await request.post('/api/auth/parent/login', { data: { password: 'e2e-pass-123' } })).ok()).toBe(true);
   const dash = await (await request.get(`/api/parent/children/${child.id}/dashboard`)).json();
   expect(dash.usage.answers).toBeGreaterThan(3);
   expect(dash.usage.quotaAchievedAt).not.toBe('');
+});
+
+test('every screen can go back to the one above it', async ({ page }) => {
+  const api = page.request; // shares the cookies with the page
+  expect((await api.post('/api/auth/parent/login', { data: { password: 'e2e-pass-123' } })).ok()).toBe(true);
+  const child = await (await api.post('/api/parent/children', { data: { name: 'はなこ', grade: 3, avatar: 'cat', pin: '1234' } })).json();
+  const s = await (await api.get(`/api/parent/children/${child.id}/settings`)).json();
+  s.default.windowStart = '00:00';
+  s.default.windowEnd = '24:00';
+  expect((await api.put(`/api/parent/children/${child.id}/settings`, { data: s })).ok()).toBe(true);
+  expect((await api.post(`/api/parent/children/${child.id}/time-adjust`, { data: { studyMin: 0, funMin: 10 } })).ok()).toBe(true);
+
+  const back = page.getByRole('button', { name: 'もどる', exact: true });
+  await page.goto('/login');
+  await expect(page.getByRole('button', { name: /はなこ/ })).toBeVisible();
+  await expect(back).toHaveCount(0);
+  await page.getByRole('button', { name: /はなこ/ }).click();
+  await back.click();
+  await page.getByRole('button', { name: /はなこ/ }).click();
+  for (const d of '1234') await page.getByRole('button', { name: d, exact: true }).click();
+  await page.getByRole('button', { name: /シズクン/ }).click();
+  await expect(page.locator('.kd-home-grid')).toBeVisible();
+  for (const path of ['quest', 'cards', 'monsters', 'shop', 'dungeon']) {
+    await page.goto(`/kid/${path}`);
+    await back.click();
+    await expect(page).toHaveURL(/\/kid$/);
+  }
+  await back.click(); // home -> choose a child (logged out)
+  await expect(page).toHaveURL(/\/login$/);
+  expect((await api.get('/api/kid/today')).status()).toBe(401);
+
+  const c = `/parent/c/${child.id}`;
+  const skills = await (await api.get(`/api/parent/children/${child.id}/skills`)).json();
+  const pages: [string, string][] = [
+    [`${c}/skill/${encodeURIComponent(skills.tiles[0].skillId)}`, `${c}/map`],
+    ...['map', 'settings', 'scope', 'tests'].map((p): [string, string] => [`${c}/${p}`, c]),
+    ...[c, '/parent/children', '/parent/items', '/parent/packs', '/parent/lab', '/parent/settings', '/about'].map((p): [string, string] => [p, '/parent']),
+    ['/parent', '/login'],
+    ['/parent/login', '/login'],
+  ];
+  for (const [from, to] of pages) {
+    await page.goto(from);
+    await page.getByRole('link', { name: /^戻る/ }).click();
+    await expect(page).toHaveURL(new RegExp(`${to}$`));
+  }
 });

@@ -176,7 +176,59 @@ h3 {
   background: #dff3d6;
 }
 
+/* ------------------------------------------------------------------ back button (kid and parent) */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 0.2rem 1rem 0.2rem 0.6rem;
+  border: 2px solid var(--back-line, transparent);
+  border-radius: 999px;
+  background: var(--back-bg, #fff);
+  color: var(--back-ink, var(--ink));
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.back-btn:focus-visible {
+  outline: 3px solid var(--sub);
+  outline-offset: 2px;
+}
+.back-btn:active {
+  transform: translateY(2px);
+}
+.back-btn.is-corner {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.9rem;
+}
+.p-shell,
+.p-auth {
+  --back-bg: var(--p-bg);
+  --back-ink: var(--p-ink);
+  --back-line: var(--p-line);
+}
+
 /* ------------------------------------------------------------------ kid layout */
+.kd-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.8rem;
+}
+.kd-dungeon-town .kd-page-head {
+  align-self: flex-start;
+}
+.kd-page-head h1 {
+  margin: 0;
+  font-size: 1.7rem;
+}
 .kd-kid {
   min-height: 100dvh;
   display: flex;
@@ -268,11 +320,12 @@ h3 {
 
 /* ------------------------------------------------------------------ login */
 .kd-login {
+  position: relative;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 2rem 1rem;
+  padding: 3.6rem 1rem 1rem;
   gap: 1rem;
   background: radial-gradient(circle at 50% 0%, #ffe9a8, var(--bg) 60%);
 }
@@ -826,8 +879,10 @@ h3 {
   padding: 1rem;
 }
 .kd-break,
+.kd-dialog,
 .kd-celebrate {
   background: #fff;
+  color: var(--ink);
   border-radius: 28px;
   padding: 2rem;
   text-align: center;
@@ -846,12 +901,6 @@ h3 {
 }
 
 /* ------------------------------------------------------------------ cards */
-.kd-cards-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-}
 .kd-tabs {
   display: flex;
   gap: 0.4rem;
@@ -1259,15 +1308,32 @@ h3 {
     display: none;
   }
 }
+@media (max-width: 560px) {
+  .kd-kid-header {
+    gap: 0.4rem;
+    padding: 0.4rem 0.5rem;
+  }
+  .kd-kid-name,
+  .kd-timer-label,
+  .kd-chips .kd-chip:nth-child(n + 2) {
+    display: none;
+  }
+  .kd-chip {
+    white-space: nowrap;
+  }
+}
 
 /* ================================================================== parent */
-.p-shell {
+.p-shell,
+.p-auth {
   --p-bg: #f6f7fb;
   --p-card: #ffffff;
   --p-ink: #1f2335;
   --p-muted: #667085;
   --p-line: #e4e7ef;
   --p-accent: #4f5bd5;
+}
+.p-shell {
   min-height: 100dvh;
   background: var(--p-bg);
   color: var(--p-ink);
@@ -1353,6 +1419,9 @@ h3 {
   max-width: 1080px;
   margin: 0 auto;
   padding: 1rem;
+}
+.p-page-title {
+  margin: 0;
 }
 .p-stack {
   display: flex;
@@ -1774,17 +1843,13 @@ h3 {
   font-size: 0.9rem;
 }
 .p-auth {
+  position: relative;
   min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--p-bg, #f6f7fb);
-  padding: 1rem;
-  --p-bg: #f6f7fb;
-  --p-card: #fff;
-  --p-ink: #1f2335;
-  --p-line: #e4e7ef;
-  --p-accent: #4f5bd5;
+  background: var(--p-bg);
+  padding: 4rem 1rem;
   color: var(--p-ink);
 }
 .p-auth .p-card {
@@ -1793,6 +1858,9 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
+}
+.p-auth .p-btn {
+  justify-content: center;
 }
 .p-auth label {
   display: flex;

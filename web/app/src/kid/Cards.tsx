@@ -4,6 +4,7 @@ import { StrokeAnimator, StrokePreview } from '@kd/item-types';
 import type { InputStroke } from '@kd/judge';
 import { get, type CardView } from '../api';
 import { useKid } from './KidShell';
+import { PageHead } from './PageHead';
 import { useKidText } from '../text/KidTextContext';
 import { useTemplates } from '../lib/templates';
 
@@ -86,8 +87,7 @@ export function Cards() {
   if (!q.data) return <div className="kd-loading">{ui.loading}</div>;
   return (
     <div className="kd-cards">
-      <div className="kd-cards-head">
-        <h1>{ui.cards}</h1>
+      <PageHead icon="📖" title={ui.cards}>
         <div className="kd-tabs" role="tablist">
           {courses.map((c) => (
             <button key={c.id} type="button" role="tab" aria-selected={c.id === cur} className={c.id === cur ? 'is-on' : ''} onClick={() => setCourse(c.id)}>
@@ -98,7 +98,7 @@ export function Cards() {
         <p className="kd-muted">
           {ui.cardsFound(found, cards.length)}
         </p>
-      </div>
+      </PageHead>
       <div className="kd-card-grid">
         {cards.map((c) => (
           <button

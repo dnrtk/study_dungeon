@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ApiError, get, post, put, type GameView, type MonsterView } from '../api';
 import { useKid } from './KidShell';
+import { PageHead } from './PageHead';
 import { useKidText } from '../text/KidTextContext';
 import { MonsterArt } from '../components/Art';
 import { useGameData } from '../lib/gamedata';
@@ -100,7 +101,7 @@ export function Monsters() {
 
   return (
     <div className="kd-monsters">
-      <h1>{ui.monsters}</h1>
+      <PageHead icon="🏠" title={ui.monsters} />
       <div className="kd-monster-layout">
         <div className="kd-monster-list">
           {g.monsters.map((m) => (

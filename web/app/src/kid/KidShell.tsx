@@ -1,9 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, Outlet, useNavigate } from 'react-router';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, get, post, type KidView, type UsageStatus } from '../api';
 import { makeKidTexts } from '../text/kid';
 import { KidTextProvider } from '../text/KidTextContext';
+import { BackButton } from '../components/BackButton';
 import { useToast } from '../components/Toast';
 import { play, setSoundEnabled, soundEnabled, type SoundName } from '../lib/sound';
 
@@ -17,6 +18,7 @@ interface KidCtx {
   sound: (n: SoundName) => void;
   /** live remaining seconds (null = no limit today) */
   left: { study: number | null; fun: number | null };
+  backRef: RefObject<(() => void) | null>;
 }
 
 const Ctx = createContext<KidCtx | null>(null);
@@ -25,6 +27,17 @@ export function useKid(): KidCtx {
   const c = useContext(Ctx);
   if (!c) throw new Error('useKid outside KidShell');
   return c;
+}
+
+/** ヘッダーの「もどる」を画面側で受け取る（null なら通常どおり一つ上の画面へ）。 */
+export function useBackHandler(fn: (() => void) | null): void {
+  const { backRef } = useKid();
+  useEffect(() => {
+    backRef.current = fn;
+    return () => {
+      backRef.current = null;
+    };
+  });
 }
 
 const INACTIVE_MS = 3 * 60 * 1000;
@@ -40,6 +53,8 @@ function fmt(sec: number): string {
 /** Layout for every child screen: header, heartbeat (2.3), break reminder, time warnings. */
 export function KidShell() {
   const nav = useNavigate();
+  const { pathname } = useLocation();
+  const backRef = useRef<(() => void) | null>(null);
   const qc = useQueryClient();
   const toast = useToast();
   const q = useQuery({ queryKey: ['kid-today'], queryFn: () => get<KidView>('/kid/today'), retry: false, refetchOnWindowFocus: true });
@@ -143,12 +158,26 @@ export function KidShell() {
   const special = showFun ? st.fun.special : st.study.special;
   const remaining = showFun ? left.fun : left.study;
 
-  const ctx: KidCtx = { today, refresh, setMode, setBusy, sound, left };
+  const goBack = async () => {
+    if (backRef.current) return backRef.current();
+    if (pathname.replace(/\/+$/, '') !== '/kid') return nav('/kid');
+    // ホームの一つ上は「だれが遊ぶ？」。別の子に替われるようにログアウトする
+    try {
+      await post('/auth/logout', { role: 'kid' });
+      nav('/login');
+      qc.removeQueries({ queryKey: ['me'] });
+    } catch {
+      toast(ui.error, 'warn');
+    }
+  };
+
+  const ctx: KidCtx = { today, refresh, setMode, setBusy, sound, left, backRef };
   return (
     <Ctx.Provider value={ctx}>
       <KidTextProvider grade={grade}>
       <div className={`kd-kid mode-${mode}`}>
         <header className="kd-kid-header">
+          <BackButton label={ui.back} onClick={() => void goBack()} />
           <Link to="/kid" className="kd-home-link" aria-label={ui.home}>
             <span className="kd-avatar-small" aria-hidden="true">
               {avatarEmoji(today.child.avatar)}

@@ -161,6 +161,7 @@ export function ParentHome() {
   }
   return (
     <div className="p-stack">
+      <h1 className="p-page-title">ダッシュボード</h1>
       {ds.map((q, i) =>
         q.data ? (
           <section key={children.data![i].id} className="p-card">
@@ -313,9 +314,15 @@ export function ChildDashboard() {
       <section className="p-card">
         <h2>設定とツール</h2>
         <div className="p-links">
-          <Link to={`/parent/c/${id}/settings`}>時間制限・判定の設定</Link>
-          <Link to={`/parent/c/${id}/scope`}>学習範囲</Link>
-          <Link to={`/parent/c/${id}/tests`}>テスト対策</Link>
+          <Link to={`/parent/c/${id}/settings`} className="p-btn">
+            時間制限・判定の設定
+          </Link>
+          <Link to={`/parent/c/${id}/scope`} className="p-btn">
+            学習範囲
+          </Link>
+          <Link to={`/parent/c/${id}/tests`} className="p-btn">
+            テスト対策
+          </Link>
           <button
             type="button"
             className="p-btn"

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { act, battleRewards, generateFloor, startBattle, type BattleState, type Command, type Fighter, type Floor, type TypeId } from '@kd/battle';
 import { ApiError, get, post, type CardView, type FloorResult, type GameView, type MonsterView, type RunStart } from '../api';
 import { BattleScene } from './BattleScene';
 import { bgmEnabled, setBgm, setBgmEnabled } from '../lib/bgm';
-import { useKid } from './KidShell';
+import { useBackHandler, useKid } from './KidShell';
+import { PageHead } from './PageHead';
 import { useKidText } from '../text/KidTextContext';
 import { MonsterArt } from '../components/Art';
 import { useGameData } from '../lib/gamedata';
@@ -61,7 +62,6 @@ const emptyTally = (): Tally => ({ coins: 0, exp: 0, manaUsed: 0, itemsFound: {}
 export function Dungeon() {
   const { today, setMode, refresh, sound, left } = useKid();
   const { ui, reasonText, eventText } = useKidText();
-  const nav = useNavigate();
   const toast = useToast();
   const gd = useGameData();
   const gq = useQuery({ queryKey: ['game'], queryFn: () => get<GameView>('/kid/game') });
@@ -76,6 +76,9 @@ export function Dungeon() {
   const [ended, setEnded] = useState<string | null>(null);
   const tally = useRef<Tally>(emptyTally());
   const [tick, setTick] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+  const sending = useRef(false);
+  useBackHandler(run && !ended ? () => setLeaving(true) : null);
   useEffect(() => setMode(run ? 'fun' : 'idle'), [setMode, run]);
   const cards = useQuery({ queryKey: ['cards'], queryFn: () => get<{ cards: CardView[] }>('/kid/cards'), staleTime: 60_000 });
   const magicChars = (() => {
@@ -112,6 +115,7 @@ export function Dungeon() {
       setFloor(generateFloor(r.seed, start, g.battle));
       setRoom(-1);
       setEnded(null);
+      setLeaving(false);
       tally.current = emptyTally();
       setMsg(ui.floor(start));
     } catch (e) {
@@ -120,7 +124,8 @@ export function Dungeon() {
   };
 
   async function submitFloor(outcome: 'cleared' | 'wiped' | 'quit' | 'timeup') {
-    if (!run || !floor) return;
+    if (!run || !floor || sending.current) return;
+    sending.current = true;
     const t = tally.current;
     try {
       const r = await post<FloorResult>(`/kid/dungeon/runs/${run.runId}/floors`, { floor: floor.floor, outcome, ...t });
@@ -142,8 +147,22 @@ export function Dungeon() {
       }
     } catch (e) {
       setEnded(e instanceof ApiError ? reasonText[e.code] ?? ui.timeUpFun : ui.error);
+    } finally {
+      sending.current = false;
     }
   }
+
+  // 勝敗が決まった後の演出中は、報酬を取りこぼさないよう settle を待つ
+  const settling = battle !== null && battle.outcome !== 'ongoing';
+  const leave = () => {
+    if (settling || sending.current) return;
+    if (battle) {
+      tally.current.manaUsed += battle.manaUsed;
+      setBattle(null);
+    }
+    setLeaving(false);
+    void submitFloor('quit');
+  };
 
   const enterNext = () => {
     if (!floor) return;
@@ -234,7 +253,7 @@ export function Dungeon() {
     const open = today.status.fun.open;
     return (
       <div className="kd-dungeon-town">
-        <h1>⚔️ {ui.dungeon}</h1>
+        <PageHead icon="⚔️" title={ui.dungeon} />
         {ended && <p className="kd-big-note">{ended}</p>}
         {!open ? (
           <p className="kd-note">🔒 {reasonText[today.status.fun.reason ?? 'fun_locked']}</p>
@@ -272,9 +291,6 @@ export function Dungeon() {
             </div>
           </>
         )}
-        <button type="button" className="kd-btn is-soft" onClick={() => nav('/kid')}>
-          {ui.backHome}
-        </button>
       </div>
     );
   }
@@ -336,6 +352,22 @@ export function Dungeon() {
             <button type="button" className="kd-btn is-soft" onClick={() => void submitFloor('quit')}>
               {ui.toTown}
             </button>
+          </div>
+        </div>
+      )}
+      {leaving && (
+        <div className="kd-overlay" role="dialog" aria-modal="true" aria-labelledby="kd-leave-title">
+          <div className="kd-dialog">
+            <h2 id="kd-leave-title">{ui.leaveTitle}</h2>
+            <p>{ui.leaveBody}</p>
+            <div className="kd-row is-wrap">
+              <button type="button" className="kd-btn is-sub" disabled={settling} onClick={leave}>
+                {ui.back}
+              </button>
+              <button type="button" className="kd-btn is-main" autoFocus onClick={() => setLeaving(false)}>
+                {ui.leaveStay}
+              </button>
+            </div>
           </div>
         </div>
       )}

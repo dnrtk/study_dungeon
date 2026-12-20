@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, get, post, type Me } from '../api';
+import { BackButton } from '../components/BackButton';
+import { parentBack } from '../lib/backRoute';
 
 export interface ChildSummary {
   id: number;
@@ -13,6 +15,12 @@ export interface ChildSummary {
 
 export function useChildren() {
   return useQuery({ queryKey: ['p-children'], queryFn: () => get<ChildSummary[]>('/parent/children') });
+}
+
+/** 保護者画面の「戻る」。行き先は画面の親子関係で決まる。 */
+export function ParentBack() {
+  const { to, name } = parentBack(useLocation().pathname);
+  return <BackButton to={to} label="戻る" ariaLabel={`戻る（${name}へ）`} />;
 }
 
 /** Layout of the parent pages (works on phones too). */
@@ -32,6 +40,7 @@ export function ParentShell() {
   return (
     <div className="p-shell">
       <header className="p-header">
+        <ParentBack />
         <Link to="/parent" className="p-brand">
           かんじダンジョン <small>保護者</small>
         </Link>
@@ -81,6 +90,7 @@ export function ParentLogin() {
   const [err, setErr] = useState('');
   return (
     <div className="p-auth">
+      <BackButton className="is-corner" to="/" label="戻る" ariaLabel="戻る（子ども画面へ）" />
       <form
         className="p-card"
         onSubmit={async (e) => {
@@ -107,7 +117,6 @@ export function ParentLogin() {
         <button type="submit" className="p-btn is-primary">
           ログイン
         </button>
-        <Link to="/login">子ども画面へ戻る</Link>
       </form>
     </div>
   );

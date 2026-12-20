@@ -1,9 +1,16 @@
 import { Link } from 'react-router';
+import { ParentBack } from './parent/ParentShell';
 
 /** このアプリについて: credits and licenses (3.1 requires the KanjiVG credit). */
 export function About() {
   return (
     <div className="p-shell">
+      <header className="p-header">
+        <ParentBack />
+        <Link to="/parent" className="p-brand">
+          かんじダンジョン <small>保護者</small>
+        </Link>
+      </header>
       <main className="p-main">
         <section className="p-card">
           <h1>このアプリについて</h1>
@@ -26,9 +33,6 @@ export function About() {
             <li>React, React Router, TanStack Query, Vite（MIT）、modernc.org/sqlite（BSD-3-Clause）、goose（MIT）ほか。一覧はリポジトリの THIRD_PARTY.md を参照してください。</li>
           </ul>
           <p>モンスターの名前と絵はこのアプリのオリジナルです。効果音は Web Audio で合成しています。</p>
-          <p>
-            <Link to="/">もどる</Link>
-          </p>
         </section>
       </main>
     </div>

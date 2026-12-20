@@ -125,7 +125,6 @@ export function ChildSettingsPage() {
       <section className="p-card">
         <div className="p-card-head">
           <h1>時間制限</h1>
-          <Link to={`/parent/c/${id}`}>← ダッシュボード</Link>
         </div>
         <div className="p-tabs">
           <button type="button" className={tab === 'default' ? 'is-on' : ''} onClick={() => setTab('default')}>
@@ -238,7 +237,6 @@ export function ScopePage() {
     <section className="p-card">
       <div className="p-card-head">
         <h1>学習範囲</h1>
-        <Link to={`/parent/c/${id}`}>← ダッシュボード</Link>
       </div>
       <p className="p-muted">学校で習った字だけを「新しい字」として出します。学習済みの字の復習は範囲に関係なく続きます。単元名は教科書に合わせて変更できます。</p>
       {q.data.courses.map((c) => (
@@ -335,7 +333,6 @@ export function TestsPage() {
       <section className="p-card">
         <div className="p-card-head">
           <h1>テスト対策</h1>
-          <Link to={`/parent/c/${id}`}>← ダッシュボード</Link>
         </div>
         <p className="p-muted">
           テスト日と範囲を登録すると、テスト前（10日前・5日前・2日前の目安）に範囲の字が必ず出るように前倒しし、テスト後は7日後・21日後・60日後に「ふりかえり」で出題します。

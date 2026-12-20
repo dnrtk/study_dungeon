@@ -39,7 +39,6 @@ export function MemoryMap() {
     <section className="p-card">
       <div className="p-card-head">
         <h1>記憶マップ</h1>
-        <Link to={`/parent/c/${id}`}>← ダッシュボード</Link>
       </div>
       <div className="p-tabs">
         {q.data.courses.map((c) => (
@@ -208,7 +207,6 @@ export function SkillDetail() {
       <section className="p-card">
         <div className="p-card-head">
           <h1 className="p-kanji-title">{q.data.char.char}</h1>
-          <Link to={`/parent/c/${id}/map`}>← 記憶マップ</Link>
         </div>
         <div className="p-detail-grid">
           {tpl && <StrokeAnimator template={tpl[q.data.char.char]} size={160} />}

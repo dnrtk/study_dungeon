@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, get, post } from '../api';
 import { makeKidTexts } from '../text/kid';
+import { BackButton } from '../components/BackButton';
 import { avatarEmoji } from './KidShell';
 
 interface ChildSummary {
@@ -29,6 +30,7 @@ export function KidLogin() {
   const login = async (c: ChildSummary, p: string) => {
     try {
       await post('/auth/child/login', { childId: c.id, pin: p });
+      qc.removeQueries({ type: 'inactive' }); // 前に遊んだ子のデータを見せない
       await qc.invalidateQueries();
       nav('/kid', { replace: true });
     } catch (e) {
@@ -54,6 +56,16 @@ export function KidLogin() {
 
   return (
     <div className="kd-login">
+      {sel && (
+        <BackButton
+          className="is-corner"
+          label={ui.back}
+          onClick={() => {
+            setErr('');
+            setSel(null);
+          }}
+        />
+      )}
       <h1 className="kd-logo">{ui.appName}</h1>
       {!sel && (
         <>
@@ -93,9 +105,6 @@ export function KidLogin() {
               ),
             )}
           </div>
-          <button type="button" className="kd-btn is-soft" onClick={() => setSel(null)}>
-            {ui.back}
-          </button>
         </div>
       )}
       {err && (

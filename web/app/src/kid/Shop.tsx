@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ApiError, get, post, type GameView } from '../api';
 import { useKid } from './KidShell';
+import { PageHead } from './PageHead';
 import { useKidText } from '../text/KidTextContext';
 import { useGameData } from '../lib/gamedata';
 import { useToast } from '../components/Toast';
@@ -30,8 +31,7 @@ export function Shop() {
   if (!gd.data || !q.data) return <div className="kd-loading">{ui.loading}</div>;
   return (
     <div className="kd-shop">
-      <h1>{ui.shop}</h1>
-      <p className="kd-chip">🪙 {q.data.coins}</p>
+      <PageHead icon="🛒" title={ui.shop} />
       <div className="kd-shop-grid">
         {gd.data.shop.map((it) => (
           <div key={it.id} className="kd-card kd-shop-item">
