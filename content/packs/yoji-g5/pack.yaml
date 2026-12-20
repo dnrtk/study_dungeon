@@ -1,0 +1,566 @@
+# かんじダンジョン コンテンツパック yoji-g5（四字熟語）
+# 意味・つかい方・学年は Claude Code の下書き。問題は reviewed: false（保護者が管理画面で確認する）。
+# 学年は「熟語として習う学年」の目安。学校の教科書に合わせて直してよい。
+pack: yoji-g5
+version: 1
+subject: yoji
+subject_title: 四字熟語
+course:
+  id: yoji-g5
+  grade: 5
+  title: 5ねんせいの よじじゅくご
+units:
+  - id: y5-u01
+    title: たんげん 1
+    skills:
+      - yoji:温故知新
+      - yoji:完全無欠
+      - yoji:自由自在
+      - yoji:年中無休
+      - yoji:空前絶後
+      - yoji:公明正大
+      - yoji:不言実行
+      - yoji:有名無実
+      - yoji:絶体絶命
+skills:
+  - id: yoji:温故知新
+    char: 温故知新
+    grade: 5
+    readings:
+      on: []
+      kun: []
+  - id: yoji:完全無欠
+    char: 完全無欠
+    grade: 5
+    readings:
+      on: []
+      kun: []
+  - id: yoji:自由自在
+    char: 自由自在
+    grade: 5
+    readings:
+      on: []
+      kun: []
+  - id: yoji:年中無休
+    char: 年中無休
+    grade: 5
+    readings:
+      on: []
+      kun: []
+  - id: yoji:空前絶後
+    char: 空前絶後
+    grade: 5
+    readings:
+      on: []
+      kun: []
+  - id: yoji:公明正大
+    char: 公明正大
+    grade: 5
+    readings:
+      on: []
+      kun: []
+  - id: yoji:不言実行
+    char: 不言実行
+    grade: 5
+    readings:
+      on: []
+      kun: []
+  - id: yoji:有名無実
+    char: 有名無実
+    grade: 5
+    readings:
+      on: []
+      kun: []
+  - id: yoji:絶体絶命
+    char: 絶体絶命
+    grade: 5
+    readings:
+      on: []
+      kun: []
+items:
+  - id: y5-温故知新-learn
+    type: yoji.learn
+    skills: &a1
+      - yoji:温故知新
+    answer: &a2
+      - 温故知新
+    prompt: ""
+    data:
+      reading: おんこちしん
+      meaning: むかしの ことを まなんで、あたらしい ちしきを えること。
+      example: 温故知新で、むかしの 道具から ヒントを えた。
+    reviewed: true
+  - id: y5-温故知新-write
+    type: yoji.write
+    skills: *a1
+    answer: *a2
+    prompt: むかしの ことを まなんで、あたらしい ちしきを えること。
+    data:
+      reading: おんこちしん
+    reviewed: false
+  - id: y5-温故知新-fill1
+    type: yoji.fill
+    skills: *a1
+    answer: *a2
+    prompt: むかしの ことを まなんで、あたらしい ちしきを えること。
+    data:
+      reading: おんこちしん
+      blanks:
+        - 1
+    reviewed: false
+  - id: y5-温故知新-fill2
+    type: yoji.fill
+    skills: *a1
+    answer: *a2
+    prompt: むかしの ことを まなんで、あたらしい ちしきを えること。
+    data:
+      reading: おんこちしん
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y5-温故知新-meaning
+    type: yoji.meaning
+    skills: *a1
+    answer: *a2
+    prompt: ""
+    data:
+      reading: おんこちしん
+      meaning: むかしの ことを まなんで、あたらしい ちしきを えること。
+      distractors:
+        - おもいの ままに できること。
+        - ほとんど まちがいないと いうこと。
+        - なかまが かたく むすびついて、ひとつに なったような こと。
+    reviewed: false
+  - id: y5-完全無欠-learn
+    type: yoji.learn
+    skills: &a3
+      - yoji:完全無欠
+    answer: &a4
+      - 完全無欠
+    prompt: ""
+    data:
+      reading: かんぜんむけつ
+      meaning: ひとつも わるい ところが ないこと。
+      example: 完全無欠の ヒーローは いない。
+    reviewed: true
+  - id: y5-完全無欠-write
+    type: yoji.write
+    skills: *a3
+    answer: *a4
+    prompt: ひとつも わるい ところが ないこと。
+    data:
+      reading: かんぜんむけつ
+    reviewed: false
+  - id: y5-完全無欠-fill1
+    type: yoji.fill
+    skills: *a3
+    answer: *a4
+    prompt: ひとつも わるい ところが ないこと。
+    data:
+      reading: かんぜんむけつ
+      blanks:
+        - 3
+    reviewed: false
+  - id: y5-完全無欠-fill2
+    type: yoji.fill
+    skills: *a3
+    answer: *a4
+    prompt: ひとつも わるい ところが ないこと。
+    data:
+      reading: かんぜんむけつ
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y5-完全無欠-meaning
+    type: yoji.meaning
+    skills: *a3
+    answer: *a4
+    prompt: ""
+    data:
+      reading: かんぜんむけつ
+      meaning: ひとつも わるい ところが ないこと。
+      distractors:
+        - なんど しっぱいしても、あきらめずに また がんばること。
+        - ほんの みじかい じかん。
+        - はじめから おわりまでの すべて。
+    reviewed: false
+  - id: y5-自由自在-learn
+    type: yoji.learn
+    skills: &a5
+      - yoji:自由自在
+    answer: &a6
+      - 自由自在
+    prompt: ""
+    data:
+      reading: じゆうじざい
+      meaning: おもいの ままに できること。
+      example: かれは ボールを 自由自在に あやつる。
+    reviewed: true
+  - id: y5-自由自在-write
+    type: yoji.write
+    skills: *a5
+    answer: *a6
+    prompt: おもいの ままに できること。
+    data:
+      reading: じゆうじざい
+    reviewed: false
+  - id: y5-自由自在-fill1
+    type: yoji.fill
+    skills: *a5
+    answer: *a6
+    prompt: おもいの ままに できること。
+    data:
+      reading: じゆうじざい
+      blanks:
+        - 0
+    reviewed: false
+  - id: y5-自由自在-fill2
+    type: yoji.fill
+    skills: *a5
+    answer: *a6
+    prompt: おもいの ままに できること。
+    data:
+      reading: じゆうじざい
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y5-自由自在-meaning
+    type: yoji.meaning
+    skills: *a5
+    answer: *a6
+    prompt: ""
+    data:
+      reading: じゆうじざい
+      meaning: おもいの ままに できること。
+      distractors:
+        - まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+        - さきに しかけた ほうが かつと いうこと。
+        - むかしの ことを まなんで、あたらしい ちしきを えること。
+    reviewed: false
+  - id: y5-年中無休-learn
+    type: yoji.learn
+    skills: &a7
+      - yoji:年中無休
+    answer: &a8
+      - 年中無休
+    prompt: ""
+    data:
+      reading: ねんじゅうむきゅう
+      meaning: いちねんじゅう やすみなく ひらいて いること。
+      example: この お店は 年中無休だ。
+    reviewed: true
+  - id: y5-年中無休-write
+    type: yoji.write
+    skills: *a7
+    answer: *a8
+    prompt: いちねんじゅう やすみなく ひらいて いること。
+    data:
+      reading: ねんじゅうむきゅう
+    reviewed: false
+  - id: y5-年中無休-fill1
+    type: yoji.fill
+    skills: *a7
+    answer: *a8
+    prompt: いちねんじゅう やすみなく ひらいて いること。
+    data:
+      reading: ねんじゅうむきゅう
+      blanks:
+        - 1
+    reviewed: false
+  - id: y5-年中無休-fill2
+    type: yoji.fill
+    skills: *a7
+    answer: *a8
+    prompt: いちねんじゅう やすみなく ひらいて いること。
+    data:
+      reading: ねんじゅうむきゅう
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y5-年中無休-meaning
+    type: yoji.meaning
+    skills: *a7
+    answer: *a8
+    prompt: ""
+    data:
+      reading: ねんじゅうむきゅう
+      meaning: いちねんじゅう やすみなく ひらいて いること。
+      distractors:
+        - たべものなどを、じぶんたちで つくって まかなうこと。
+        - もう だめだと おもわれた ところから、たて なおすこと。
+        - ぐちを いわずに、しなければ ならない ことを やりとげること。
+    reviewed: false
+  - id: y5-空前絶後-learn
+    type: yoji.learn
+    skills: &a9
+      - yoji:空前絶後
+    answer: &a10
+      - 空前絶後
+    prompt: ""
+    data:
+      reading: くうぜんぜつご
+      meaning: いままでに なかったし、これからも ないだろうと いうこと。
+      example: 空前絶後の おおきな さかなを つった。
+    reviewed: true
+  - id: y5-空前絶後-write
+    type: yoji.write
+    skills: *a9
+    answer: *a10
+    prompt: いままでに なかったし、これからも ないだろうと いうこと。
+    data:
+      reading: くうぜんぜつご
+    reviewed: false
+  - id: y5-空前絶後-fill1
+    type: yoji.fill
+    skills: *a9
+    answer: *a10
+    prompt: いままでに なかったし、これからも ないだろうと いうこと。
+    data:
+      reading: くうぜんぜつご
+      blanks:
+        - 3
+    reviewed: false
+  - id: y5-空前絶後-fill2
+    type: yoji.fill
+    skills: *a9
+    answer: *a10
+    prompt: いままでに なかったし、これからも ないだろうと いうこと。
+    data:
+      reading: くうぜんぜつご
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y5-空前絶後-meaning
+    type: yoji.meaning
+    skills: *a9
+    answer: *a10
+    prompt: ""
+    data:
+      reading: くうぜんぜつご
+      meaning: いままでに なかったし、これからも ないだろうと いうこと。
+      distractors:
+        - ひとつも わるい ところが ないこと。
+        - ほとんど まちがいないと いうこと。
+        - なかまが かたく むすびついて、ひとつに なったような こと。
+    reviewed: false
+  - id: y5-公明正大-learn
+    type: yoji.learn
+    skills: &a11
+      - yoji:公明正大
+    answer: &a12
+      - 公明正大
+    prompt: ""
+    data:
+      reading: こうめいせいだい
+      meaning: かくしごとが なく、ただしくて りっぱなこと。
+      example: しんぱんは 公明正大に おこなう。
+    reviewed: true
+  - id: y5-公明正大-write
+    type: yoji.write
+    skills: *a11
+    answer: *a12
+    prompt: かくしごとが なく、ただしくて りっぱなこと。
+    data:
+      reading: こうめいせいだい
+    reviewed: false
+  - id: y5-公明正大-fill1
+    type: yoji.fill
+    skills: *a11
+    answer: *a12
+    prompt: かくしごとが なく、ただしくて りっぱなこと。
+    data:
+      reading: こうめいせいだい
+      blanks:
+        - 0
+    reviewed: false
+  - id: y5-公明正大-fill2
+    type: yoji.fill
+    skills: *a11
+    answer: *a12
+    prompt: かくしごとが なく、ただしくて りっぱなこと。
+    data:
+      reading: こうめいせいだい
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y5-公明正大-meaning
+    type: yoji.meaning
+    skills: *a11
+    answer: *a12
+    prompt: ""
+    data:
+      reading: こうめいせいだい
+      meaning: かくしごとが なく、ただしくて りっぱなこと。
+      distractors:
+        - なまえだけで、ちゃんと した なかみが ないこと。
+        - むかしから いままで、どこの くにでも。
+        - ことばに ださなくても、おたがいの きもちが つたわること。
+    reviewed: false
+  - id: y5-不言実行-learn
+    type: yoji.learn
+    skills: &a13
+      - yoji:不言実行
+    answer: &a14
+      - 不言実行
+    prompt: ""
+    data:
+      reading: ふげんじっこう
+      meaning: ぐちを いわずに、しなければ ならない ことを やりとげること。
+      example: かれは 不言実行の 人だ。
+    reviewed: true
+  - id: y5-不言実行-write
+    type: yoji.write
+    skills: *a13
+    answer: *a14
+    prompt: ぐちを いわずに、しなければ ならない ことを やりとげること。
+    data:
+      reading: ふげんじっこう
+    reviewed: false
+  - id: y5-不言実行-fill1
+    type: yoji.fill
+    skills: *a13
+    answer: *a14
+    prompt: ぐちを いわずに、しなければ ならない ことを やりとげること。
+    data:
+      reading: ふげんじっこう
+      blanks:
+        - 1
+    reviewed: false
+  - id: y5-不言実行-fill2
+    type: yoji.fill
+    skills: *a13
+    answer: *a14
+    prompt: ぐちを いわずに、しなければ ならない ことを やりとげること。
+    data:
+      reading: ふげんじっこう
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y5-不言実行-meaning
+    type: yoji.meaning
+    skills: *a13
+    answer: *a14
+    prompt: ""
+    data:
+      reading: ふげんじっこう
+      meaning: ぐちを いわずに、しなければ ならない ことを やりとげること。
+      distractors:
+        - なんど しっぱいしても、あきらめずに また がんばること。
+        - ほんの みじかい じかん。
+        - はじめから おわりまでの すべて。
+    reviewed: false
+  - id: y5-有名無実-learn
+    type: yoji.learn
+    skills: &a15
+      - yoji:有名無実
+    answer: &a16
+      - 有名無実
+    prompt: ""
+    data:
+      reading: ゆうめいむじつ
+      meaning: なまえだけで、ちゃんと した なかみが ないこと。
+      example: けっかい だけが あって 有名無実に なった。
+    reviewed: true
+  - id: y5-有名無実-write
+    type: yoji.write
+    skills: *a15
+    answer: *a16
+    prompt: なまえだけで、ちゃんと した なかみが ないこと。
+    data:
+      reading: ゆうめいむじつ
+    reviewed: false
+  - id: y5-有名無実-fill1
+    type: yoji.fill
+    skills: *a15
+    answer: *a16
+    prompt: なまえだけで、ちゃんと した なかみが ないこと。
+    data:
+      reading: ゆうめいむじつ
+      blanks:
+        - 2
+    reviewed: false
+  - id: y5-有名無実-fill2
+    type: yoji.fill
+    skills: *a15
+    answer: *a16
+    prompt: なまえだけで、ちゃんと した なかみが ないこと。
+    data:
+      reading: ゆうめいむじつ
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y5-有名無実-meaning
+    type: yoji.meaning
+    skills: *a15
+    answer: *a16
+    prompt: ""
+    data:
+      reading: ゆうめいむじつ
+      meaning: なまえだけで、ちゃんと した なかみが ないこと。
+      distractors:
+        - まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+        - さきに しかけた ほうが かつと いうこと。
+        - むかしの ことを まなんで、あたらしい ちしきを えること。
+    reviewed: false
+  - id: y5-絶体絶命-learn
+    type: yoji.learn
+    skills: &a17
+      - yoji:絶体絶命
+    answer: &a18
+      - 絶体絶命
+    prompt: ""
+    data:
+      reading: ぜったいぜつめい
+      meaning: どうしても にげられない、ぎりぎりの ばめん。
+      example: ボスに かこまれ、絶体絶命の ピンチだ。
+    reviewed: true
+  - id: y5-絶体絶命-write
+    type: yoji.write
+    skills: *a17
+    answer: *a18
+    prompt: どうしても にげられない、ぎりぎりの ばめん。
+    data:
+      reading: ぜったいぜつめい
+    reviewed: false
+  - id: y5-絶体絶命-fill1
+    type: yoji.fill
+    skills: *a17
+    answer: *a18
+    prompt: どうしても にげられない、ぎりぎりの ばめん。
+    data:
+      reading: ぜったいぜつめい
+      blanks:
+        - 3
+    reviewed: false
+  - id: y5-絶体絶命-fill2
+    type: yoji.fill
+    skills: *a17
+    answer: *a18
+    prompt: どうしても にげられない、ぎりぎりの ばめん。
+    data:
+      reading: ぜったいぜつめい
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y5-絶体絶命-meaning
+    type: yoji.meaning
+    skills: *a17
+    answer: *a18
+    prompt: ""
+    data:
+      reading: ぜったいぜつめい
+      meaning: どうしても にげられない、ぎりぎりの ばめん。
+      distractors:
+        - たべものなどを、じぶんたちで つくって まかなうこと。
+        - もう だめだと おもわれた ところから、たて なおすこと。
+        - かくしごとが なく、ただしくて りっぱなこと。
+    reviewed: false

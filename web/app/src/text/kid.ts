@@ -43,6 +43,13 @@ const kidText: KidText = {
   learnWrite: '③ {書|か}く',
   readingsOn: '{音読|おんよ}み',
   readingsKun: '{訓読|くんよ}み',
+  yojiWriteQ: 'この いみに あう {四字熟語|よじじゅくご}を {書|か}こう',
+  yojiFillQ: 'ぬけている {字|じ}を {書|か}いて {四字熟語|よじじゅくご}を かんせいさせよう',
+  yojiChoiceQ: 'この {四字熟語|よじじゅくご}の いみは どれ？',
+  yojiReading: 'よみ',
+  yojiMeaning: 'いみ',
+  yojiRemember: 'おぼえた！',
+  yojiAnswer: 'こたえ',
   traceOops: (r: TraceResult, n: number) =>
     r.reason === 'direction'
       ? `${n}{画目|かくめ}は {赤|あか}い {点|てん}から {書|か}こう`

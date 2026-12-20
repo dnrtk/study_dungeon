@@ -1,0 +1,691 @@
+# かんじダンジョン コンテンツパック yoji-g3（四字熟語）
+# 意味・つかい方・学年は Claude Code の下書き。問題は reviewed: false（保護者が管理画面で確認する）。
+# 学年は「熟語として習う学年」の目安。学校の教科書に合わせて直してよい。
+pack: yoji-g3
+version: 1
+subject: yoji
+subject_title: 四字熟語
+course:
+  id: yoji-g3
+  grade: 3
+  title: 3ねんせいの よじじゅくご
+units:
+  - id: y3-u01
+    title: たんげん 1
+    skills:
+      - yoji:一石二鳥
+      - yoji:十人十色
+      - yoji:七転八起
+      - yoji:花鳥風月
+      - yoji:古今東西
+      - yoji:三寒四温
+      - yoji:一心同体
+      - yoji:前後左右
+      - yoji:四方八方
+      - yoji:一朝一夕
+  - id: y3-u02
+    title: たんげん 2
+    skills:
+      - yoji:東西南北
+skills:
+  - id: yoji:一石二鳥
+    char: 一石二鳥
+    grade: 3
+    readings:
+      on: []
+      kun: []
+  - id: yoji:十人十色
+    char: 十人十色
+    grade: 3
+    readings:
+      on: []
+      kun: []
+  - id: yoji:七転八起
+    char: 七転八起
+    grade: 3
+    readings:
+      on: []
+      kun: []
+  - id: yoji:花鳥風月
+    char: 花鳥風月
+    grade: 3
+    readings:
+      on: []
+      kun: []
+  - id: yoji:古今東西
+    char: 古今東西
+    grade: 3
+    readings:
+      on: []
+      kun: []
+  - id: yoji:三寒四温
+    char: 三寒四温
+    grade: 3
+    readings:
+      on: []
+      kun: []
+  - id: yoji:一心同体
+    char: 一心同体
+    grade: 3
+    readings:
+      on: []
+      kun: []
+  - id: yoji:前後左右
+    char: 前後左右
+    grade: 3
+    readings:
+      on: []
+      kun: []
+  - id: yoji:四方八方
+    char: 四方八方
+    grade: 3
+    readings:
+      on: []
+      kun: []
+  - id: yoji:一朝一夕
+    char: 一朝一夕
+    grade: 3
+    readings:
+      on: []
+      kun: []
+  - id: yoji:東西南北
+    char: 東西南北
+    grade: 3
+    readings:
+      on: []
+      kun: []
+items:
+  - id: y3-一石二鳥-learn
+    type: yoji.learn
+    skills: &a1
+      - yoji:一石二鳥
+    answer: &a2
+      - 一石二鳥
+    prompt: ""
+    data:
+      reading: いっせきにちょう
+      meaning: ひとつの ことを して、ふたつの よい ことが あること。
+      example: あるいて 学校へ 行けば うんどうにも なる。まさに 一石二鳥だ。
+    reviewed: true
+  - id: y3-一石二鳥-write
+    type: yoji.write
+    skills: *a1
+    answer: *a2
+    prompt: ひとつの ことを して、ふたつの よい ことが あること。
+    data:
+      reading: いっせきにちょう
+    reviewed: false
+  - id: y3-一石二鳥-fill1
+    type: yoji.fill
+    skills: *a1
+    answer: *a2
+    prompt: ひとつの ことを して、ふたつの よい ことが あること。
+    data:
+      reading: いっせきにちょう
+      blanks:
+        - 0
+    reviewed: false
+  - id: y3-一石二鳥-fill2
+    type: yoji.fill
+    skills: *a1
+    answer: *a2
+    prompt: ひとつの ことを して、ふたつの よい ことが あること。
+    data:
+      reading: いっせきにちょう
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y3-一石二鳥-meaning
+    type: yoji.meaning
+    skills: *a1
+    answer: *a2
+    prompt: ""
+    data:
+      reading: いっせきにちょう
+      meaning: ひとつの ことを して、ふたつの よい ことが あること。
+      distractors:
+        - あらゆる ほうこう。あちこち。
+        - さむい 日と あたたかい 日が、かわりばんこに くること。
+        - なんど しっぱいしても、あきらめずに また がんばること。
+    reviewed: false
+  - id: y3-十人十色-learn
+    type: yoji.learn
+    skills: &a3
+      - yoji:十人十色
+    answer: &a4
+      - 十人十色
+    prompt: ""
+    data:
+      reading: じゅうにんといろ
+      meaning: ひとに よって、かんがえや すきな ものが ちがうこと。
+      example: ともだちの すきな あそびは 十人十色だ。
+    reviewed: true
+  - id: y3-十人十色-write
+    type: yoji.write
+    skills: *a3
+    answer: *a4
+    prompt: ひとに よって、かんがえや すきな ものが ちがうこと。
+    data:
+      reading: じゅうにんといろ
+    reviewed: false
+  - id: y3-十人十色-fill1
+    type: yoji.fill
+    skills: *a3
+    answer: *a4
+    prompt: ひとに よって、かんがえや すきな ものが ちがうこと。
+    data:
+      reading: じゅうにんといろ
+      blanks:
+        - 1
+    reviewed: false
+  - id: y3-十人十色-fill2
+    type: yoji.fill
+    skills: *a3
+    answer: *a4
+    prompt: ひとに よって、かんがえや すきな ものが ちがうこと。
+    data:
+      reading: じゅうにんといろ
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y3-十人十色-meaning
+    type: yoji.meaning
+    skills: *a3
+    answer: *a4
+    prompt: ""
+    data:
+      reading: じゅうにんといろ
+      meaning: ひとに よって、かんがえや すきな ものが ちがうこと。
+      distractors:
+        - しぜんの うつくしい けしきの こと。
+        - ほうがくを あらわす ことば。また、あちこちの こと。
+        - まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+    reviewed: false
+  - id: y3-七転八起-learn
+    type: yoji.learn
+    skills: &a5
+      - yoji:七転八起
+    answer: &a6
+      - 七転八起
+    prompt: ""
+    data:
+      reading: ななころびやおき
+      meaning: なんど しっぱいしても、あきらめずに また がんばること。
+      example: 七転八起の 心で ひっしに れんしゅうした。
+    reviewed: true
+  - id: y3-七転八起-write
+    type: yoji.write
+    skills: *a5
+    answer: *a6
+    prompt: なんど しっぱいしても、あきらめずに また がんばること。
+    data:
+      reading: ななころびやおき
+    reviewed: false
+  - id: y3-七転八起-fill1
+    type: yoji.fill
+    skills: *a5
+    answer: *a6
+    prompt: なんど しっぱいしても、あきらめずに また がんばること。
+    data:
+      reading: ななころびやおき
+      blanks:
+        - 2
+    reviewed: false
+  - id: y3-七転八起-fill2
+    type: yoji.fill
+    skills: *a5
+    answer: *a6
+    prompt: なんど しっぱいしても、あきらめずに また がんばること。
+    data:
+      reading: ななころびやおき
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y3-七転八起-meaning
+    type: yoji.meaning
+    skills: *a5
+    answer: *a6
+    prompt: ""
+    data:
+      reading: ななころびやおき
+      meaning: なんど しっぱいしても、あきらめずに また がんばること。
+      distractors:
+        - あらゆる ほうこう。あちこち。
+        - さむい 日と あたたかい 日が、かわりばんこに くること。
+        - ひとに よって、かんがえや すきな ものが ちがうこと。
+    reviewed: false
+  - id: y3-花鳥風月-learn
+    type: yoji.learn
+    skills: &a7
+      - yoji:花鳥風月
+    answer: &a8
+      - 花鳥風月
+    prompt: ""
+    data:
+      reading: かちょうふうげつ
+      meaning: しぜんの うつくしい けしきの こと。
+      example: 山の 上で 花鳥風月を たのしんだ。
+    reviewed: true
+  - id: y3-花鳥風月-write
+    type: yoji.write
+    skills: *a7
+    answer: *a8
+    prompt: しぜんの うつくしい けしきの こと。
+    data:
+      reading: かちょうふうげつ
+    reviewed: false
+  - id: y3-花鳥風月-fill1
+    type: yoji.fill
+    skills: *a7
+    answer: *a8
+    prompt: しぜんの うつくしい けしきの こと。
+    data:
+      reading: かちょうふうげつ
+      blanks:
+        - 3
+    reviewed: false
+  - id: y3-花鳥風月-fill2
+    type: yoji.fill
+    skills: *a7
+    answer: *a8
+    prompt: しぜんの うつくしい けしきの こと。
+    data:
+      reading: かちょうふうげつ
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y3-花鳥風月-meaning
+    type: yoji.meaning
+    skills: *a7
+    answer: *a8
+    prompt: ""
+    data:
+      reading: かちょうふうげつ
+      meaning: しぜんの うつくしい けしきの こと。
+      distractors:
+        - なんど しっぱいしても、あきらめずに また がんばること。
+        - ほうがくを あらわす ことば。また、あちこちの こと。
+        - まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+    reviewed: false
+  - id: y3-古今東西-learn
+    type: yoji.learn
+    skills: &a9
+      - yoji:古今東西
+    answer: &a10
+      - 古今東西
+    prompt: ""
+    data:
+      reading: ここんとうざい
+      meaning: むかしから いままで、どこの くにでも。
+      example: この 日の おいわいは 古今東西 かわらない。
+    reviewed: true
+  - id: y3-古今東西-write
+    type: yoji.write
+    skills: *a9
+    answer: *a10
+    prompt: むかしから いままで、どこの くにでも。
+    data:
+      reading: ここんとうざい
+    reviewed: false
+  - id: y3-古今東西-fill1
+    type: yoji.fill
+    skills: *a9
+    answer: *a10
+    prompt: むかしから いままで、どこの くにでも。
+    data:
+      reading: ここんとうざい
+      blanks:
+        - 0
+    reviewed: false
+  - id: y3-古今東西-fill2
+    type: yoji.fill
+    skills: *a9
+    answer: *a10
+    prompt: むかしから いままで、どこの くにでも。
+    data:
+      reading: ここんとうざい
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y3-古今東西-meaning
+    type: yoji.meaning
+    skills: *a9
+    answer: *a10
+    prompt: ""
+    data:
+      reading: ここんとうざい
+      meaning: むかしから いままで、どこの くにでも。
+      distractors:
+        - あらゆる ほうこう。あちこち。
+        - さむい 日と あたたかい 日が、かわりばんこに くること。
+        - ひとに よって、かんがえや すきな ものが ちがうこと。
+    reviewed: false
+  - id: y3-三寒四温-learn
+    type: yoji.learn
+    skills: &a11
+      - yoji:三寒四温
+    answer: &a12
+      - 三寒四温
+    prompt: ""
+    data:
+      reading: さんかんしおん
+      meaning: さむい 日と あたたかい 日が、かわりばんこに くること。
+      example: 春が 近づき、三寒四温の まいにちが つづく。
+    reviewed: true
+  - id: y3-三寒四温-write
+    type: yoji.write
+    skills: *a11
+    answer: *a12
+    prompt: さむい 日と あたたかい 日が、かわりばんこに くること。
+    data:
+      reading: さんかんしおん
+    reviewed: false
+  - id: y3-三寒四温-fill1
+    type: yoji.fill
+    skills: *a11
+    answer: *a12
+    prompt: さむい 日と あたたかい 日が、かわりばんこに くること。
+    data:
+      reading: さんかんしおん
+      blanks:
+        - 1
+    reviewed: false
+  - id: y3-三寒四温-fill2
+    type: yoji.fill
+    skills: *a11
+    answer: *a12
+    prompt: さむい 日と あたたかい 日が、かわりばんこに くること。
+    data:
+      reading: さんかんしおん
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y3-三寒四温-meaning
+    type: yoji.meaning
+    skills: *a11
+    answer: *a12
+    prompt: ""
+    data:
+      reading: さんかんしおん
+      meaning: さむい 日と あたたかい 日が、かわりばんこに くること。
+      distractors:
+        - なんど しっぱいしても、あきらめずに また がんばること。
+        - ほうがくを あらわす ことば。また、あちこちの こと。
+        - まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+    reviewed: false
+  - id: y3-一心同体-learn
+    type: yoji.learn
+    skills: &a13
+      - yoji:一心同体
+    answer: &a14
+      - 一心同体
+    prompt: ""
+    data:
+      reading: いっしんどうたい
+      meaning: なかまが かたく むすびついて、ひとつに なったような こと。
+      example: ぼくと ペットは 一心同体だ。
+    reviewed: true
+  - id: y3-一心同体-write
+    type: yoji.write
+    skills: *a13
+    answer: *a14
+    prompt: なかまが かたく むすびついて、ひとつに なったような こと。
+    data:
+      reading: いっしんどうたい
+    reviewed: false
+  - id: y3-一心同体-fill1
+    type: yoji.fill
+    skills: *a13
+    answer: *a14
+    prompt: なかまが かたく むすびついて、ひとつに なったような こと。
+    data:
+      reading: いっしんどうたい
+      blanks:
+        - 2
+    reviewed: false
+  - id: y3-一心同体-fill2
+    type: yoji.fill
+    skills: *a13
+    answer: *a14
+    prompt: なかまが かたく むすびついて、ひとつに なったような こと。
+    data:
+      reading: いっしんどうたい
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y3-一心同体-meaning
+    type: yoji.meaning
+    skills: *a13
+    answer: *a14
+    prompt: ""
+    data:
+      reading: いっしんどうたい
+      meaning: なかまが かたく むすびついて、ひとつに なったような こと。
+      distractors:
+        - あらゆる ほうこう。あちこち。
+        - むかしから いままで、どこの くにでも。
+        - ひとに よって、かんがえや すきな ものが ちがうこと。
+    reviewed: false
+  - id: y3-前後左右-learn
+    type: yoji.learn
+    skills: &a15
+      - yoji:前後左右
+    answer: &a16
+      - 前後左右
+    prompt: ""
+    data:
+      reading: ぜんごさゆう
+      meaning: まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+      example: 道を わたる 前に 前後左右を よく 見る。
+    reviewed: true
+  - id: y3-前後左右-write
+    type: yoji.write
+    skills: *a15
+    answer: *a16
+    prompt: まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+    data:
+      reading: ぜんごさゆう
+    reviewed: false
+  - id: y3-前後左右-fill1
+    type: yoji.fill
+    skills: *a15
+    answer: *a16
+    prompt: まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+    data:
+      reading: ぜんごさゆう
+      blanks:
+        - 3
+    reviewed: false
+  - id: y3-前後左右-fill2
+    type: yoji.fill
+    skills: *a15
+    answer: *a16
+    prompt: まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+    data:
+      reading: ぜんごさゆう
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y3-前後左右-meaning
+    type: yoji.meaning
+    skills: *a15
+    answer: *a16
+    prompt: ""
+    data:
+      reading: ぜんごさゆう
+      meaning: まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+      distractors:
+        - なんど しっぱいしても、あきらめずに また がんばること。
+        - ほうがくを あらわす ことば。また、あちこちの こと。
+        - なかまが かたく むすびついて、ひとつに なったような こと。
+    reviewed: false
+  - id: y3-四方八方-learn
+    type: yoji.learn
+    skills: &a17
+      - yoji:四方八方
+    answer: &a18
+      - 四方八方
+    prompt: ""
+    data:
+      reading: しほうはっぽう
+      meaning: あらゆる ほうこう。あちこち。
+      example: げきが おわり、四方八方から はくしゅが おきた。
+    reviewed: true
+  - id: y3-四方八方-write
+    type: yoji.write
+    skills: *a17
+    answer: *a18
+    prompt: あらゆる ほうこう。あちこち。
+    data:
+      reading: しほうはっぽう
+    reviewed: false
+  - id: y3-四方八方-fill1
+    type: yoji.fill
+    skills: *a17
+    answer: *a18
+    prompt: あらゆる ほうこう。あちこち。
+    data:
+      reading: しほうはっぽう
+      blanks:
+        - 0
+    reviewed: false
+  - id: y3-四方八方-fill2
+    type: yoji.fill
+    skills: *a17
+    answer: *a18
+    prompt: あらゆる ほうこう。あちこち。
+    data:
+      reading: しほうはっぽう
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y3-四方八方-meaning
+    type: yoji.meaning
+    skills: *a17
+    answer: *a18
+    prompt: ""
+    data:
+      reading: しほうはっぽう
+      meaning: あらゆる ほうこう。あちこち。
+      distractors:
+        - まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+        - むかしから いままで、どこの くにでも。
+        - ひとに よって、かんがえや すきな ものが ちがうこと。
+    reviewed: false
+  - id: y3-一朝一夕-learn
+    type: yoji.learn
+    skills: &a19
+      - yoji:一朝一夕
+    answer: &a20
+      - 一朝一夕
+    prompt: ""
+    data:
+      reading: いっちょういっせき
+      meaning: ほんの みじかい じかん。
+      example: じょうずに なるのは 一朝一夕には いかない。
+    reviewed: true
+  - id: y3-一朝一夕-write
+    type: yoji.write
+    skills: *a19
+    answer: *a20
+    prompt: ほんの みじかい じかん。
+    data:
+      reading: いっちょういっせき
+    reviewed: false
+  - id: y3-一朝一夕-fill1
+    type: yoji.fill
+    skills: *a19
+    answer: *a20
+    prompt: ほんの みじかい じかん。
+    data:
+      reading: いっちょういっせき
+      blanks:
+        - 1
+    reviewed: false
+  - id: y3-一朝一夕-fill2
+    type: yoji.fill
+    skills: *a19
+    answer: *a20
+    prompt: ほんの みじかい じかん。
+    data:
+      reading: いっちょういっせき
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y3-一朝一夕-meaning
+    type: yoji.meaning
+    skills: *a19
+    answer: *a20
+    prompt: ""
+    data:
+      reading: いっちょういっせき
+      meaning: ほんの みじかい じかん。
+      distractors:
+        - なんど しっぱいしても、あきらめずに また がんばること。
+        - ほうがくを あらわす ことば。また、あちこちの こと。
+        - なかまが かたく むすびついて、ひとつに なったような こと。
+    reviewed: false
+  - id: y3-東西南北-learn
+    type: yoji.learn
+    skills: &a21
+      - yoji:東西南北
+    answer: &a22
+      - 東西南北
+    prompt: ""
+    data:
+      reading: とうざいなんぼく
+      meaning: ほうがくを あらわす ことば。また、あちこちの こと。
+      example: 山の 上から 東西南北を 見わたした。
+    reviewed: true
+  - id: y3-東西南北-write
+    type: yoji.write
+    skills: *a21
+    answer: *a22
+    prompt: ほうがくを あらわす ことば。また、あちこちの こと。
+    data:
+      reading: とうざいなんぼく
+    reviewed: false
+  - id: y3-東西南北-fill1
+    type: yoji.fill
+    skills: *a21
+    answer: *a22
+    prompt: ほうがくを あらわす ことば。また、あちこちの こと。
+    data:
+      reading: とうざいなんぼく
+      blanks:
+        - 2
+    reviewed: false
+  - id: y3-東西南北-fill2
+    type: yoji.fill
+    skills: *a21
+    answer: *a22
+    prompt: ほうがくを あらわす ことば。また、あちこちの こと。
+    data:
+      reading: とうざいなんぼく
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y3-東西南北-meaning
+    type: yoji.meaning
+    skills: *a21
+    answer: *a22
+    prompt: ""
+    data:
+      reading: とうざいなんぼく
+      meaning: ほうがくを あらわす ことば。また、あちこちの こと。
+      distractors:
+        - まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+        - むかしから いままで、どこの くにでも。
+        - ひとに よって、かんがえや すきな ものが ちがうこと。
+    reviewed: false

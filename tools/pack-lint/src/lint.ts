@@ -24,6 +24,7 @@ export interface PackItem {
   answer: string[];
   reviewed?: boolean;
   disabled?: boolean;
+  data?: Record<string, unknown>;
 }
 
 export interface Pack {
@@ -45,7 +46,9 @@ export interface Finding {
 
 export const MAX_SENTENCE_CHARS = 20;
 export const MIN_ITEMS_PER_SKILL = 3;
-export const ITEM_TYPES = ['kanji.write', 'kanji.learn', 'kanji.read'];
+export const ITEM_TYPES = ['kanji.write', 'kanji.learn', 'kanji.read', 'yoji.learn', 'yoji.write', 'yoji.fill', 'yoji.meaning'];
+export const MAX_MEANING_CHARS = 45;
+export const MIN_DISTRACTORS = 2;
 export const MONSTER_TYPES = ['moku', 'hi', 'do', 'kin', 'sui'];
 
 const KANJI_RE = /[一-鿿々]/u;
@@ -121,7 +124,107 @@ export function parsePrompt(prompt: string): { text: string; segments: Segment[]
   return { text, segments };
 }
 
+/** 四字熟語パック: 熟語1つ = 1スキル。学年は「熟語として習う学年」（漢字の学年ではない）。 */
+export function lintYoji(pack: Pack, kanji: Map<string, KanjiMeta>): Finding[] {
+  const f: Finding[] = [];
+  const err = (where: string, message: string) => f.push({ level: 'error', where, message });
+  const warn = (where: string, message: string) => f.push({ level: 'warning', where, message });
+  const grade = pack.course?.grade;
+  if (!pack.pack || !pack.version || !pack.subject || !pack.course?.id) err(pack.pack ?? '?', 'pack/version/subject/course are required');
+  const readingsOf = (ch: string): Set<string> => {
+    const k = kanji.get(ch);
+    return k ? readingVariants(baseReadings(k)) : new Set();
+  };
+  const readable = (where: string, text: string, own: string) => {
+    for (const ch of text) {
+      if (!KANJI_RE.test(ch)) continue;
+      const k = kanji.get(ch);
+      if (!k) err(where, `「${ch}」は小学校で習わない字です（ひらがなにする）`);
+      else if (k.grade > grade) err(where, `「${ch}」は${k.grade}年生の字です（ひらがなにする）`);
+      else if (own.includes(ch)) err(where, `「${ch}」は答えの熟語に入っている字です（答えが見えてしまう）`);
+    }
+  };
+
+  const idiomOf = new Map<string, string>();
+  for (const s of pack.skills ?? []) {
+    if (idiomOf.has(s.id)) err(s.id, 'duplicate skill id');
+    const idiom = s.char ?? '';
+    idiomOf.set(s.id, idiom);
+    if (s.id !== `yoji:${idiom}`) err(s.id, 'yoji skill id must be yoji:<idiom>');
+    if ([...idiom].length !== 4) err(s.id, '四字熟語は4文字');
+    if (s.grade !== grade) err(s.id, `skill grade ${s.grade} != course grade ${grade}`);
+    for (const ch of idiom) {
+      const k = kanji.get(ch);
+      if (!k) err(s.id, `「${ch}」は小学校で習う漢字ではありません（書き取りにできない）`);
+      else if (k.grade > grade) err(s.id, `「${ch}」は${k.grade}年生の字: 熟語の学年(${grade})より後に習う字は使えない`);
+    }
+  }
+  const inUnit = new Set<string>();
+  for (const u of pack.units ?? []) {
+    for (const s of u.skills) {
+      if (!idiomOf.has(s)) err(u.id, `unknown skill ${s}`);
+      if (inUnit.has(s)) err(u.id, `skill ${s} is in two units`);
+      inUnit.add(s);
+    }
+  }
+  for (const s of idiomOf.keys()) if (!inUnit.has(s)) warn(s, 'skill is not in any unit');
+
+  const itemIds = new Set<string>();
+  const kinds = new Map<string, Map<string, number>>();
+  for (const it of pack.items ?? []) {
+    const where = it.id;
+    if (itemIds.has(it.id)) err(where, 'duplicate item id');
+    itemIds.add(it.id);
+    if (!ITEM_TYPES.includes(it.type)) err(where, `unknown type ${it.type}`);
+    const idiom = it.answer?.[0] ?? '';
+    if (it.skills?.length !== 1 || it.skills[0] !== `yoji:${idiom}` || it.answer.length !== 1) {
+      err(where, `skills must be [yoji:${idiom}] and answer must be the idiom`);
+      continue;
+    }
+    if (!idiomOf.has(it.skills[0])) {
+      err(where, `unknown skill ${it.skills[0]}`);
+      continue;
+    }
+    const k = kinds.get(it.skills[0]) ?? new Map<string, number>();
+    k.set(it.type, (k.get(it.type) ?? 0) + 1);
+    kinds.set(it.skills[0], k);
+    const data = it.data ?? {};
+    const reading = String(data.reading ?? '');
+    if (!reading || /[^ぁ-ゖー]/.test(reading)) err(where, `data.reading は ひらがなで書く（「${reading}」）`);
+    else if (!matchesReading(reading, [...idiom], readingsOf)) warn(where, `よみ「${reading}」が「${idiom}」の字の読みで割り切れない（特別な読みなら無視）`);
+    if (it.type === 'yoji.write' || it.type === 'yoji.fill') {
+      if (!it.prompt) err(where, '意味(prompt)がない');
+      readable(where, it.prompt, idiom);
+      if (it.prompt.replace(/\s/g, '').length > MAX_MEANING_CHARS) err(where, `意味が長すぎる (> ${MAX_MEANING_CHARS}文字)`);
+    }
+    if (it.type === 'yoji.fill') {
+      const b = (data.blanks as unknown[]) ?? [];
+      if (!Array.isArray(b) || b.length < 1 || b.length > 2 || b.some((x) => !Number.isInteger(x) || (x as number) < 0 || (x as number) > 3) || new Set(b).size !== b.length) {
+        err(where, 'data.blanks は 0〜3 の重ならない整数を 1〜2 個');
+      }
+    }
+    if (it.type === 'yoji.learn' || it.type === 'yoji.meaning') {
+      const meaning = String(data.meaning ?? '');
+      if (!meaning) err(where, 'data.meaning がない');
+      readable(where, meaning, '');
+      if (it.type === 'yoji.learn' && data.example) readable(where, String(data.example).split(idiom).join(''), '');
+      if (it.type === 'yoji.meaning') {
+        const d = (data.distractors as string[]) ?? [];
+        if (d.length < MIN_DISTRACTORS) err(where, `まちがいの選択肢が ${d.length} 個しかない（${MIN_DISTRACTORS}個以上）`);
+        if (d.includes(meaning) || new Set(d).size !== d.length) err(where, '選択肢が重複している');
+        for (const x of d) readable(where, x, '');
+      }
+    }
+  }
+  for (const s of idiomOf.keys()) {
+    const k = kinds.get(s) ?? new Map<string, number>();
+    for (const t of ['yoji.learn', 'yoji.write', 'yoji.fill', 'yoji.meaning']) if (!k.get(t)) err(s, `${t} の問題がない`);
+  }
+  return f;
+}
+
 export function lintPack(pack: Pack, kanji: Map<string, KanjiMeta>): Finding[] {
+  if (pack.subject === 'yoji') return lintYoji(pack, kanji);
   const f: Finding[] = [];
   const err = (where: string, message: string) => f.push({ level: 'error', where, message });
   const warn = (where: string, message: string) => f.push({ level: 'warning', where, message });

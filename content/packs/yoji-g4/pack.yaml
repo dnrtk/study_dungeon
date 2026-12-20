@@ -1,0 +1,691 @@
+# かんじダンジョン コンテンツパック yoji-g4（四字熟語）
+# 意味・つかい方・学年は Claude Code の下書き。問題は reviewed: false（保護者が管理画面で確認する）。
+# 学年は「熟語として習う学年」の目安。学校の教科書に合わせて直してよい。
+pack: yoji-g4
+version: 1
+subject: yoji
+subject_title: 四字熟語
+course:
+  id: yoji-g4
+  grade: 4
+  title: 4ねんせいの よじじゅくご
+units:
+  - id: y4-u01
+    title: たんげん 1
+    skills:
+      - yoji:以心伝心
+      - yoji:自給自足
+      - yoji:一長一短
+      - yoji:先手必勝
+      - yoji:日進月歩
+      - yoji:一部始終
+      - yoji:弱肉強食
+      - yoji:勇気百倍
+      - yoji:起死回生
+      - yoji:千差万別
+  - id: y4-u02
+    title: たんげん 2
+    skills:
+      - yoji:十中八九
+skills:
+  - id: yoji:以心伝心
+    char: 以心伝心
+    grade: 4
+    readings:
+      on: []
+      kun: []
+  - id: yoji:自給自足
+    char: 自給自足
+    grade: 4
+    readings:
+      on: []
+      kun: []
+  - id: yoji:一長一短
+    char: 一長一短
+    grade: 4
+    readings:
+      on: []
+      kun: []
+  - id: yoji:先手必勝
+    char: 先手必勝
+    grade: 4
+    readings:
+      on: []
+      kun: []
+  - id: yoji:日進月歩
+    char: 日進月歩
+    grade: 4
+    readings:
+      on: []
+      kun: []
+  - id: yoji:一部始終
+    char: 一部始終
+    grade: 4
+    readings:
+      on: []
+      kun: []
+  - id: yoji:弱肉強食
+    char: 弱肉強食
+    grade: 4
+    readings:
+      on: []
+      kun: []
+  - id: yoji:勇気百倍
+    char: 勇気百倍
+    grade: 4
+    readings:
+      on: []
+      kun: []
+  - id: yoji:起死回生
+    char: 起死回生
+    grade: 4
+    readings:
+      on: []
+      kun: []
+  - id: yoji:千差万別
+    char: 千差万別
+    grade: 4
+    readings:
+      on: []
+      kun: []
+  - id: yoji:十中八九
+    char: 十中八九
+    grade: 4
+    readings:
+      on: []
+      kun: []
+items:
+  - id: y4-以心伝心-learn
+    type: yoji.learn
+    skills: &a1
+      - yoji:以心伝心
+    answer: &a2
+      - 以心伝心
+    prompt: ""
+    data:
+      reading: いしんでんしん
+      meaning: ことばに ださなくても、おたがいの きもちが つたわること。
+      example: ふたりは 以心伝心で パスを つないだ。
+    reviewed: true
+  - id: y4-以心伝心-write
+    type: yoji.write
+    skills: *a1
+    answer: *a2
+    prompt: ことばに ださなくても、おたがいの きもちが つたわること。
+    data:
+      reading: いしんでんしん
+    reviewed: false
+  - id: y4-以心伝心-fill1
+    type: yoji.fill
+    skills: *a1
+    answer: *a2
+    prompt: ことばに ださなくても、おたがいの きもちが つたわること。
+    data:
+      reading: いしんでんしん
+      blanks:
+        - 3
+    reviewed: false
+  - id: y4-以心伝心-fill2
+    type: yoji.fill
+    skills: *a1
+    answer: *a2
+    prompt: ことばに ださなくても、おたがいの きもちが つたわること。
+    data:
+      reading: いしんでんしん
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y4-以心伝心-meaning
+    type: yoji.meaning
+    skills: *a1
+    answer: *a2
+    prompt: ""
+    data:
+      reading: いしんでんしん
+      meaning: ことばに ださなくても、おたがいの きもちが つたわること。
+      distractors:
+        - ほとんど まちがいないと いうこと。
+        - なかまが かたく むすびついて、ひとつに なったような こと。
+        - さきに しかけた ほうが かつと いうこと。
+    reviewed: false
+  - id: y4-自給自足-learn
+    type: yoji.learn
+    skills: &a3
+      - yoji:自給自足
+    answer: &a4
+      - 自給自足
+    prompt: ""
+    data:
+      reading: じきゅうじそく
+      meaning: たべものなどを、じぶんたちで つくって まかなうこと。
+      example: この 村では 自給自足の くらしを している。
+    reviewed: true
+  - id: y4-自給自足-write
+    type: yoji.write
+    skills: *a3
+    answer: *a4
+    prompt: たべものなどを、じぶんたちで つくって まかなうこと。
+    data:
+      reading: じきゅうじそく
+    reviewed: false
+  - id: y4-自給自足-fill1
+    type: yoji.fill
+    skills: *a3
+    answer: *a4
+    prompt: たべものなどを、じぶんたちで つくって まかなうこと。
+    data:
+      reading: じきゅうじそく
+      blanks:
+        - 0
+    reviewed: false
+  - id: y4-自給自足-fill2
+    type: yoji.fill
+    skills: *a3
+    answer: *a4
+    prompt: たべものなどを、じぶんたちで つくって まかなうこと。
+    data:
+      reading: じきゅうじそく
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y4-自給自足-meaning
+    type: yoji.meaning
+    skills: *a3
+    answer: *a4
+    prompt: ""
+    data:
+      reading: じきゅうじそく
+      meaning: たべものなどを、じぶんたちで つくって まかなうこと。
+      distractors:
+        - むかしから いままで、どこの くにでも。
+        - ことばに ださなくても、おたがいの きもちが つたわること。
+        - もう だめだと おもわれた ところから、たて なおすこと。
+    reviewed: false
+  - id: y4-一長一短-learn
+    type: yoji.learn
+    skills: &a5
+      - yoji:一長一短
+    answer: &a6
+      - 一長一短
+    prompt: ""
+    data:
+      reading: いっちょういったん
+      meaning: よい ところも あれば、わるい ところも あること。
+      example: どちらの 作戦にも 一長一短が ある。
+    reviewed: true
+  - id: y4-一長一短-write
+    type: yoji.write
+    skills: *a5
+    answer: *a6
+    prompt: よい ところも あれば、わるい ところも あること。
+    data:
+      reading: いっちょういったん
+    reviewed: false
+  - id: y4-一長一短-fill1
+    type: yoji.fill
+    skills: *a5
+    answer: *a6
+    prompt: よい ところも あれば、わるい ところも あること。
+    data:
+      reading: いっちょういったん
+      blanks:
+        - 1
+    reviewed: false
+  - id: y4-一長一短-fill2
+    type: yoji.fill
+    skills: *a5
+    answer: *a6
+    prompt: よい ところも あれば、わるい ところも あること。
+    data:
+      reading: いっちょういったん
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y4-一長一短-meaning
+    type: yoji.meaning
+    skills: *a5
+    answer: *a6
+    prompt: ""
+    data:
+      reading: いっちょういったん
+      meaning: よい ところも あれば、わるい ところも あること。
+      distractors:
+        - ほんの みじかい じかん。
+        - つよい ものが よわい ものを たべて いきて いくこと。
+        - なんど しっぱいしても、あきらめずに また がんばること。
+    reviewed: false
+  - id: y4-先手必勝-learn
+    type: yoji.learn
+    skills: &a7
+      - yoji:先手必勝
+    answer: &a8
+      - 先手必勝
+    prompt: ""
+    data:
+      reading: せんてひっしょう
+      meaning: さきに しかけた ほうが かつと いうこと。
+      example: 先手必勝で、いきなり こうげきした。
+    reviewed: true
+  - id: y4-先手必勝-write
+    type: yoji.write
+    skills: *a7
+    answer: *a8
+    prompt: さきに しかけた ほうが かつと いうこと。
+    data:
+      reading: せんてひっしょう
+    reviewed: false
+  - id: y4-先手必勝-fill1
+    type: yoji.fill
+    skills: *a7
+    answer: *a8
+    prompt: さきに しかけた ほうが かつと いうこと。
+    data:
+      reading: せんてひっしょう
+      blanks:
+        - 2
+    reviewed: false
+  - id: y4-先手必勝-fill2
+    type: yoji.fill
+    skills: *a7
+    answer: *a8
+    prompt: さきに しかけた ほうが かつと いうこと。
+    data:
+      reading: せんてひっしょう
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y4-先手必勝-meaning
+    type: yoji.meaning
+    skills: *a7
+    answer: *a8
+    prompt: ""
+    data:
+      reading: せんてひっしょう
+      meaning: さきに しかけた ほうが かつと いうこと。
+      distractors:
+        - まいにち どんどん すすんで いくこと。
+        - ひとつの ことを して、ふたつの よい ことが あること。
+        - まえ、うしろ、ひだり、みぎ。まわりじゅうの こと。
+    reviewed: false
+  - id: y4-日進月歩-learn
+    type: yoji.learn
+    skills: &a9
+      - yoji:日進月歩
+    answer: &a10
+      - 日進月歩
+    prompt: ""
+    data:
+      reading: にっしんげっぽ
+      meaning: まいにち どんどん すすんで いくこと。
+      example: きかいの しんぽは 日進月歩だ。
+    reviewed: true
+  - id: y4-日進月歩-write
+    type: yoji.write
+    skills: *a9
+    answer: *a10
+    prompt: まいにち どんどん すすんで いくこと。
+    data:
+      reading: にっしんげっぽ
+    reviewed: false
+  - id: y4-日進月歩-fill1
+    type: yoji.fill
+    skills: *a9
+    answer: *a10
+    prompt: まいにち どんどん すすんで いくこと。
+    data:
+      reading: にっしんげっぽ
+      blanks:
+        - 3
+    reviewed: false
+  - id: y4-日進月歩-fill2
+    type: yoji.fill
+    skills: *a9
+    answer: *a10
+    prompt: まいにち どんどん すすんで いくこと。
+    data:
+      reading: にっしんげっぽ
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y4-日進月歩-meaning
+    type: yoji.meaning
+    skills: *a9
+    answer: *a10
+    prompt: ""
+    data:
+      reading: にっしんげっぽ
+      meaning: まいにち どんどん すすんで いくこと。
+      distractors:
+        - ひとつ ひとつが みんな ちがって いること。
+        - さむい 日と あたたかい 日が、かわりばんこに くること。
+        - たべものなどを、じぶんたちで つくって まかなうこと。
+    reviewed: false
+  - id: y4-一部始終-learn
+    type: yoji.learn
+    skills: &a11
+      - yoji:一部始終
+    answer: &a12
+      - 一部始終
+    prompt: ""
+    data:
+      reading: いちぶしじゅう
+      meaning: はじめから おわりまでの すべて。
+      example: ことの 一部始終を 先生に はなした。
+    reviewed: true
+  - id: y4-一部始終-write
+    type: yoji.write
+    skills: *a11
+    answer: *a12
+    prompt: はじめから おわりまでの すべて。
+    data:
+      reading: いちぶしじゅう
+    reviewed: false
+  - id: y4-一部始終-fill1
+    type: yoji.fill
+    skills: *a11
+    answer: *a12
+    prompt: はじめから おわりまでの すべて。
+    data:
+      reading: いちぶしじゅう
+      blanks:
+        - 0
+    reviewed: false
+  - id: y4-一部始終-fill2
+    type: yoji.fill
+    skills: *a11
+    answer: *a12
+    prompt: はじめから おわりまでの すべて。
+    data:
+      reading: いちぶしじゅう
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y4-一部始終-meaning
+    type: yoji.meaning
+    skills: *a11
+    answer: *a12
+    prompt: ""
+    data:
+      reading: いちぶしじゅう
+      meaning: はじめから おわりまでの すべて。
+      distractors:
+        - しぜんの うつくしい けしきの こと。
+        - ほうがくを あらわす ことば。また、あちこちの こと。
+        - ゆうきが ぐんと わいて くること。
+    reviewed: false
+  - id: y4-弱肉強食-learn
+    type: yoji.learn
+    skills: &a13
+      - yoji:弱肉強食
+    answer: &a14
+      - 弱肉強食
+    prompt: ""
+    data:
+      reading: じゃくにくきょうしょく
+      meaning: つよい ものが よわい ものを たべて いきて いくこと。
+      example: もりの 中は 弱肉強食の せかいだ。
+    reviewed: true
+  - id: y4-弱肉強食-write
+    type: yoji.write
+    skills: *a13
+    answer: *a14
+    prompt: つよい ものが よわい ものを たべて いきて いくこと。
+    data:
+      reading: じゃくにくきょうしょく
+    reviewed: false
+  - id: y4-弱肉強食-fill1
+    type: yoji.fill
+    skills: *a13
+    answer: *a14
+    prompt: つよい ものが よわい ものを たべて いきて いくこと。
+    data:
+      reading: じゃくにくきょうしょく
+      blanks:
+        - 1
+    reviewed: false
+  - id: y4-弱肉強食-fill2
+    type: yoji.fill
+    skills: *a13
+    answer: *a14
+    prompt: つよい ものが よわい ものを たべて いきて いくこと。
+    data:
+      reading: じゃくにくきょうしょく
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y4-弱肉強食-meaning
+    type: yoji.meaning
+    skills: *a13
+    answer: *a14
+    prompt: ""
+    data:
+      reading: じゃくにくきょうしょく
+      meaning: つよい ものが よわい ものを たべて いきて いくこと。
+      distractors:
+        - あらゆる ほうこう。あちこち。
+        - まいにち どんどん すすんで いくこと。
+        - ひとに よって、かんがえや すきな ものが ちがうこと。
+    reviewed: false
+  - id: y4-勇気百倍-learn
+    type: yoji.learn
+    skills: &a15
+      - yoji:勇気百倍
+    answer: &a16
+      - 勇気百倍
+    prompt: ""
+    data:
+      reading: ゆうきひゃくばい
+      meaning: ゆうきが ぐんと わいて くること。
+      example: ともだちの おうえんで 勇気百倍だ。
+    reviewed: true
+  - id: y4-勇気百倍-write
+    type: yoji.write
+    skills: *a15
+    answer: *a16
+    prompt: ゆうきが ぐんと わいて くること。
+    data:
+      reading: ゆうきひゃくばい
+    reviewed: false
+  - id: y4-勇気百倍-fill1
+    type: yoji.fill
+    skills: *a15
+    answer: *a16
+    prompt: ゆうきが ぐんと わいて くること。
+    data:
+      reading: ゆうきひゃくばい
+      blanks:
+        - 2
+    reviewed: false
+  - id: y4-勇気百倍-fill2
+    type: yoji.fill
+    skills: *a15
+    answer: *a16
+    prompt: ゆうきが ぐんと わいて くること。
+    data:
+      reading: ゆうきひゃくばい
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y4-勇気百倍-meaning
+    type: yoji.meaning
+    skills: *a15
+    answer: *a16
+    prompt: ""
+    data:
+      reading: ゆうきひゃくばい
+      meaning: ゆうきが ぐんと わいて くること。
+      distractors:
+        - よい ところも あれば、わるい ところも あること。
+        - ほとんど まちがいないと いうこと。
+        - なかまが かたく むすびついて、ひとつに なったような こと。
+    reviewed: false
+  - id: y4-起死回生-learn
+    type: yoji.learn
+    skills: &a17
+      - yoji:起死回生
+    answer: &a18
+      - 起死回生
+    prompt: ""
+    data:
+      reading: きしかいせい
+      meaning: もう だめだと おもわれた ところから、たて なおすこと。
+      example: さいごの 一打で 起死回生の ホームランを うった。
+    reviewed: true
+  - id: y4-起死回生-write
+    type: yoji.write
+    skills: *a17
+    answer: *a18
+    prompt: もう だめだと おもわれた ところから、たて なおすこと。
+    data:
+      reading: きしかいせい
+    reviewed: false
+  - id: y4-起死回生-fill1
+    type: yoji.fill
+    skills: *a17
+    answer: *a18
+    prompt: もう だめだと おもわれた ところから、たて なおすこと。
+    data:
+      reading: きしかいせい
+      blanks:
+        - 3
+    reviewed: false
+  - id: y4-起死回生-fill2
+    type: yoji.fill
+    skills: *a17
+    answer: *a18
+    prompt: もう だめだと おもわれた ところから、たて なおすこと。
+    data:
+      reading: きしかいせい
+      blanks:
+        - 0
+        - 2
+    reviewed: false
+  - id: y4-起死回生-meaning
+    type: yoji.meaning
+    skills: *a17
+    answer: *a18
+    prompt: ""
+    data:
+      reading: きしかいせい
+      meaning: もう だめだと おもわれた ところから、たて なおすこと。
+      distractors:
+        - ゆうきが ぐんと わいて くること。
+        - むかしから いままで、どこの くにでも。
+        - ことばに ださなくても、おたがいの きもちが つたわること。
+    reviewed: false
+  - id: y4-千差万別-learn
+    type: yoji.learn
+    skills: &a19
+      - yoji:千差万別
+    answer: &a20
+      - 千差万別
+    prompt: ""
+    data:
+      reading: せんさばんべつ
+      meaning: ひとつ ひとつが みんな ちがって いること。
+      example: 人の かおは 千差万別だ。
+    reviewed: true
+  - id: y4-千差万別-write
+    type: yoji.write
+    skills: *a19
+    answer: *a20
+    prompt: ひとつ ひとつが みんな ちがって いること。
+    data:
+      reading: せんさばんべつ
+    reviewed: false
+  - id: y4-千差万別-fill1
+    type: yoji.fill
+    skills: *a19
+    answer: *a20
+    prompt: ひとつ ひとつが みんな ちがって いること。
+    data:
+      reading: せんさばんべつ
+      blanks:
+        - 0
+    reviewed: false
+  - id: y4-千差万別-fill2
+    type: yoji.fill
+    skills: *a19
+    answer: *a20
+    prompt: ひとつ ひとつが みんな ちがって いること。
+    data:
+      reading: せんさばんべつ
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y4-千差万別-meaning
+    type: yoji.meaning
+    skills: *a19
+    answer: *a20
+    prompt: ""
+    data:
+      reading: せんさばんべつ
+      meaning: ひとつ ひとつが みんな ちがって いること。
+      distractors:
+        - なんど しっぱいしても、あきらめずに また がんばること。
+        - ほんの みじかい じかん。
+        - はじめから おわりまでの すべて。
+    reviewed: false
+  - id: y4-十中八九-learn
+    type: yoji.learn
+    skills: &a21
+      - yoji:十中八九
+    answer: &a22
+      - 十中八九
+    prompt: ""
+    data:
+      reading: じっちゅうはっく
+      meaning: ほとんど まちがいないと いうこと。
+      example: この 空なら 十中八九、雨が ふる。
+    reviewed: true
+  - id: y4-十中八九-write
+    type: yoji.write
+    skills: *a21
+    answer: *a22
+    prompt: ほとんど まちがいないと いうこと。
+    data:
+      reading: じっちゅうはっく
+    reviewed: false
+  - id: y4-十中八九-fill1
+    type: yoji.fill
+    skills: *a21
+    answer: *a22
+    prompt: ほとんど まちがいないと いうこと。
+    data:
+      reading: じっちゅうはっく
+      blanks:
+        - 2
+    reviewed: false
+  - id: y4-十中八九-fill2
+    type: yoji.fill
+    skills: *a21
+    answer: *a22
+    prompt: ほとんど まちがいないと いうこと。
+    data:
+      reading: じっちゅうはっく
+      blanks:
+        - 1
+        - 3
+    reviewed: false
+  - id: y4-十中八九-meaning
+    type: yoji.meaning
+    skills: *a21
+    answer: *a22
+    prompt: ""
+    data:
+      reading: じっちゅうはっく
+      meaning: ほとんど まちがいないと いうこと。
+      distractors:
+        - あらゆる ほうこう。あちこち。
+        - まいにち どんどん すすんで いくこと。
+        - ひとに よって、かんがえや すきな ものが ちがうこと。
+    reviewed: false
