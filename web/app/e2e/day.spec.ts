@@ -82,7 +82,23 @@ test('a child studies today\'s quest (learn, retry, boss) and then plays the dun
     }
     // writing question: read the answer from the API (the question is idempotent while open)
     const next = await (await page.request.post('/api/kid/study/next', { data: {} })).json();
-    const chars = [...next.question.item.answer.join('')] as string[];
+    const { type, data, answer } = next.question.item as { type: string; data?: { blanks?: number[]; meaning?: string }; answer: string[] };
+    if (type === 'yoji.learn') {
+      await Promise.all([page.waitForResponse('**/api/kid/study/next'), page.getByRole('button', { name: 'おぼえた！' }).click()]);
+      continue;
+    }
+    if (type === 'yoji.meaning') {
+      await page.getByRole('button', { name: data!.meaning!, exact: true }).click();
+      await expect(page.locator('.kd-feedback.is-ok')).toBeVisible();
+      await Promise.all([page.waitForResponse('**/api/kid/study/next'), page.getByRole('button', { name: /^(次|つぎ)へ$/ }).click()]);
+      continue;
+    }
+    const idiom = [...answer.join('')];
+    const chars = type === 'yoji.fill' && data?.blanks?.length ? data.blanks.map((b) => idiom[b]) : idiom;
+    if (type.startsWith('yoji.') && (await page.locator('.kd-yoji[data-phase="pre-trace"]').count())) {
+      await write(page, chars[0], 1);
+      await page.waitForSelector('.kd-yoji[data-phase="write"]');
+    }
     for (let b = 0; b < chars.length; b++) {
       if (b > 0) await page.getByRole('button', { name: /^(次|つぎ)の マス$/ }).click();
       await write(page, chars[b]);
@@ -164,9 +180,11 @@ test('every screen can go back to the one above it', async ({ page }) => {
 
   const c = `/parent/c/${child.id}`;
   const skills = await (await api.get(`/api/parent/children/${child.id}/skills`)).json();
+  const skillOf = (prefix: string) => (skills.tiles as { skillId: string }[]).find((t) => t.skillId.startsWith(prefix))!.skillId;
   const pages: [string, string][] = [
-    [`${c}/skill/${encodeURIComponent(skills.tiles[0].skillId)}`, `${c}/map`],
-    ...['map', 'settings', 'scope', 'tests'].map((p): [string, string] => [`${c}/${p}`, c]),
+    [`${c}/skill/${encodeURIComponent(skillOf('kanji:'))}`, `${c}/map`],
+    [`${c}/skill/${encodeURIComponent(skillOf('music:'))}`, `${c}/music`],
+    ...['map', 'settings', 'theme', 'music', 'scope', 'tests'].map((p): [string, string] => [`${c}/${p}`, c]),
     ...[c, '/parent/children', '/parent/items', '/parent/packs', '/parent/lab', '/parent/settings', '/about'].map((p): [string, string] => [p, '/parent']),
     ['/parent', '/login'],
     ['/parent/login', '/login'],
@@ -176,4 +194,82 @@ test('every screen can go back to the one above it', async ({ page }) => {
     await page.getByRole('link', { name: /^戻る/ }).click();
     await expect(page).toHaveURL(new RegExp(`${to}$`));
   }
+});
+
+test('a parent switches a child to music, and the child reads notes on the staff and the keyboard', async ({ page }) => {
+  const api = page.request;
+  expect((await api.post('/api/auth/parent/login', { data: { password: 'e2e-pass-123' } })).ok()).toBe(true);
+  const child = await (await api.post('/api/parent/children', { data: { name: 'おとは', grade: 3, avatar: 'cat' } })).json();
+  const s = await (await api.get(`/api/parent/children/${child.id}/settings`)).json();
+  s.default.windowStart = '00:00';
+  s.default.windowEnd = '24:00';
+  expect((await api.put(`/api/parent/children/${child.id}/settings`, { data: s })).ok()).toBe(true);
+
+  await page.goto(`/parent/c/${child.id}`);
+  await page.getByRole('link', { name: 'テーマを変える' }).click();
+  await page.getByRole('radio', { name: /両方/ }).click();
+  await expect(page.getByRole('button', { name: /3年生/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /1年生/ })).toBeDisabled();
+  await page.getByRole('radio', { name: /音楽/ }).click();
+  await expect(page.getByText('音楽 75問（15セット）')).toBeVisible();
+  await page.getByRole('button', { name: /鍵盤の場所/ }).click(); // start with the treble staff
+  await page.getByRole('button', { name: '保存' }).click();
+  await expect(page.getByText('今日の問題から変わります')).toBeVisible();
+
+  await page.goto('/login');
+  await page.getByRole('button', { name: /おとは/ }).click();
+  await page.getByRole('button', { name: /シズクン/ }).click();
+  await page.getByRole('button', { name: 'クエストに 行く' }).click();
+
+  const midi = (n: string) => (Number(n.at(-1)) + 1) * 12 + { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[n[0] as 'C']! + (n[1] === '#' ? 1 : n[1] === 'b' ? -1 : 0);
+  const bare = (n: string) => n.replace(/\d$/, '');
+  const seen = new Set<string>();
+  let missed = false;
+  let answered = 0;
+  for (; answered < 60; answered++) {
+    await page.waitForSelector('.kd-music[data-phase="ask"], .kd-music[data-phase="learn"], .kd-celebrate-page');
+    if (await page.locator('.kd-celebrate-page').count()) break;
+    const { question } = await (await api.post('/api/kid/study/next', { data: {} })).json();
+    const { type, data } = question.item as { type: string; data: { notes: string[]; show: string; choices?: string[][] } };
+    seen.add(type);
+    const next = page.waitForResponse('**/api/kid/study/next');
+    if (type === 'music.key' || type === 'music.learn') {
+      const right = page.locator(`.kd-key[data-midi="${midi(data.notes[0])}"]`);
+      if (type === 'music.key' && !missed) {
+        missed = true;
+        await page.locator('.kd-key.is-black').first().click();
+        await expect(page.locator('.kd-music[data-phase="fix"]')).toBeVisible();
+        await expect(right).toHaveClass(/is-target/);
+      }
+      const box = (await right.boundingBox())!;
+      await right.click({ position: { x: box.width / 2, y: box.height - 20 } }); // below the black keys
+    } else {
+      const c = (data.choices ?? 'CDEFGAB'.split('').map((l) => [`${l}4`])).find((x) => bare(x[0]) === bare(data.notes[0]))!;
+      await page.locator(`[data-choice="${c.join('-')}"]`).click();
+    }
+    await expect(page.locator('.kd-music[data-phase="ok"]')).toBeVisible();
+    if (type === 'music.staff') await expect(page.locator('.kd-music-time')).toHaveText(/^⏱ \d+\.\d(秒|びょう)$/);
+    await next;
+  }
+  await expect(page.locator('.kd-celebrate-page')).toBeVisible();
+  expect([...seen].sort()).toEqual(['music.key', 'music.learn', 'music.name', 'music.staff']);
+  expect(missed).toBe(true);
+  // 5 sets of 5 questions (+ the boss for the one mistake)
+  expect(answered).toBe(26);
+  const today = await (await api.get('/api/kid/today')).json();
+  expect(today.progress.target).toBe(5);
+  expect(today.coins).toBeGreaterThan(0);
+
+  // the parent sees the answer times and the note that was missed
+  await page.goto(`/parent/c/${child.id}`);
+  await page.getByRole('link', { name: /回答時間・苦手な音/ }).click();
+  await expect(page.getByRole('heading', { name: '苦手な音' })).toBeVisible();
+  await expect(page.locator('.p-music-table tbody tr')).toHaveCount(5);
+  await expect(page.locator('.p-music-table')).toContainText(/（1回）/);
+  // … and the trend of a single note
+  await page.locator('.p-music-note').first().click();
+  await expect(page.getByRole('heading', { name: '正解率と回答時間の推移' })).toBeVisible();
+  await expect(page.locator('.p-line svg').first()).toBeVisible();
+  await page.getByRole('link', { name: /戻る|音の記録/ }).or(page.getByRole('button', { name: /戻る|音の記録/ })).first().click();
+  await expect(page).toHaveURL(/\/music$/);
 });

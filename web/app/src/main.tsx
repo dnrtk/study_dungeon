@@ -16,6 +16,8 @@ import { ParentLogin, ParentShell, Setup } from './parent/ParentShell';
 import { ChildDashboard, ParentHome } from './parent/Dashboard';
 import { MemoryMap, SkillDetail } from './parent/Memory';
 import { ChildSettingsPage, ChildrenPage, GlobalSettingsPage, ScopePage, TestsPage } from './parent/Config';
+import { ThemePage } from './parent/Theme';
+import { MusicReportPage } from './parent/MusicReport';
 import { ItemsPage, PacksPage } from './parent/Content';
 import { LabPage } from './parent/Lab';
 import { About } from './About';
@@ -57,6 +59,8 @@ createRoot(document.getElementById('root')!).render(
               <Route path="c/:id/map" element={<MemoryMap />} />
               <Route path="c/:id/skill/:skillId" element={<SkillDetail />} />
               <Route path="c/:id/settings" element={<ChildSettingsPage />} />
+              <Route path="c/:id/theme" element={<ThemePage />} />
+              <Route path="c/:id/music" element={<MusicReportPage />} />
               <Route path="c/:id/scope" element={<ScopePage />} />
               <Route path="c/:id/tests" element={<TestsPage />} />
               <Route path="children" element={<ChildrenPage />} />

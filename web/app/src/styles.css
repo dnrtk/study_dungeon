@@ -524,11 +524,13 @@ h3 {
 /* ------------------------------------------------------------------ quest */
 .kd-quest-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
   margin-bottom: 0.4rem;
 }
 .kd-banner {
+  white-space: nowrap;
   font-weight: 700;
   font-size: 1.15rem;
   padding: 0.3rem 1rem;
@@ -557,6 +559,7 @@ h3 {
   color: #1f7a45;
 }
 .kd-quest-progress {
+  white-space: nowrap;
   margin-left: auto;
   font-weight: 700;
   font-size: 1.1rem;
@@ -1952,4 +1955,407 @@ pre {
 }
 .kd-yoji-example {
   color: #555;
+}
+
+/* ------------------------------------------------------------------ music (楽譜と鍵盤) */
+.kd-set-meter {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 0.25rem;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.kd-set-meter i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  border: 2px dashed var(--line);
+  color: #cfc7b2;
+  font-style: normal;
+}
+.kd-set-meter i.is-ok {
+  border: 2px solid var(--main);
+  background: #ffcf5a;
+  color: var(--ink);
+  animation: kd-note-pop 0.35s;
+}
+.kd-set-meter i.is-ng {
+  border: 2px solid #b9b3a3;
+  background: #eee9dc;
+  color: #8a8471;
+}
+@keyframes kd-note-pop {
+  50% {
+    transform: scale(1.35);
+  }
+}
+.kd-music .kd-q-guide {
+  font-size: clamp(1.2rem, 2.8vw, 1.6rem);
+  min-height: 1.5em;
+  text-align: center;
+}
+.kd-music .kd-q-guide.is-ok {
+  color: var(--ok);
+}
+.kd-music-time {
+  margin-left: 0.8rem;
+  font-size: 0.85em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.kd-music[data-phase='fix'] .kd-q-guide {
+  color: #b3401d;
+}
+.kd-music-top {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(170px, 34vh, 270px);
+}
+.kd-music-card {
+  position: relative;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 3px 0 var(--line);
+  padding: 0.3rem 0.8rem;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.kd-staff {
+  display: block;
+  height: clamp(160px, 32vh, 250px);
+  max-width: 100%;
+}
+.kd-music-name,
+.kd-music-big {
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.kd-music-name {
+  padding: 1rem 2.4rem;
+}
+.kd-music-answer {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.4rem;
+  background: #ffcf5a;
+  border-radius: 12px;
+  padding: 0 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.kd-music-side {
+  /* fixed width: the score must not move when the buttons change */
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 0 0 210px;
+}
+.kd-music-lesson {
+  text-align: center;
+  max-width: 22rem;
+}
+.kd-music-lesson p {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 1.1rem;
+}
+.kd-piano {
+  position: relative;
+  width: 100%;
+  height: clamp(150px, 32vh, 260px);
+  border-top: 10px solid #5a3b2e;
+  border-radius: 6px 6px 12px 12px;
+  background: #d9d2c3;
+  user-select: none;
+  touch-action: none;
+}
+.kd-key {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 0.5rem;
+  cursor: pointer;
+  touch-action: none;
+}
+.kd-key.is-white {
+  height: 100%;
+  background: #fffefb;
+  border: 1px solid #a9a294;
+  border-radius: 0 0 10px 10px;
+}
+.kd-key.is-black {
+  height: 60%;
+  z-index: 1;
+  background: #2a2d3e;
+  color: #fff;
+  border: 1px solid #14161f;
+  border-radius: 0 0 7px 7px;
+}
+.kd-key:active {
+  filter: brightness(0.88);
+}
+.kd-key:focus-visible {
+  outline: 3px solid var(--sub);
+  outline-offset: -4px;
+}
+.kd-key[aria-disabled='true'] {
+  cursor: default;
+}
+.kd-key.is-target {
+  background: #ffd34d;
+  color: var(--ink);
+  animation: kd-key-glow 0.9s infinite alternate;
+}
+.kd-key.is-sel {
+  background: #8fb8ff;
+  color: var(--ink);
+}
+.kd-key.is-ok {
+  background: #7fd6a0;
+  color: var(--ink);
+}
+.kd-key.is-ng {
+  background: #f3a58f;
+  color: var(--ink);
+}
+@keyframes kd-key-glow {
+  to {
+    background: #ffeeb0;
+  }
+}
+.kd-key-name {
+  font-weight: 700;
+  font-size: clamp(0.875rem, 2.2vw, 1.5rem);
+  white-space: nowrap;
+}
+.is-black .kd-key-name {
+  font-size: clamp(0.875rem, 1.6vw, 1.1rem);
+}
+.kd-key-middle {
+  font-size: 0.875rem;
+  color: #a04a12;
+  border-top: 3px solid var(--main);
+  white-space: nowrap;
+}
+.kd-music-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
+.kd-music-staves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+.kd-music-choice {
+  flex: 1 1 100px;
+  max-width: 260px;
+  min-height: 76px;
+  border: 3px solid #d9e4fb;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+  touch-action: manipulation;
+}
+.kd-music-choice:active {
+  transform: translateY(3px);
+}
+.kd-music-choice.is-ok {
+  border: 5px solid var(--ok);
+  background: #e6f8ec;
+}
+.kd-music-choice.is-ng {
+  border: 3px dashed var(--ng);
+  opacity: 0.6;
+}
+.kd-music-staves .kd-music-choice {
+  max-width: none;
+  padding: 0.3rem;
+}
+.kd-music-staves .kd-staff {
+  height: clamp(130px, 24vh, 210px);
+  margin: 0 auto;
+}
+/* 鍵盤の下に 4 つを 1 列で（1 画面に入るように） */
+.kd-music-staves.is-row {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: none;
+}
+.kd-music-staves.is-row .kd-staff {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .kd-music-staves.is-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .kd-music-top {
+    flex-wrap: wrap;
+    min-height: 0;
+  }
+  .kd-music-side {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .kd-key-middle {
+    font-size: 0;
+  }
+}
+
+.p-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.6rem;
+  margin: 0.6rem 0;
+}
+.p-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-height: 60px;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.p-pick small {
+  color: var(--p-muted);
+  font-size: 0.875rem;
+}
+.p-pick.is-on {
+  border-color: var(--p-accent);
+  box-shadow: inset 0 0 0 1px var(--p-accent);
+}
+.p-pick.is-partial {
+  border-style: dashed;
+  border-color: var(--p-accent);
+}
+.p-pick:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.p-picks.is-theme .p-pick {
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+}
+.p-pick-icon {
+  font-size: 2rem;
+}
+.p-staff {
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.3rem;
+}
+.p-staff .kd-staff {
+  height: 150px;
+}
+
+/* ---------- 音の記録 (保護者) ---------- */
+.p-music-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.p-line {
+  position: relative;
+  margin: 0;
+}
+.p-line h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+}
+.p-line svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+}
+.p-line-grid {
+  stroke: var(--p-line);
+}
+.p-line-path {
+  fill: none;
+  stroke: var(--p-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.p-line-dot {
+  fill: var(--p-accent);
+  stroke: var(--p-card);
+  stroke-width: 2;
+}
+.p-line-cross {
+  stroke: var(--p-muted);
+}
+.p-line text {
+  font-size: 12px;
+  fill: var(--p-muted);
+}
+.p-line text.p-line-end {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--p-ink);
+}
+.p-line-tip {
+  position: absolute;
+  top: 1.6rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: var(--p-card);
+  color: var(--p-ink);
+  border: 1px solid var(--p-line);
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.p-music-note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.p-music-note .kd-staff {
+  width: 84px;
+  height: auto;
+  flex: none;
+  background: #fff;
+  border-radius: 6px;
+}
+.p-music-table td {
+  vertical-align: middle;
+}
+.p-level {
+  white-space: nowrap;
+  font-weight: 700;
 }

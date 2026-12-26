@@ -2,10 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { InputStroke } from '@kd/judge';
-import { StrokeAnimator } from '@kd/item-types';
+import { parseMusicSkill, Staff, StrokeAnimator } from '@kd/item-types';
 import { get, post } from '../api';
 import { useTemplates } from '../lib/templates';
 import { MISTAKE_LABEL } from './Dashboard';
+import { NoteTrend } from './MusicReport';
+import { skillPrefix } from './Theme';
 
 interface Tile {
   skillId: string;
@@ -32,7 +34,10 @@ export function MemoryMap() {
   const [filter, setFilter] = useState<Tile['category'] | 'all'>('all');
   const [course, setCourse] = useState<string | null>(null);
   if (!q.data) return <p>読み込み中…</p>;
-  const cur = course ?? q.data.courses.at(-1)?.id;
+  // 初期表示は、いちばん多く学習しているコース（まだなければ最後の学年）
+  const studied = (c: string) => q.data.tiles.filter((t) => t.courseId === c && t.status !== 'new').length;
+  const most = [...q.data.courses].sort((a, b) => studied(b.id) - studied(a.id))[0];
+  const cur = course ?? (most && studied(most.id) > 0 ? most.id : q.data.courses.at(-1)?.id);
   const tiles = q.data.tiles.filter((t) => t.courseId === cur);
   const counts = tiles.reduce<Record<string, number>>((m, t) => ((m[t.category] = (m[t.category] ?? 0) + 1), m), {});
   return (
@@ -104,10 +109,11 @@ interface AttemptRow {
   rewrote: number;
   dontKnow: number;
   firstStrokeMs: number;
+  durationMs: number;
   createdAt: string;
 }
 
-const MODE: Record<string, string> = { review: '復習', nigate: 'ニガテ', wake: '掘り起こし', new: 'まなぶ', retry: '再出題', boss: 'ボス戦', test: 'テスト対策', extra: '追加', preview: '先取り' };
+const MODE: Record<string, string> = { review: '復習', nigate: 'ニガテ', wake: '掘り起こし', new: 'まなぶ', retry: '再出題', boss: 'ボス戦', test: 'テスト対策', extra: '追加', preview: '先取り', drill: 'ドリル' };
 
 /** Replays handwriting with its real timing. */
 export function Replay({ strokes, boxSize, size = 200 }: { strokes: InputStroke[]; boxSize: number; size?: number }) {
@@ -193,7 +199,8 @@ export function SkillDetail() {
       }>(`/parent/children/${id}/skills/${encodeURIComponent(sid)}`),
   });
   const [open, setOpen] = useState<number | null>(null);
-  const tpl = useTemplates(q.data ? [q.data.char.char] : []);
+  const music = parseMusicSkill(sid);
+  const tpl = useTemplates(q.data && !music ? [q.data.char.char] : []);
   const rows = useMemo(() => [...(q.data?.attempts ?? [])].reverse(), [q.data]);
   if (!q.data) return <p>読み込み中…</p>;
   const s = q.data.state;
@@ -201,15 +208,24 @@ export function SkillDetail() {
     await post(`/parent/attempts/${attemptId}/override`, { correct, pos });
     await qc.invalidateQueries({ queryKey: ['p-skill'] });
     await qc.invalidateQueries({ queryKey: ['p-map'] });
+    await qc.invalidateQueries({ queryKey: ['p-music'] });
   };
   return (
     <div className="p-stack">
       <section className="p-card">
         <div className="p-card-head">
-          <h1 className="p-kanji-title">{q.data.char.char}</h1>
+          <h1 className={music ? undefined : 'p-kanji-title'}>
+            {skillPrefix(sid)}
+            {q.data.char.char}
+          </h1>
         </div>
         <div className="p-detail-grid">
-          {tpl && <StrokeAnimator template={tpl[q.data.char.char]} size={160} />}
+          {music?.clef && (
+            <div className="p-staff">
+              <Staff clef={music.clef} notes={music.notes} label={q.data.char.char} />
+            </div>
+          )}
+          {!music && tpl && <StrokeAnimator template={tpl[q.data.char.char]} size={160} />}
           {s ? (
             <dl className="p-stats">
               <div>
@@ -249,6 +265,7 @@ export function SkillDetail() {
           )}
         </div>
       </section>
+      {music && id && <NoteTrend childId={id} skillId={sid} />}
       <section className="p-card">
         <h2>回答履歴</h2>
         <p className="p-muted">自動判定がおかしいときは「正解にする / 不正解にする」で上書きできます。復習スケジュールも計算し直されます。</p>
@@ -259,6 +276,7 @@ export function SkillDetail() {
                 <th>日付</th>
                 <th>種類</th>
                 <th>判定</th>
+                <th>回答時間</th>
                 <th>きれいさ</th>
                 <th>指摘</th>
                 <th>操作</th>
@@ -279,12 +297,15 @@ export function SkillDetail() {
                       {eff ? '⭕' : '❌'}
                       {r.override >= 0 && <small>（上書き）</small>}
                     </td>
+                    <td>{(r.durationMs / 1000).toFixed(1)}秒</td>
                     <td>{eff ? '★'.repeat(r.stars) : '—'}</td>
                     <td className="p-small">{(JSON.parse(r.issues) as string[]).join(', ') || '—'}</td>
                     <td className="p-actions">
-                      <button type="button" className="p-btn" onClick={() => setOpen(open === r.attemptId ? null : r.attemptId)}>
-                        再生
-                      </button>
+                      {!music && (
+                        <button type="button" className="p-btn" onClick={() => setOpen(open === r.attemptId ? null : r.attemptId)}>
+                          再生
+                        </button>
+                      )}
                       <button type="button" className="p-btn" onClick={() => override(r.attemptId, !eff, r.pos)}>
                         {eff ? '不正解にする' : '正解にする'}
                       </button>

@@ -38,6 +38,9 @@ interface ChildSettings {
   maxReviewsPerDay: number;
   useUnreviewedItems: boolean;
   sound: boolean;
+  theme: 'kanji' | 'music' | 'both';
+  musicShare: number;
+  musicNewPerDay: number;
 }
 
 const DAYS: [string, string][] = [

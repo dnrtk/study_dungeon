@@ -14,7 +14,7 @@ export function About() {
       <main className="p-main">
         <section className="p-card">
           <h1>このアプリについて</h1>
-          <p>かんじダンジョンは、家庭内で使う漢字の書き取り練習アプリです。外部へのデータ送信・広告・課金はありません。</p>
+          <p>かんじダンジョンは、家庭内で使う、漢字の書き取りとピアノの楽譜の練習アプリです。外部へのデータ送信・広告・課金はありません。</p>
           <h2>使わせていただいているデータ・素材</h2>
           <ul className="p-credits">
             <li>
@@ -26,6 +26,9 @@ export function About() {
             </li>
             <li>
               <strong>BIZ UDPゴシック</strong>（フォント） © The BIZ UDGothic Project Authors — SIL Open Font License 1.1
+            </li>
+            <li>
+              <strong>Bravura</strong>（音楽記号の形） © Steinberg Media Technologies GmbH — SIL Open Font License 1.1
             </li>
             <li>
               <strong>go-fsrs</strong>（復習スケジューラ FSRS） — MIT License

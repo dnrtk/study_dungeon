@@ -3,6 +3,7 @@ import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { get, post, put, type UsageStatus } from '../api';
 import { useChildren } from './ParentShell';
 import { avatarEmoji } from '../kid/KidShell';
+import { skillPrefix, THEME_LABEL, type ThemeId } from './Theme';
 
 export interface DashboardData {
   child: { id: number; name: string; avatar: string; grade: number };
@@ -30,6 +31,7 @@ export interface DashboardData {
   nigate: { skillId: string; char: string; againCount: number; mistakes: Record<string, number> }[];
   dueToday: number;
   scopeDefault: boolean;
+  theme: ThemeId;
   unreviewed: number;
   limitOffStudyDefault: boolean;
   limitOffFunDefault: boolean;
@@ -229,6 +231,20 @@ export function ChildDashboard() {
         </div>
       </section>
 
+      <section className="p-card">
+        <div className="p-card-head">
+          <h2>出題テーマ：{THEME_LABEL[d.theme]}</h2>
+          <Link to={`/parent/c/${id}/theme`} className="p-btn is-primary">
+            テーマを変える
+          </Link>
+        </div>
+        {d.theme !== 'kanji' && (
+          <p>
+            <Link to={`/parent/c/${id}/music`}>音の記録（回答時間・苦手な音）→</Link>
+          </p>
+        )}
+      </section>
+
       {(d.scopeDefault || d.unreviewed > 0) && (
         <section className="p-card note">
           <h2>お知らせ</h2>
@@ -254,7 +270,7 @@ export function ChildDashboard() {
 
       <section className="p-card">
         <div className="p-card-head">
-          <h2>漢字の記憶</h2>
+          <h2>記憶の状態</h2>
           <Link to={`/parent/c/${id}/map`}>記憶マップ →</Link>
         </div>
         <dl className="p-stats">
@@ -275,7 +291,7 @@ export function ChildDashboard() {
             <dd>{d.dueToday}</dd>
           </div>
         </dl>
-        <h3>ニガテの字</h3>
+        <h3>ニガテの字・音</h3>
         {d.nigate.length === 0 ? (
           <p className="p-muted">ありません</p>
         ) : (
@@ -283,7 +299,7 @@ export function ChildDashboard() {
             <table className="p-table">
               <thead>
                 <tr>
-                  <th>字</th>
+                  <th>字・音</th>
                   <th>忘れた回数</th>
                   <th>よくある間違い</th>
                 </tr>
@@ -293,6 +309,7 @@ export function ChildDashboard() {
                   <tr key={n.skillId}>
                     <td>
                       <Link to={`/parent/c/${id}/skill/${encodeURIComponent(n.skillId)}`} className="p-kanji">
+                        {skillPrefix(n.skillId)}
                         {n.char}
                       </Link>
                     </td>
@@ -314,6 +331,12 @@ export function ChildDashboard() {
       <section className="p-card">
         <h2>設定とツール</h2>
         <div className="p-links">
+          <Link to={`/parent/c/${id}/theme`} className="p-btn">
+            出題テーマ（漢字・音楽）
+          </Link>
+          <Link to={`/parent/c/${id}/music`} className="p-btn">
+            音の記録
+          </Link>
           <Link to={`/parent/c/${id}/settings`} className="p-btn">
             時間制限・判定の設定
           </Link>
