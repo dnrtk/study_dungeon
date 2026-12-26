@@ -1,5 +1,6 @@
 import type { ReactNode, FC } from 'react';
 import type { InputStroke, Issue, JudgeConfig, KanjiTemplate, Strictness, TraceResult } from '@kd/judge';
+import type { Clef, Note } from './music/theory.ts';
 
 /** One answer character as served by the API. */
 export interface CharInfo {
@@ -55,6 +56,30 @@ export interface Prefs {
   strictness: Strictness;
 }
 
+/** Words of the music formats (楽譜と鍵盤). */
+export interface MusicText {
+  note: (n: Note) => string;
+  tapKey: (n: number) => string;
+  findKey: (name: string) => string;
+  whatName: (n: number) => string;
+  whichStaff: (name: string) => string;
+  staffOfKey: (n: number) => string;
+  more: (n: number) => string;
+  fixKey: (n: number) => string;
+  fixChoice: string;
+  octave: string;
+  learnTap: (n: number) => string;
+  learned: (name: string) => string;
+  tip: (clef: Clef | undefined, notes: string[]) => string;
+  /** 答えるまでの時間（秒） */
+  seconds: (sec: number) => string;
+  listen: string;
+  middleC: string;
+  keyboard: string;
+  staffLabel: string;
+  choices: string;
+}
+
 /** Child-facing words come from the app (web/app/src/text/kid.ts). */
 export interface KidText {
   check: string;
@@ -90,6 +115,7 @@ export interface KidText {
   issue: (i: Issue, char: string) => string;
   praise: (stars: number) => string;
   strokeCount: (n: number) => string;
+  music: MusicText;
 }
 
 export interface ItemPluginProps {
@@ -109,6 +135,8 @@ export interface ItemPluginProps {
   partner?: ReactNode;
   /** Plays sounds (optional). */
   sound?: (name: 'ok' | 'ng' | 'stroke' | 'tap') => void;
+  /** Plays piano notes by MIDI number (optional). */
+  playNotes?: (midis: number[]) => void;
 }
 
 /** A question format plugin: shows the question, takes the answer, grades it. */

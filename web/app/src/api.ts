@@ -140,11 +140,18 @@ export interface Question extends QuestionLike {
   chars: (QuestionLike['chars'][number] & { cardRank: string; rusty: boolean; fled: boolean })[];
 }
 
+/** 音楽の問題は 5 問で 1 セット（漢字 1 問ぶん）。marks はこのセットで答えた分の正誤。 */
+export interface SetView {
+  size: number;
+  marks: boolean[];
+}
+
 export interface NextResult {
   kind: 'question' | 'boss' | 'celebrate' | 'done';
   question?: Question;
   progress: Progress;
   boss?: BossView;
+  set?: SetView;
   events?: GameEvent[];
   perfect?: boolean;
 }
@@ -156,6 +163,7 @@ export interface AttemptResult {
   events: GameEvent[];
   progress: Progress;
   boss?: BossView;
+  set?: SetView;
   bossHit: boolean;
   critical: boolean;
 }

@@ -65,6 +65,18 @@ function hiss(start: number, dur: number, gain: number, filter: BiquadFilterType
   src.stop(t0 + dur + 0.02);
 }
 
+/** Short piano-like notes (MIDI numbers) for the music questions. Several notes = a chord. */
+export function playNotes(midis: number[], enabled = true) {
+  if (!enabled || !soundEnabled() || !audioCtx()) return;
+  const gain = 0.2 / Math.sqrt(midis.length);
+  for (const m of midis) {
+    const f = 440 * 2 ** ((m - 69) / 12);
+    tone(f, 0, 1.3, 'triangle', gain);
+    tone(f * 2, 0, 0.6, 'sine', gain * 0.35);
+    tone(f * 3, 0, 0.25, 'sine', gain * 0.15);
+  }
+}
+
 export type SoundName =
   | 'ok'
   | 'ng'

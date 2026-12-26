@@ -146,14 +146,25 @@ type contentCache struct {
 // isQuestionType: item types that are asked in reviews (書き取り and the 四字熟語 modes).
 func isQuestionType(t string) bool {
 	switch t {
-	case "kanji.write", "yoji.write", "yoji.fill", "yoji.meaning":
+	case "kanji.write", "yoji.write", "yoji.fill", "yoji.meaning",
+		"music.key", "music.name", "music.staff":
 		return true
 	}
 	return false
 }
 
 // isLearnType: item types of the first lesson of a skill.
-func isLearnType(t string) bool { return t == "kanji.learn" || t == "yoji.learn" }
+func isLearnType(t string) bool {
+	return t == "kanji.learn" || t == "yoji.learn" || t == "music.learn"
+}
+
+// subjectMusic: skills of this subject are asked in sets (see scheduler.SetState).
+const subjectMusic = "music"
+
+func (c *contentCache) isMusic(skillID string) bool {
+	si := c.byID[skillID]
+	return si != nil && c.courses[si.CourseID].SubjectID == subjectMusic
+}
 
 // InvalidateContent drops the cache after imports or edits.
 func (a *App) InvalidateContent() {

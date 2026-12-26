@@ -4,11 +4,19 @@ package settings
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 )
 
 const SchemaVersion = 1
+
+// Study themes (出題テーマ).
+const (
+	ThemeKanji = "kanji"
+	ThemeMusic = "music"
+	ThemeBoth  = "both"
+)
 
 // DayLimits are the time-limit settings for one weekday.
 type DayLimits struct {
@@ -51,6 +59,25 @@ type Child struct {
 	MaxReviewsPerDay   int     `json:"maxReviewsPerDay"`
 	UseUnreviewedItems bool    `json:"useUnreviewedItems"`
 	Sound              bool    `json:"sound"`
+
+	// What the daily quest asks: kanji | music | both.
+	Theme string `json:"theme"`
+	// Share of the quota used for music when the theme is "both".
+	MusicShare float64 `json:"musicShare"`
+	// New notes/chords per day (music questions are asked in sets).
+	MusicNewPerDay int `json:"musicNewPerDay"`
+}
+
+// MusicSets splits a quota: how many of its slots are music sets.
+func (c Child) MusicSets(quota int) int {
+	switch c.Theme {
+	case ThemeMusic:
+		return quota
+	case ThemeBoth:
+		n := int(math.Round(float64(quota) * c.MusicShare))
+		return max(min(n, quota-1), min(1, quota-1))
+	}
+	return 0
 }
 
 // Defaults returns the initial values from the requirements (2.3, 4.x).
@@ -86,6 +113,9 @@ func Defaults() Child {
 		MaxReviewsPerDay:     30,
 		UseUnreviewedItems:   true,
 		Sound:                true,
+		Theme:                ThemeKanji,
+		MusicShare:           0.5,
+		MusicNewPerDay:       5,
 	}
 }
 
@@ -141,6 +171,17 @@ func (c Child) Validate() error {
 	case "easy", "normal", "strict":
 	default:
 		return fmt.Errorf("strictness must be easy|normal|strict")
+	}
+	switch c.Theme {
+	case ThemeKanji, ThemeMusic, ThemeBoth:
+	default:
+		return fmt.Errorf("theme must be kanji|music|both")
+	}
+	if c.MusicShare < 0 || c.MusicShare > 1 {
+		return fmt.Errorf("musicShare must be 0..1")
+	}
+	if c.MusicNewPerDay < 0 || c.MusicNewPerDay > 20 {
+		return fmt.Errorf("musicNewPerDay must be 0..20")
 	}
 	if c.TargetRetention < 0.7 || c.TargetRetention > 0.97 {
 		return fmt.Errorf("targetRetention must be 0.70..0.97")

@@ -20,9 +20,6 @@ export interface YojiData {
 
 const dataOf = (p: ItemPluginProps): YojiData => ({ reading: '', ...(p.question.item.data as Partial<YojiData> | undefined) });
 
-/** The types that need no KanjiVG templates (no handwriting). */
-export const noTemplateTypes = ['yoji.meaning', 'yoji.learn'];
-
 function hash(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);

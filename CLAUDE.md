@@ -17,12 +17,13 @@
 | `server/` | Go API・スケジューラ（FSRS）・時間計測・報酬 | `cd server && go test ./...` |
 | `server/internal/store/queries/*.sql` | sqlc のクエリ | `docker run --rm -v "$PWD/server:/src" -w /src sqlc/sqlc generate` |
 | `web/packages/judge` | 手書き判定（純粋関数） | `pnpm --filter @kd/judge test` |
-| `web/packages/item-types` | 出題形式プラグイン（kanji.write / kanji.learn） | |
+| `web/packages/item-types` | 出題形式プラグイン（kanji.* / yoji.* / music.*） | |
 | `web/packages/monster-art` | パーツ合成のモンスター SVG | `pnpm --filter @kd/monster-art test` |
 | `web/packages/battle` | シード固定のバトルエンジン | `pnpm --filter @kd/battle test` |
 | `web/app` | React アプリ（/kid と /parent） | `pnpm build` / `pnpm --filter @kd/app e2e` |
 | `tools/kanjivg-import` | KanjiVG → `content/kanjivg/*.json` | `pnpm kanjivg-import`（入力は `tools/.cache`） |
 | `tools/pack-build` | `sentences.txt` → `pack.yaml`（初回生成用） | `node tools/pack-build/src/main.ts` |
+| `tools/pack-build/src/music.ts` | 音楽パック `content/packs/music/pack.yaml` の生成（直接編集せず、これを直して再生成） | `node tools/pack-build/src/music.ts` |
 | `tools/pack-lint` | パックの検証 | `pnpm pack-lint` |
 | `tools/rejudge` | 保存済み回答の一括再判定 | `pnpm rejudge -- --db data/kanji-dungeon.sqlite` |
 

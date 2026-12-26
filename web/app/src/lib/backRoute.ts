@@ -11,6 +11,8 @@ export function parentBack(pathname: string): BackTarget {
   if (child) {
     const [, id, page] = child;
     if (!page) return { to: '/parent', name: 'ダッシュボード' };
+    // 音楽の音は「音の記録」から開く
+    if (page === 'skill' && /\/skill\/music(:|%3A)/i.test(path)) return { to: `/parent/c/${id}/music`, name: '音の記録' };
     if (page === 'skill') return { to: `/parent/c/${id}/map`, name: '記憶マップ' };
     return { to: `/parent/c/${id}`, name: '子どものページ' };
   }

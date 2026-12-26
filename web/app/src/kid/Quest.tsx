@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { defaultConfig } from '@kd/judge';
 import { noTemplateTypes, pluginFor, type ItemResult } from '@kd/item-types';
-import { ApiError, attemptBody, post, type AttemptResult, type BossView, type GameEvent, type NextResult } from '../api';
+import { ApiError, attemptBody, post, type AttemptResult, type BossView, type GameEvent, type NextResult, type SetView } from '../api';
 import { useKid } from './KidShell';
 import { Partner } from './Home';
 import { makeKidTexts } from '../text/kid';
@@ -10,6 +10,7 @@ import { useKidText } from '../text/KidTextContext';
 import { useTemplates } from '../lib/templates';
 import { BossArt, EggArt } from '../components/Art';
 import { useToast } from '../components/Toast';
+import { playNotes } from '../lib/sound';
 
 export function useBoxSize(): number {
   const calc = () => Math.round(Math.max(240, Math.min(window.innerWidth * 0.56, window.innerHeight - 250, 460)));
@@ -22,8 +23,23 @@ export function useBoxSize(): number {
   return s;
 }
 
-type LineKind = 'idle' | 'correct' | 'wrong';
+type LineKind = 'idle' | 'idleMusic' | 'correct' | 'wrong';
 const pickLine = (kind: LineKind) => ({ kind, n: Math.floor(Math.random() * 100) });
+
+/** 音楽の 1 セット（5 問）の進みぐあい。ぜんぶ ならぶと コインが もらえる。 */
+function SetMeter({ set }: { set: SetView }) {
+  const { ui } = useKidText();
+  return (
+    <span className="kd-set-meter" role="img" aria-label={ui.setMeter(set.marks.length, set.size)} title={ui.setGoal(set.size)}>
+      {Array.from({ length: set.size }, (_, i) => (
+        <i key={i} className={i >= set.marks.length ? '' : set.marks[i] ? 'is-ok' : 'is-ng'}>
+          ♪
+        </i>
+      ))}
+      <span aria-hidden="true">→ 🪙</span>
+    </span>
+  );
+}
 
 function Celebrate({ events, perfect, onMore, onHome, funMin }: { events: GameEvent[]; perfect?: boolean; onMore: () => void; onHome: () => void; funMin: number }) {
   const { ui, eventText } = useKidText();
@@ -71,6 +87,9 @@ export function Quest() {
   const [mood, setMood] = useState<'happy' | 'cheer' | 'idle'>('idle');
   const [boss, setBoss] = useState<BossView | null>(null);
   const [hit, setHit] = useState<string | null>(null);
+  const [set, setSet] = useState<SetView | null>(null);
+  // 送信に失敗して同じ問題がもう一度出ても、画面を最初からやり直せるようにする
+  const [serial, setSerial] = useState(0);
 
   useEffect(() => setMode('study'), [setMode]);
   // 書いている途中で「もどる」を押しても、休憩の声かけが止まったままにならないようにする
@@ -78,10 +97,12 @@ export function Quest() {
 
   const loadNext = useCallback(async () => {
     setMood('idle');
-    setLine(pickLine('idle'));
     try {
       const r = await post<NextResult>('/kid/study/next');
       setStep(r);
+      setSet(r.set ?? null);
+      setSerial((n) => n + 1);
+      setLine(pickLine(r.question?.item.type.startsWith('music.') ? 'idleMusic' : 'idle'));
       if (r.boss) setBoss(r.boss);
       if (r.kind === 'celebrate') {
         sound('fanfare');
@@ -104,7 +125,7 @@ export function Quest() {
   const q = step?.question;
   // 出題中の答えの字は、画面の文言では かな にする（答えが見えてしまわないように）
   const hideKey = q ? q.chars.map((c) => c.char).join('') : '';
-  const { ui, kidText, partnerLines, reasonText, slotBanner, eventText } = useMemo(
+  const { ui, kidText, partnerLines, reasonText, slotBanner, musicBanner, eventText } = useMemo(
     () => makeKidTexts({ grade: today.child.grade, hide: hideKey ? new Set(hideKey) : undefined }),
     [today.child.grade, hideKey],
   );
@@ -121,6 +142,13 @@ export function Quest() {
       setMood(res.correct ? 'happy' : 'cheer');
       setLine(pickLine(res.correct ? 'correct' : 'wrong'));
       if (res.boss) setBoss(res.boss);
+      if (res.set) {
+        setSet(res.set);
+        if (res.set.marks.length >= res.set.size) {
+          sound('egg');
+          if (res.set.marks.every(Boolean)) toast(ui.setAll, 'good');
+        }
+      }
       if (res.bossHit) {
         setHit(res.critical ? ui.bossCritical : ui.bossHit);
         sound('hit');
@@ -175,11 +203,13 @@ export function Quest() {
   }
   const plugin = pluginFor(q.item.type);
   const isBoss = step.kind === 'boss';
+  const isMusic = q.item.type.startsWith('music.');
   const target = q.chars.find((c) => c.skillId === q.skillId);
   return (
     <div className={`kd-quest slot-${q.slot}`}>
       <div className="kd-quest-top">
-        <span className={`kd-banner slot-${q.slot}`}>{slotBanner[q.slot] ?? ''}</span>
+        <span className={`kd-banner slot-${q.slot}`}>{(isMusic ? (musicBanner[q.slot] ?? musicBanner.review) : slotBanner[q.slot]) ?? ''}</span>
+        {set && <SetMeter set={set} />}
         {target?.rusty && q.slot === 'wake' && <span className="kd-rust-tag">{ui.rustyCard}</span>}
         {!step.progress.achieved && (
           <span className="kd-quest-progress" aria-label="すすみぐあい">
@@ -201,7 +231,7 @@ export function Quest() {
       )}
       {plugin && templates ? (
         <plugin.Component
-          key={q.token}
+          key={`${q.token}-${serial}`}
           question={q}
           templates={templates}
           prefs={today.prefs}
@@ -213,6 +243,7 @@ export function Quest() {
           onBusy={setBusy}
           partner={<Partner m={today.partner} line={lineText} mood={mood} />}
           sound={sound}
+          playNotes={(m) => playNotes(m, today.prefs.sound)}
         />
       ) : (
         <div className="kd-loading">{ui.loading}</div>

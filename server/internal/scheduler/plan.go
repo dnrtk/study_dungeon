@@ -35,8 +35,10 @@ type Candidate struct {
 
 // Entry is one quota slot.
 type Entry struct {
-	SkillID string `json:"skillId"`
-	Kind    string `json:"kind"`
+	SkillID string   `json:"skillId"`
+	Kind    string   `json:"kind"`
+	Skills  []string `json:"skills,omitempty"` // sets: new skills to introduce
+	Size    int      `json:"size,omitempty"`   // > 0: a set of this many questions
 }
 
 // Pending is a same-day retry waiting for its turn.
@@ -45,6 +47,7 @@ type Pending struct {
 	ItemID  string `json:"itemId"`
 	Kind    string `json:"kind"`
 	After   int    `json:"after"`
+	Set     bool   `json:"set,omitempty"` // only asked inside a set
 }
 
 // Serving is the question currently shown (so reloads resume the same question).
@@ -53,7 +56,7 @@ type Serving struct {
 	SkillID  string `json:"skillId"`
 	ItemID   string `json:"itemId"`
 	Kind     string `json:"kind"`
-	Source   string `json:"source"` // plan | pending | boss | extra
+	Source   string `json:"source"` // plan | pending | boss | extra | set
 	Practice bool   `json:"practice"`
 }
 
@@ -85,6 +88,13 @@ type Plan struct {
 	NewServed     int            `json:"newServed"`
 	ReviewsServed int            `json:"reviewsServed"`
 	Served        []string       `json:"served"`
+	Set           *SetState      `json:"set,omitempty"`
+	SetNewLimit   int            `json:"setNewLimit,omitempty"`
+	SetNewServed  int            `json:"setNewServed,omitempty"`
+	SetCounts     map[string]int `json:"setCounts,omitempty"`
+	SetRecent     []string       `json:"setRecent,omitempty"`
+	ExtraSets     int            `json:"extraSets,omitempty"`
+	LastExtraSet  bool           `json:"lastExtraSet,omitempty"`
 }
 
 // PlanInput are the knobs for building a day's plan.
@@ -322,9 +332,12 @@ type Step struct {
 // NextFromPlan decides the next question within the quota phase.
 // It returns ok=false when the quota phase (including the boss) is over.
 func (p *Plan) NextFromPlan() (Step, bool) {
+	if p.Set != nil {
+		return p.nextInSet(), true
+	}
 	// 1. a retry whose turn has come
 	for i, pd := range p.Pending {
-		if pd.After <= p.Answered {
+		if !pd.Set && pd.After <= p.Answered {
 			p.Pending = append(p.Pending[:i], p.Pending[i+1:]...)
 			return Step{Kind: "question", SkillID: pd.SkillID, ItemID: pd.ItemID, Slot: pd.Kind, Source: "pending"}, true
 		}
@@ -333,12 +346,18 @@ func (p *Plan) NextFromPlan() (Step, bool) {
 	if p.Pos < len(p.Entries) {
 		e := p.Entries[p.Pos]
 		p.Pos++
+		if e.Size > 0 {
+			p.Set = &SetState{Size: e.Size, New: e.Skills, Quota: true}
+			return p.nextInSet(), true
+		}
 		return Step{Kind: "question", SkillID: e.SkillID, Slot: e.Kind, Source: "plan"}, true
 	}
-	// 3. retries left over
-	if len(p.Pending) > 0 {
-		pd := p.Pending[0]
-		p.Pending = p.Pending[1:]
+	// 3. retries left over (those of sets wait for the boss or an extra set)
+	for i, pd := range p.Pending {
+		if pd.Set {
+			continue
+		}
+		p.Pending = append(p.Pending[:i], p.Pending[i+1:]...)
 		return Step{Kind: "question", SkillID: pd.SkillID, ItemID: pd.ItemID, Slot: pd.Kind, Source: "pending"}, true
 	}
 	if p.Achieved {
@@ -385,6 +404,10 @@ func (p *Plan) Record(s Serving, correct bool) (bossHit bool) {
 		}
 		return bossHit
 	}
+	inSet := s.Source == SourceSet
+	if inSet {
+		p.recordSet(s, correct)
+	}
 	if !correct {
 		if !contains(p.Wrong, s.SkillID) && !p.Achieved {
 			p.Wrong = append(p.Wrong, s.SkillID)
@@ -392,12 +415,12 @@ func (p *Plan) Record(s Serving, correct bool) (bossHit bool) {
 		p.Tries[s.SkillID]++
 		if p.Tries[s.SkillID] <= MaxRetriesPerDay {
 			kind := KindRetry
-			p.Pending = append(p.Pending, Pending{SkillID: s.SkillID, ItemID: s.ItemID, Kind: kind, After: p.Answered + RetryGap})
+			p.Pending = append(p.Pending, Pending{SkillID: s.SkillID, ItemID: s.ItemID, Kind: kind, After: p.Answered + RetryGap, Set: inSet})
 		}
 	}
 	if s.Kind == KindNew && correct {
 		// reinforce a freshly learned skill later today with a writing question (practice only)
-		p.Pending = append(p.Pending, Pending{SkillID: s.SkillID, Kind: KindRetry, After: p.Answered + RetryGap})
+		p.Pending = append(p.Pending, Pending{SkillID: s.SkillID, Kind: KindRetry, After: p.Answered + RetryGap, Set: inSet})
 	}
 	if !contains(p.Served, s.SkillID) {
 		p.Served = append(p.Served, s.SkillID)

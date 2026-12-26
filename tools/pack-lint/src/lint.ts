@@ -1,4 +1,5 @@
 // Validation rules for content packs (6.3).
+import { keyboardRange, midiOf, parseMusicSkill, sameNames, staffPosition, type MusicData } from '../../../web/packages/item-types/src/music/theory.ts';
 
 export interface KanjiMeta {
   char: string;
@@ -46,7 +47,7 @@ export interface Finding {
 
 export const MAX_SENTENCE_CHARS = 20;
 export const MIN_ITEMS_PER_SKILL = 3;
-export const ITEM_TYPES = ['kanji.write', 'kanji.learn', 'kanji.read', 'yoji.learn', 'yoji.write', 'yoji.fill', 'yoji.meaning'];
+export const ITEM_TYPES = ['kanji.write', 'kanji.learn', 'kanji.read', 'yoji.learn', 'yoji.write', 'yoji.fill', 'yoji.meaning', 'music.learn', 'music.key', 'music.name', 'music.staff'];
 export const MAX_MEANING_CHARS = 45;
 export const MIN_DISTRACTORS = 2;
 export const MONSTER_TYPES = ['moku', 'hi', 'do', 'kin', 'sui'];
@@ -223,8 +224,82 @@ export function lintYoji(pack: Pack, kanji: Map<string, KanjiMeta>): Finding[] {
   return f;
 }
 
+/** 五線から大きくはみ出さない範囲（下の線 = 0、上の線 = 8）。 */
+const STAFF_RANGE = [-3, 11];
+
+/** 音楽パック: スキル ID から記号と音が決まり、問題のデータと一致していること。 */
+export function lintMusic(pack: Pack): Finding[] {
+  const f: Finding[] = [];
+  const err = (where: string, message: string) => f.push({ level: 'error', where, message });
+  if (!pack.pack || !pack.version || !pack.course?.id) err(pack.pack ?? '?', 'pack/version/course are required');
+  const ids = new Set<string>();
+  for (const s of pack.skills ?? []) {
+    if (ids.has(s.id)) err(s.id, 'duplicate skill id');
+    ids.add(s.id);
+    if (!s.char) err(s.id, 'char（表示名）がない');
+    const p = parseMusicSkill(s.id);
+    if (!p) err(s.id, 'skill id must be music:<k|t|b>:<notes>');
+    else if (p.notes.length > 3) err(s.id, '音は 3 つまで');
+  }
+  const inUnit = new Set<string>();
+  for (const u of pack.units ?? []) {
+    for (const s of u.skills) {
+      if (!ids.has(s)) err(u.id, `unknown skill ${s}`);
+      if (inUnit.has(s)) err(u.id, `skill ${s} is in two units`);
+      inUnit.add(s);
+    }
+  }
+  for (const s of ids) if (!inUnit.has(s)) err(s, 'skill is not in any unit');
+  const itemIds = new Set<string>();
+  const kinds = new Map<string, Set<string>>();
+  for (const it of pack.items ?? []) {
+    const where = it.id;
+    if (itemIds.has(it.id)) err(where, 'duplicate item id');
+    itemIds.add(it.id);
+    if (!it.type.startsWith('music.') || !ITEM_TYPES.includes(it.type)) err(where, `unknown type ${it.type}`);
+    const skill = it.skills?.length === 1 && ids.has(it.skills[0]) ? parseMusicSkill(it.skills[0]) : null;
+    if (!skill) {
+      err(where, 'item needs exactly one known skill');
+      continue;
+    }
+    kinds.set(it.skills[0], (kinds.get(it.skills[0]) ?? new Set()).add(it.type));
+    const d = it.data as unknown as MusicData;
+    try {
+      if (d.clef !== skill.clef || !(skill.clef ? d.notes.join() === skill.notes.join() : sameNames(d.notes, skill.notes))) err(where, 'data の記号・音がスキルと違う');
+      if (d.show === 'staff' && !d.clef) err(where, '楽譜を見せる問題には clef が必要');
+      const [lo, hi] = keyboardRange(d.clef);
+      for (const m of d.notes.map(midiOf)) if (m < lo || m > hi) err(where, '鍵盤の範囲の外の音');
+      if (it.type === 'music.staff' && (!d.clef || !d.choices)) err(where, 'music.staff には clef と choices が必要');
+      if (d.choices) {
+        if (d.choices.length < 3) err(where, '選択肢が少ない');
+        if (d.choices.filter((c) => sameNames(c, d.notes)).length !== 1) err(where, '正解の選択肢が 1 つではない');
+        d.choices.forEach((c, i) => d.choices!.slice(i + 1).forEach((x) => sameNames(c, x) && err(where, `選択肢が重複: ${c.join('-')}`)));
+      }
+      if (it.type === 'music.staff' && d.show === 'key') {
+        // 鍵盤を見せる問題では、同じ鍵盤になる選択肢（ファ♯ と ソ♭）があると正解が 2 つになる
+        const keys = (d.choices ?? []).map((c) => c.map(midiOf).join());
+        if (new Set(keys).size !== keys.length) err(where, '同じ鍵盤になる選択肢がある');
+      }
+      if (d.clef) {
+        for (const n of [d.notes, ...(d.choices ?? [])].flat()) {
+          const pos = staffPosition(n, d.clef);
+          if (pos < STAFF_RANGE[0] || pos > STAFF_RANGE[1]) err(where, `${n} は五線から離れすぎ`);
+        }
+      }
+    } catch (e) {
+      err(where, String(e));
+    }
+  }
+  for (const s of ids) {
+    const need = parseMusicSkill(s)?.clef ? ['music.learn', 'music.key', 'music.name', 'music.staff'] : ['music.learn', 'music.key', 'music.name'];
+    for (const t of need) if (!kinds.get(s)?.has(t)) err(s, `${t} の問題がない`);
+  }
+  return f;
+}
+
 export function lintPack(pack: Pack, kanji: Map<string, KanjiMeta>): Finding[] {
   if (pack.subject === 'yoji') return lintYoji(pack, kanji);
+  if (pack.subject === 'music') return lintMusic(pack);
   const f: Finding[] = [];
   const err = (where: string, message: string) => f.push({ level: 'error', where, message });
   const warn = (where: string, message: string) => f.push({ level: 'warning', where, message });

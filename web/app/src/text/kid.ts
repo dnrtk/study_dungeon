@@ -2,7 +2,7 @@
 // 漢字を使う語は `{漢字|かな}` で書く。子どもの学年までに習う字だけでできた語は漢字で、
 // それ以外はかなで表示される（script.ts）。画面では useKidText() で取り出す。
 import type { Issue, TraceResult } from '@kd/judge';
-import type { KidText } from '@kd/item-types';
+import type { KidText, MusicText } from '@kd/item-types';
 import type { GameEvent } from '../api';
 import { resolveTexts, type ScriptOpts } from './script';
 
@@ -20,7 +20,42 @@ const POS: Record<string, string> = {
 };
 const DIR: Record<string, string> = { left: '{左|ひだり}', right: '{右|みぎ}', up: '{上|うえ}', down: '{下|した}' };
 
+const NOTE_NAME = { C: 'ド', D: 'レ', E: 'ミ', F: 'ファ', G: 'ソ', A: 'ラ', B: 'シ' };
+
+const music: MusicText = {
+  note: (n) => NOTE_NAME[n.letter] + (n.acc === '#' ? '♯' : n.acc === 'b' ? '♭' : ''),
+  tapKey: (n) => (n === 1 ? 'この {音|おと}は どこかな？ けんばんを おそう' : `${n}つの {音|おと}を ぜんぶ {選|えら}ぼう`),
+  findKey: (name) => `「${name}」は どこかな？ けんばんを おそう`,
+  whatName: (n) => (n === 1 ? 'この {音|おと}の {名前|なまえ}は どれ？' : `この ${n}つの {音|おと}は どれ？（{下|した}から {読|よ}もう）`),
+  whichStaff: (name) => `「${name}」の がくふは どれ？`,
+  staffOfKey: (n) => (n === 1 ? '{光|ひか}っている けんばんの がくふは どれ？' : `{光|ひか}っている ${n}つの けんばんの がくふは どれ？`),
+  more: (n) => `あと ${n}つ {選|えら}ぼう`,
+  fixKey: (n) => (n === 1 ? 'ここだよ！ {光|ひか}っている けんばんを おしてみよう' : 'ここだよ！ {光|ひか}っている けんばんを ぜんぶ おしてみよう'),
+  fixChoice: 'こたえは みどりの わくだよ！ おしてみよう',
+  octave: '{名前|なまえ}は あってるよ！ {高|たか}さが ちがうから {光|ひか}っている ほうを おそう',
+  learnTap: (n) => (n === 1 ? '{新|あたら}しい {音|おと}だよ！ {光|ひか}っている けんばんを おしてね' : '{新|あたら}しい {音|おと}だよ！ {光|ひか}っている けんばんを ぜんぶ おしてね'),
+  learned: (name) => `「${name}」を おぼえたね！`,
+  tip: (clef, notes) => {
+    if (notes.length > 1) return '{下|した}の {音|おと}から じゅんばんに {読|よ}もう';
+    const n = notes[0];
+    const base = NOTE_NAME[n[0] as keyof typeof NOTE_NAME];
+    if (n[1] === '#') return `♯（シャープ）は ${base}の すぐ {右|みぎ}どなり`;
+    if (n[1] === 'b') return `♭（フラット）は ${base}の すぐ {左|ひだり}どなり`;
+    if (n === 'C4') return clef ? '{五線|ごせん}の {外|そと}に みじかい {線|せん}が つくよ。まんなかの ド！' : '{黒|くろ}い けんばん 2つの {左|ひだり}どなり';
+    if (!clef) return n === 'F4' ? '{黒|くろ}い けんばん 3つの {左|ひだり}どなり' : 'ドから {右|みぎ}へ じゅんばんに かぞえよう';
+    if (clef === 'treble') return n === 'G4' ? 'ト{音|おん}{記号|きごう}の ぐるぐるの まんなかが ソの {線|せん}' : 'ソの {線|せん}（ぐるぐるの まんなか）から かぞえよう';
+    return n === 'F3' ? 'ヘ{音|おん}{記号|きごう}の 2つの {点|てん}の {間|あいだ}が ファの {線|せん}' : 'ファの {線|せん}（2つの {点|てん}の {間|あいだ}）から かぞえよう';
+  },
+  seconds: (sec) => `⏱ ${sec.toFixed(1)}{秒|びょう}`,
+  listen: '{音|おと}を {聞|き}く',
+  middleC: 'まんなか',
+  keyboard: 'けんばん',
+  staffLabel: 'がくふ',
+  choices: 'えらぶ',
+};
+
 const kidText: KidText = {
+  music,
   check: '{答|こた}え{合|あ}わせ',
   undo: '{消|け}す',
   clearAll: '{全部|ぜんぶ}{消|け}す',
@@ -103,6 +138,15 @@ const slotBanner: Record<string, string> = {
   preview: '{先|さき}どり {練習|れんしゅう}',
 };
 
+/** 音楽の問題の見出し（ない種類は review と同じ） */
+const musicBanner: Record<string, string> = {
+  review: '🎵 おんぷ クイズ',
+  new: '🎵 {新|あたら}しい {音|おと}を {見|み}つけた！',
+  nigate: '🎵 にがてな {音|おと}を やっつけろ！',
+  retry: '🎵 もう{一|いち}ど チャレンジ',
+  boss: 'さいごの {一|いち}げき！',
+};
+
 const typeName: Record<string, string> = { moku: '{木|もく}', hi: '{火|ひ}', do: '{土|ど}', kin: '{金|きん}', sui: '{水|すい}' };
 
 const reasonText: Record<string, string> = {
@@ -116,10 +160,22 @@ const partnerLines = {
   correct: ['やったね！', 'すごい！', 'そのちょうし！', 'かっこいい！', 'さすが！'],
   wrong: ['いっしょに {練習|れんしゅう}しよう', 'だいじょうぶ！ {次|つぎ}は できるよ', 'おしい！ もう{少|すこ}し！'],
   idle: ['がんばろう！', 'ゆっくりで いいよ', 'ていねいに {書|か}こうね'],
+  idleMusic: ['がんばろう！', 'ゆっくりで いいよ', '{音|おと}を {聞|き}いて みよう'],
 };
 
 function eventText(e: GameEvent): string | null {
   const p = (e.params ?? {}) as Record<string, string | number | boolean>;
+  if (p.subject === 'music') {
+    // 音楽の音は カードずかんに ないので、カードとは よばない
+    switch (e.type) {
+      case 'card_gold':
+        return `「${p.char}」は もう かんぺき！`;
+      case 'card_caught':
+        return `「${p.char}」の ニガテ こくふく！`;
+      default:
+        return null;
+    }
+  }
   switch (e.type) {
     case 'new_card':
       return `{新|あたら}しい カード「${p.char}」を ゲット！`;
@@ -270,6 +326,9 @@ const ui = {
   bossName: 'ニガテン',
   bossCritical: 'かいしんの {一|いち}げき！',
   bossHit: 'こうげき！',
+  setGoal: (n: number) => `${n}{問|もん}で 1セット`,
+  setMeter: (done: number, size: number) => `おんぷ ${done} / ${size}`,
+  setAll: '{全部|ぜんぶ} {正解|せいかい}！ ボーナス！',
   loading: '{読|よ}みこみ{中|ちゅう}…',
   error: 'うまく いかなかったよ。もう{一|いち}ど ためしてね',
   about: 'このアプリについて',
@@ -297,7 +356,7 @@ function battleLine(l: LogLine): string {
   return s;
 }
 
-const RAW = { kidText, slotBanner, typeName, reasonText, partnerLines, eventText, battleLine, ui };
+const RAW = { kidText, slotBanner, musicBanner, typeName, reasonText, partnerLines, eventText, battleLine, ui };
 
 export type KidTexts = typeof RAW;
 

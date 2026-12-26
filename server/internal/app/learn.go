@@ -173,7 +173,7 @@ func (a *App) loadPlan(ctx context.Context, q *db.Queries, d *dayCtx) (*schedule
 	if err != nil {
 		return nil, err
 	}
-	p := scheduler.BuildPlan(a.planInput(d, cands))
+	p := a.buildPlan(d, cands)
 	if err := a.savePlan(ctx, q, d, &p); err != nil {
 		return nil, err
 	}
@@ -253,6 +253,7 @@ type NextResult struct {
 	Question *Question    `json:"question,omitempty"`
 	Progress Progress     `json:"progress"`
 	Boss     *BossView    `json:"boss,omitempty"`
+	Set      *SetView     `json:"set,omitempty"`
 	Events   []game.Event `json:"events,omitempty"`
 	Perfect  bool         `json:"perfect,omitempty"`
 }
@@ -409,15 +410,14 @@ func (a *App) Next(ctx context.Context, childID int64) (NextResult, error) {
 					res.Kind = "boss"
 				}
 				res.Question = a.questionView(d, p.Current, it)
-				res.Progress, res.Boss = progressOf(p), bossOf(p)
+				res.Progress, res.Boss, res.Set = progressOf(p), bossOf(p), setOf(p)
 				return nil
 			}
 			p.Current = nil
 		}
-		var step scheduler.Step
-		ok := false
-		if !p.Achieved {
-			step, ok = p.NextFromPlan()
+		step, ok, err := a.nextStep(ctx, q, d, p)
+		if err != nil {
+			return err
 		}
 		if ok && step.Kind == "celebrate" {
 			events, err := a.achieveQuota(ctx, q, d, p)
@@ -427,17 +427,6 @@ func (a *App) Next(ctx context.Context, childID int64) (NextResult, error) {
 			res.Kind, res.Events, res.Perfect = "celebrate", events, p.Perfect
 			res.Progress, res.Boss = progressOf(p), bossOf(p)
 			return a.savePlan(ctx, q, d, p)
-		}
-		if !ok {
-			// after the quota: retries first, then extra study
-			step, ok = p.NextFromPlan()
-			if !ok {
-				cands, err := a.candidates(ctx, q, d)
-				if err != nil {
-					return err
-				}
-				step, ok = p.NextExtra(a.planInput(d, cands))
-			}
 		}
 		if !ok {
 			res.Kind = "done"
@@ -450,7 +439,7 @@ func (a *App) Next(ctx context.Context, childID int64) (NextResult, error) {
 		}
 		res.Kind = step.Kind
 		res.Question = qv
-		res.Progress, res.Boss = progressOf(p), bossOf(p)
+		res.Progress, res.Boss, res.Set = progressOf(p), bossOf(p), setOf(p)
 		return a.savePlan(ctx, q, d, p)
 	})
 	return res, err
@@ -534,6 +523,7 @@ type AttemptResult struct {
 	Events    []game.Event `json:"events"`
 	Progress  Progress     `json:"progress"`
 	Boss      *BossView    `json:"boss,omitempty"`
+	Set       *SetView     `json:"set,omitempty"`
 	BossHit   bool         `json:"bossHit"`
 	Critical  bool         `json:"critical"`
 }
@@ -622,6 +612,8 @@ func (a *App) RecordAttempt(ctx context.Context, childID int64, in AttemptInput)
 		// plan
 		bossHit := p.Record(s, correct)
 		p.Current = nil
+		res.Set = setOf(p)
+		set, setDone := p.FinishSet()
 		res.BossHit = bossHit
 		res.Critical = bossHit && correct && minStars >= 3
 		if bossHit && p.Boss != nil && p.Boss.Done {
@@ -646,8 +638,16 @@ func (a *App) RecordAttempt(ctx context.Context, childID int64, in AttemptInput)
 		r := a.Game.Rewards
 		if correct {
 			u.CorrectAnswers++
-			u.Stars += int64(minStars)
-			if p.Achieved && s.Source != "boss" {
+		}
+		// earned: this answer (or the set it completes) counts as one correct kanji question
+		earned, earnedStars := correct, minStars
+		if d.cache.isMusic(s.SkillID) {
+			earnedStars = r.Music.Stars(set.Right, set.Size)
+			earned = setDone && set.Right >= r.Music.PassCorrect
+		}
+		if earned {
+			u.Stars += int64(earnedStars)
+			if p.Achieved && s.Source != "boss" && !set.Quota {
 				u.ExtraCorrect++
 				res.Reward.FunMin = r.ExtraCorrectFunMin
 			}
@@ -658,12 +658,15 @@ func (a *App) RecordAttempt(ctx context.Context, childID int64, in AttemptInput)
 
 		// rewards: never take anything away; practice after a mistake still earns a little
 		grant := r.Practice
-		if correct {
+		if d.cache.isMusic(s.SkillID) && !setDone {
+			grant = game.Grant{} // music earns per completed set (the boss has its own reward)
+		}
+		if earned {
 			grant = r.Correct
-			if minStars >= 3 {
+			if earnedStars >= 3 {
 				grant.Coins += r.ThreeStarBonus.Coins
 			}
-			mana := minStars * r.ManaPerStar
+			mana := earnedStars * r.ManaPerStar
 			if err := gc.Add(ctx, game.KindMana, mana, "stars", attemptID, ""); err != nil {
 				return err
 			}
@@ -714,32 +717,37 @@ func (a *App) updateSkill(ctx context.Context, q *db.Queries, gc game.Ctx, d *da
 		}); err != nil {
 			return nil, err
 		}
-		char := d.cache.byID[b.SkillID].Data.Char
+		si := d.cache.byID[b.SkillID]
+		params := map[string]any{"char": si.Data.Char, "subject": d.cache.courses[si.CourseID].SubjectID}
+		goldReward, nigateReward := a.Game.Rewards.CardGold, a.Game.Rewards.NigateOvercome
+		if d.cache.isMusic(b.SkillID) {
+			goldReward, nigateReward = a.Game.Rewards.Music.CardGold, a.Game.Rewards.Music.NigateOvercome
+		}
 		for _, e := range evs {
 			switch e {
 			case scheduler.EventIntroduced:
-				events = append(events, game.Event{Type: "new_card", Params: map[string]any{"char": char}})
+				events = append(events, game.Event{Type: "new_card", Params: params})
 			case scheduler.EventMastered:
-				events = append(events, game.Event{Type: "card_gold", Params: map[string]any{"char": char}})
+				events = append(events, game.Event{Type: "card_gold", Params: params})
 				if row.GoldRewarded == 0 {
 					row.GoldRewarded = 1
-					ev, err := gc.Apply(ctx, a.Game, a.Game.Rewards.CardGold, "card_gold", attemptID)
+					ev, err := gc.Apply(ctx, a.Game, goldReward, "card_gold", attemptID)
 					if err != nil {
 						return nil, err
 					}
 					events = append(events, ev...)
 				}
 			case scheduler.EventNigateOn:
-				events = append(events, game.Event{Type: "card_fled", Params: map[string]any{"char": char}})
+				events = append(events, game.Event{Type: "card_fled", Params: params})
 			case scheduler.EventNigateOff:
-				events = append(events, game.Event{Type: "card_caught", Params: map[string]any{"char": char}})
-				ev, err := gc.Apply(ctx, a.Game, a.Game.Rewards.NigateOvercome, "nigate_overcome", attemptID)
+				events = append(events, game.Event{Type: "card_caught", Params: params})
+				ev, err := gc.Apply(ctx, a.Game, nigateReward, "nigate_overcome", attemptID)
 				if err != nil {
 					return nil, err
 				}
 				events = append(events, ev...)
 			case scheduler.EventRustRemoved:
-				events = append(events, game.Event{Type: "rust_removed", Params: map[string]any{"char": char}})
+				events = append(events, game.Event{Type: "rust_removed", Params: params})
 			}
 		}
 	}
