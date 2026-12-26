@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/csv"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -58,6 +59,7 @@ type Dashboard struct {
 	DueToday       int             `json:"dueToday"`
 	ScopeDefault   bool            `json:"scopeDefault"`
 	Theme          string          `json:"theme"`
+	NoQuestions    bool            `json:"noQuestions"` // the settings leave nothing to ask
 	Unreviewed     int             `json:"unreviewed"`
 	LimitOffStudyD bool            `json:"limitOffStudyDefault"`
 	LimitOffFunD   bool            `json:"limitOffFunDefault"`
@@ -161,6 +163,13 @@ func (a *App) Dashboard(ctx context.Context, childID int64) (Dashboard, error) {
 	}
 	db_.ScopeDefault = n == 0 && d.settings.Theme != settings.ThemeMusic
 	db_.Theme = d.settings.Theme
+	if err := a.checkQuestions(ctx, d, d.settings.Theme, nil); err != nil {
+		var ce *CodedError
+		if !errors.As(err, &ce) {
+			return db_, err
+		}
+		db_.NoQuestions = true
+	}
 	for _, it := range d.cache.items {
 		if isQuestionType(it.Type) && it.Reviewed == 0 && it.Disabled == 0 {
 			db_.Unreviewed++
@@ -595,18 +604,18 @@ func (a *App) Scope(ctx context.Context, childID int64) (map[string]any, error) 
 
 // SetScope saves explicit flags.
 func (a *App) SetScope(ctx context.Context, childID int64, flags map[string]bool) error {
-	if _, err := a.child(ctx, a.St.Q, childID); err != nil {
+	d, err := a.loadDay(ctx, a.St.Q, childID)
+	if err != nil {
 		return err
 	}
-	c, err := a.content(ctx)
-	if err != nil {
+	if err := a.checkQuestions(ctx, d, d.settings.Theme, flags); err != nil {
 		return err
 	}
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	err = a.St.Tx(ctx, func(q *db.Queries) error {
 		for id, on := range flags {
-			if c.byID[id] == nil {
+			if d.cache.byID[id] == nil {
 				continue
 			}
 			if err := q.SetEnabled(ctx, db.SetEnabledParams{ChildID: childID, SkillID: id, Enabled: b2i(on)}); err != nil {

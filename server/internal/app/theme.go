@@ -149,6 +149,7 @@ type ThemeInput struct {
 	MusicNewPerDay int             `json:"musicNewPerDay"`
 	Grades         map[int64]bool  `json:"grades"`
 	Topics         map[string]bool `json:"topics"`
+	Skills         map[string]bool `json:"skills"` // single skills, when saved from 学習範囲
 }
 
 // Theme returns what the child studies.
@@ -204,6 +205,33 @@ func (a *App) Theme(ctx context.Context, childID int64) (ThemeView, error) {
 	return v, nil
 }
 
+// checkQuestions rejects a theme and scope that leave nothing to ask: an empty quest counts as
+// done and would open おたのしみ without studying. flags are the changes about to be saved.
+func (a *App) checkQuestions(ctx context.Context, d *dayCtx, theme string, flags map[string]bool) error {
+	enabled, err := a.enabledNew(ctx, a.St.Q, d.child)
+	if err != nil {
+		return err
+	}
+	kanji, music := false, false
+	for _, sk := range d.cache.skills {
+		on, changed := flags[sk.ID]
+		on = on || !changed && enabled[sk.ID]
+		if d.cache.isMusic(sk.ID) {
+			music = music || on
+			continue
+		}
+		_, learned := d.states.states[sk.ID] // reviews go on outside the scope
+		kanji = kanji || on || learned
+	}
+	if theme != settings.ThemeKanji && !music {
+		return coded(400, "no_topics", "音楽の内容を1つ以上選んでください")
+	}
+	if theme == settings.ThemeKanji && !kanji {
+		return coded(400, "no_topics", "問題が1問も出なくなります。漢字か四字熟語を1つ以上選ぶか、出題テーマを変えてください")
+	}
+	return nil
+}
+
 // SetTheme saves the theme and rebuilds today's quest if nothing has been answered yet.
 func (a *App) SetTheme(ctx context.Context, childID int64, in ThemeInput) (ThemeView, error) {
 	d, err := a.loadDay(ctx, a.St.Q, childID)
@@ -225,20 +253,11 @@ func (a *App) SetTheme(ctx context.Context, childID int64, in ThemeInput) (Theme
 			flags[sk.ID] = on
 		}
 	}
-	if s.Theme != settings.ThemeKanji {
-		// an empty quest would open おたのしみ without studying
-		enabled, err := a.enabledNew(ctx, a.St.Q, d.child)
-		if err != nil {
-			return ThemeView{}, err
-		}
-		any := false
-		for _, sk := range d.cache.skills {
-			on, changed := flags[sk.ID]
-			any = any || d.cache.isMusic(sk.ID) && (on || !changed && enabled[sk.ID])
-		}
-		if !any {
-			return ThemeView{}, coded(400, "no_topics", "音楽の内容を1つ以上選んでください")
-		}
+	for id, on := range in.Skills {
+		flags[id] = on
+	}
+	if err := a.checkQuestions(ctx, d, s.Theme, flags); err != nil {
+		return ThemeView{}, err
 	}
 	if err := a.SaveSettings(ctx, childID, s); err != nil {
 		return ThemeView{}, err

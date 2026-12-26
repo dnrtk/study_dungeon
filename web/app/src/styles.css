@@ -1793,8 +1793,11 @@ h3 {
   gap: 4px;
 }
 .p-kchip {
-  width: 40px;
+  /* 四字熟語や音の名前は 1 文字より長い（はみ出すと下のチェックボックスに重なる） */
+  min-width: 40px;
   height: 40px;
+  padding: 0 0.4rem;
+  white-space: nowrap;
   border-radius: 8px;
   border: 1px solid var(--p-line);
   background: var(--p-bg);
@@ -2358,4 +2361,48 @@ pre {
 .p-level {
   white-space: nowrap;
   font-weight: 700;
+}
+
+/* ---------- 新しい版のお知らせ・テーマの表示 ---------- */
+.kd-update {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  padding: 0.5rem 1rem;
+  background: #1e4fa8;
+  color: #fff;
+  font-weight: 700;
+}
+.kd-update button {
+  min-height: 40px;
+  padding: 0.3rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #1e4fa8;
+  font: inherit;
+  cursor: pointer;
+}
+.p-theme-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  margin: 0.6rem 0;
+}
+.p-off-theme {
+  opacity: 0.6;
+}
+.p-confirm {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.p-confirm p {
+  flex: 1 1 100%;
+  margin: 0;
 }

@@ -3,7 +3,7 @@ import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { get, post, put, type UsageStatus } from '../api';
 import { useChildren } from './ParentShell';
 import { avatarEmoji } from '../kid/KidShell';
-import { skillPrefix, THEME_LABEL, type ThemeId } from './Theme';
+import { skillPrefix, THEME_LABEL, ThemeLine, type ThemeId } from './Theme';
 
 export interface DashboardData {
   child: { id: number; name: string; avatar: string; grade: number };
@@ -32,6 +32,8 @@ export interface DashboardData {
   dueToday: number;
   scopeDefault: boolean;
   theme: ThemeId;
+  /** 今の設定では、出せる問題が 1 問もない */
+  noQuestions: boolean;
   unreviewed: number;
   limitOffStudyDefault: boolean;
   limitOffFunDefault: boolean;
@@ -99,6 +101,15 @@ function HistoryChart({ h }: { h: DashboardData['history'] }) {
         <span className="p-legend is-study">学習</span> <span className="p-legend is-fun">おたのしみ</span> ★ノルマ達成
       </figcaption>
     </figure>
+  );
+}
+
+function NoQuestions({ d }: { d: DashboardData }) {
+  if (!d.noQuestions) return null;
+  return (
+    <p className="p-error" role="alert">
+      ⚠ 今の設定では、問題が1問も出ません。<Link to={`/parent/c/${d.child.id}/theme`}>出題テーマ</Link>か<Link to={`/parent/c/${d.child.id}/scope`}>学習範囲</Link>を見直してください。
+    </p>
   );
 }
 
@@ -174,7 +185,9 @@ export function ParentHome() {
               <Link to={`/parent/c/${q.data.child.id}`}>詳しく →</Link>
             </div>
             <LimitOffToggle d={q.data} onChange={() => void qc.invalidateQueries({ queryKey: ['p-dash'] })} />
+            <NoQuestions d={q.data} />
             <TodayStats d={q.data} />
+            <ThemeLine childId={q.data.child.id} theme={q.data.theme} />
           </section>
         ) : (
           <section key={i} className="p-card">
@@ -208,6 +221,7 @@ export function ChildDashboard() {
           <span className="p-muted">{d.day}</span>
         </div>
         <LimitOffToggle d={d} onChange={refresh} />
+        <NoQuestions d={d} />
         <TodayStats d={d} />
         <div className="p-adjust">
           <span>今日だけ時間を調整：</span>

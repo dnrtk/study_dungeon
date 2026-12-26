@@ -15,7 +15,30 @@ export function skillPrefix(skillId: string): string {
   return m.clef === 'treble' ? 'ト音 ' : m.clef === 'bass' ? 'ヘ音 ' : '鍵盤 ';
 }
 
-interface ThemeData {
+/** 学習範囲が片方だけになったとき、合わせて変えるとよいテーマ（変えなくてよければ null）。 */
+export function suggestTheme(theme: ThemeId, kanjiOn: boolean, musicOn: boolean): ThemeId | null {
+  if (kanjiOn === musicOn) return null;
+  const only: ThemeId = kanjiOn ? 'kanji' : 'music';
+  return theme === only ? null : only;
+}
+
+export const isMusicSkill = (skillId: string) => skillId.startsWith('music:');
+
+/** 今のテーマと、変えるためのボタン。 */
+export function ThemeLine({ childId, theme }: { childId: string | number; theme: ThemeId }) {
+  return (
+    <p className="p-theme-line">
+      <span>
+        出題テーマ：<strong>{THEME_LABEL[theme]}</strong>
+      </span>
+      <Link to={`/parent/c/${childId}/theme`} className="p-btn">
+        テーマを変える
+      </Link>
+    </p>
+  );
+}
+
+export interface ThemeData {
   theme: ThemeId;
   musicShare: number;
   musicNewPerDay: number;
