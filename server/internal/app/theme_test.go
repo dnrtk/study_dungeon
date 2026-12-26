@@ -1,11 +1,13 @@
 package app
 
 import (
+	"errors"
 	"strings"
 	"testing"
 	"time"
 
 	"kanjidungeon/server/internal/settings"
+	"kanjidungeon/server/internal/store/db"
 )
 
 func (e *env) setTheme(t *testing.T, in ThemeInput) ThemeView {
@@ -173,4 +175,64 @@ func TestMusicSetsShare(t *testing.T) {
 			t.Errorf("quota %d share %.2f: %d want %d", c.quota, c.share, got, c.want)
 		}
 	}
+}
+
+// 学習範囲とテーマの組み合わせで、問題が 1 問も出なくなる保存は断る。
+func TestScopeKeepsQuestions(t *testing.T) {
+	e := newEnv(t)
+	c, err := e.a.content(e.ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	only := func(music bool) map[string]bool {
+		f := map[string]bool{}
+		for _, s := range c.skills {
+			f[s.ID] = c.isMusic(s.ID) == music
+		}
+		return f
+	}
+	refused := func(err error) bool {
+		var ce *CodedError
+		return errors.As(err, &ce) && ce.Code == "no_topics"
+	}
+	if err := e.a.SetScope(e.ctx, e.child, only(true)); !refused(err) {
+		t.Fatalf("nothing learned, kanji theme, music only: %v", err)
+	}
+	if on, err := e.a.enabledNew(e.ctx, e.a.St.Q, dbUser(t, e)); err != nil || !on["kanji:湯"] {
+		t.Fatalf("a refused scope must not be saved: %v", err)
+	}
+	// 学習範囲の画面から、テーマも一緒に変える
+	if v := e.setTheme(t, ThemeInput{Theme: settings.ThemeMusic, Skills: only(true)}); v.Theme != settings.ThemeMusic || v.Grades[2].Enabled != 0 {
+		t.Fatalf("theme with scope: %+v", v)
+	}
+	n, err := e.a.Next(e.ctx, e.child)
+	if err != nil || !strings.HasPrefix(n.Question.SkillID, "music:") {
+		t.Fatalf("music expected: %+v %v", n, err)
+	}
+	if err := e.a.SetScope(e.ctx, e.child, only(false)); !refused(err) {
+		t.Fatalf("music theme, kanji only: %v", err)
+	}
+	if _, err := e.a.SetTheme(e.ctx, e.child, ThemeInput{Theme: settings.ThemeKanji, MusicNewPerDay: 5}); !refused(err) {
+		t.Fatalf("kanji theme without kanji: %v", err)
+	}
+	if d, err := e.a.Dashboard(e.ctx, e.child); err != nil || d.NoQuestions {
+		t.Fatalf("music theme has questions: %v", err)
+	}
+	// データのない 1 年生は、初期値の漢字テーマでは何も出ない → 保護者に知らせる
+	low, err := e.a.CreateChild(e.ctx, ChildInput{Name: "いちろう", Grade: 1, Avatar: "cat"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if d, err := e.a.Dashboard(e.ctx, low.ID); err != nil || !d.NoQuestions {
+		t.Fatalf("grade 1 has no kanji questions: %v", err)
+	}
+}
+
+func dbUser(t *testing.T, e *env) db.User {
+	t.Helper()
+	u, err := e.a.child(e.ctx, e.a.St.Q, e.child)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return u
 }
