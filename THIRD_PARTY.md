@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | KanjiVG (Ulrich Apel), release r20260714 | stroke shapes and order → `content/kanjivg/*.json` | CC BY-SA 3.0 |
 | KANJIDIC2 (EDRDG) | grades (学年別漢字配当表 2020), readings → `content/kanji/education-kanji.json` | CC BY-SA 4.0 |
+| Bravura (Steinberg Media Technologies GmbH) | outlines of clefs, accidentals and the note head → `web/packages/item-types/src/music/glyphs.ts` | SIL OFL 1.1 (`web/packages/item-types/licenses/Bravura-OFL.txt`) |
 | BIZ UDPGothic (Morisawa / Google Fonts) | UI font → `web/app/public/fonts` | SIL OFL 1.1 (`web/app/public/fonts/OFL.txt`) |
 
 Derived data files above are shared under the same licenses (ShareAlike). The in-app "このアプリについて" page shows the credits.
