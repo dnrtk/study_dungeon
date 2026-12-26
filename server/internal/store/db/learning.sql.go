@@ -517,7 +517,7 @@ func (q *Queries) ListAllAttempts(ctx context.Context) ([]Attempt, error) {
 
 const listAttemptSkillRowsForSkill = `-- name: ListAttemptSkillRowsForSkill :many
 SELECT attempt_skills.attempt_id, attempt_skills.skill_id, attempt_skills.pos, attempt_skills.correct, attempt_skills.score, attempt_skills.stars, attempt_skills.issues, attempt_skills.override, attempts.day, attempts.mode, attempts.hint_used, attempts.rewrote, attempts.dont_know,
-       attempts.first_stroke_ms, attempts.created_at
+       attempts.first_stroke_ms, attempts.duration_ms, attempts.created_at
 FROM attempt_skills JOIN attempts ON attempts.id = attempt_skills.attempt_id
 WHERE attempts.child_id = ? AND attempt_skills.skill_id = ?
 ORDER BY attempts.id, attempt_skills.pos
@@ -543,6 +543,7 @@ type ListAttemptSkillRowsForSkillRow struct {
 	Rewrote       int64  `json:"rewrote"`
 	DontKnow      int64  `json:"dontKnow"`
 	FirstStrokeMs int64  `json:"firstStrokeMs"`
+	DurationMs    int64  `json:"durationMs"`
 	CreatedAt     string `json:"createdAt"`
 }
 
@@ -570,6 +571,7 @@ func (q *Queries) ListAttemptSkillRowsForSkill(ctx context.Context, arg ListAtte
 			&i.Rewrote,
 			&i.DontKnow,
 			&i.FirstStrokeMs,
+			&i.DurationMs,
 			&i.CreatedAt,
 		); err != nil {
 			return nil, err
@@ -779,6 +781,58 @@ func (q *Queries) ListLastItemUse(ctx context.Context, childID int64) ([]ListLas
 	for rows.Next() {
 		var i ListLastItemUseRow
 		if err := rows.Scan(&i.ItemID, &i.LastAttempt); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listMusicAttempts = `-- name: ListMusicAttempts :many
+SELECT skill_id, item_id, item_type, day, correct, override, hint_used, dont_know, duration_ms, detail
+FROM attempts WHERE child_id = ? AND item_type LIKE 'music.%' ORDER BY id
+`
+
+type ListMusicAttemptsRow struct {
+	SkillID    string `json:"skillId"`
+	ItemID     string `json:"itemId"`
+	ItemType   string `json:"itemType"`
+	Day        string `json:"day"`
+	Correct    int64  `json:"correct"`
+	Override   int64  `json:"override"`
+	HintUsed   int64  `json:"hintUsed"`
+	DontKnow   int64  `json:"dontKnow"`
+	DurationMs int64  `json:"durationMs"`
+	Detail     string `json:"detail"`
+}
+
+func (q *Queries) ListMusicAttempts(ctx context.Context, childID int64) ([]ListMusicAttemptsRow, error) {
+	rows, err := q.db.QueryContext(ctx, listMusicAttempts, childID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListMusicAttemptsRow{}
+	for rows.Next() {
+		var i ListMusicAttemptsRow
+		if err := rows.Scan(
+			&i.SkillID,
+			&i.ItemID,
+			&i.ItemType,
+			&i.Day,
+			&i.Correct,
+			&i.Override,
+			&i.HintUsed,
+			&i.DontKnow,
+			&i.DurationMs,
+			&i.Detail,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

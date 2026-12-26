@@ -57,6 +57,7 @@ type Dashboard struct {
 	Nigate         []NigateRow     `json:"nigate"`
 	DueToday       int             `json:"dueToday"`
 	ScopeDefault   bool            `json:"scopeDefault"`
+	Theme          string          `json:"theme"`
 	Unreviewed     int             `json:"unreviewed"`
 	LimitOffStudyD bool            `json:"limitOffStudyDefault"`
 	LimitOffFunD   bool            `json:"limitOffFunDefault"`
@@ -158,7 +159,8 @@ func (a *App) Dashboard(ctx context.Context, childID int64) (Dashboard, error) {
 	if err != nil {
 		return db_, err
 	}
-	db_.ScopeDefault = n == 0
+	db_.ScopeDefault = n == 0 && d.settings.Theme != settings.ThemeMusic
+	db_.Theme = d.settings.Theme
 	for _, it := range d.cache.items {
 		if isQuestionType(it.Type) && it.Reviewed == 0 && it.Disabled == 0 {
 			db_.Unreviewed++

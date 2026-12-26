@@ -91,6 +91,10 @@ func (s *Server) Handler() http.Handler {
 	par("DELETE /api/parent/children/{id}/tests/{testId}", s.pDeleteTest)
 	par("GET /api/parent/children/{id}/scope", s.pScope)
 	par("PUT /api/parent/children/{id}/scope", s.pPutScope)
+	par("GET /api/parent/children/{id}/theme", s.pTheme)
+	par("PUT /api/parent/children/{id}/theme", s.pPutTheme)
+	par("GET /api/parent/children/{id}/music", s.pMusic)
+	par("GET /api/parent/children/{id}/music/{skillId}", s.pMusicTrend)
 	par("PUT /api/parent/units/{id}", s.pUnit)
 	par("GET /api/parent/items", s.pItems)
 	par("PUT /api/parent/items", s.pPutItem)
@@ -843,6 +847,27 @@ func (s *Server) pPutScope(w http.ResponseWriter, r *http.Request, _ db.User) {
 	s.withChildID(w, r, func(id int64) (any, error) {
 		return map[string]bool{"ok": true}, s.App.SetScope(r.Context(), id, in.Skills)
 	})
+}
+
+func (s *Server) pTheme(w http.ResponseWriter, r *http.Request, _ db.User) {
+	s.withChildID(w, r, func(id int64) (any, error) { return s.App.Theme(r.Context(), id) })
+}
+
+func (s *Server) pMusic(w http.ResponseWriter, r *http.Request, _ db.User) {
+	s.withChildID(w, r, func(id int64) (any, error) { return s.App.MusicReport(r.Context(), id) })
+}
+
+func (s *Server) pMusicTrend(w http.ResponseWriter, r *http.Request, _ db.User) {
+	s.withChildID(w, r, func(id int64) (any, error) { return s.App.MusicTrend(r.Context(), id, r.PathValue("skillId")) })
+}
+
+func (s *Server) pPutTheme(w http.ResponseWriter, r *http.Request, _ db.User) {
+	var in app.ThemeInput
+	if err := readJSON(r, &in); err != nil {
+		writeErr(w, err)
+		return
+	}
+	s.withChildID(w, r, func(id int64) (any, error) { return s.App.SetTheme(r.Context(), id, in) })
 }
 
 func (s *Server) pUnit(w http.ResponseWriter, r *http.Request, _ db.User) {

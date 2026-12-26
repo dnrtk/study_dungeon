@@ -186,7 +186,7 @@ func TestBuildPlanComposition(t *testing.T) {
 }
 
 func TestRetryAndBoss(t *testing.T) {
-	plan := Plan{Entries: []Entry{{"a", KindReview}, {"b", KindReview}, {"c", KindReview}, {"d", KindReview}, {"e", KindReview}}, Tries: map[string]int{}, Target: 5}
+	plan := Plan{Entries: []Entry{{SkillID: "a", Kind: KindReview}, {SkillID: "b", Kind: KindReview}, {SkillID: "c", Kind: KindReview}, {SkillID: "d", Kind: KindReview}, {SkillID: "e", Kind: KindReview}}, Tries: map[string]int{}, Target: 5}
 	var order []string
 	for i := 0; i < 50; i++ {
 		st, ok := plan.NextFromPlan()

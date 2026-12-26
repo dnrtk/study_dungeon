@@ -52,13 +52,17 @@ ORDER BY attempts.id;
 
 -- name: ListAttemptSkillRowsForSkill :many
 SELECT attempt_skills.*, attempts.day, attempts.mode, attempts.hint_used, attempts.rewrote, attempts.dont_know,
-       attempts.first_stroke_ms, attempts.created_at
+       attempts.first_stroke_ms, attempts.duration_ms, attempts.created_at
 FROM attempt_skills JOIN attempts ON attempts.id = attempt_skills.attempt_id
 WHERE attempts.child_id = ? AND attempt_skills.skill_id = ?
 ORDER BY attempts.id, attempt_skills.pos;
 
 -- name: ListAttemptsRange :many
 SELECT * FROM attempts WHERE child_id = ? AND day >= ? AND day <= ? ORDER BY id;
+
+-- name: ListMusicAttempts :many
+SELECT skill_id, item_id, item_type, day, correct, override, hint_used, dont_know, duration_ms, detail
+FROM attempts WHERE child_id = ? AND item_type LIKE 'music.%' ORDER BY id;
 
 -- name: ListAllAttempts :many
 SELECT * FROM attempts ORDER BY id;

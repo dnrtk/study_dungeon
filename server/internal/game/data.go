@@ -35,6 +35,39 @@ type Rewards struct {
 	MaxTickets         int   `json:"maxTickets"`
 	EggStepsToHatch    int   `json:"eggStepsToHatch"`
 	StarterEggs        int   `json:"starterEggs"`
+	Music              Sets  `json:"music"`
+}
+
+// Sets are the rewards for short questions asked in sets: a whole set earns what one kanji
+// question earns, so nothing is granted per question.
+type Sets struct {
+	QuestionsPerSet int         `json:"questionsPerSet"`
+	PassCorrect     int         `json:"passCorrect"`
+	MaxExtraSets    int         `json:"maxExtraSets"`
+	NigateOvercome  Grant       `json:"nigateOvercome"`
+	CardGold        Grant       `json:"cardGold"`
+	Report          MusicReport `json:"report"`
+}
+
+// MusicReport are the thresholds of the parent page 音の記録.
+type MusicReport struct {
+	Days           int     `json:"days"`           // length of the daily charts
+	RecentAnswers  int     `json:"recentAnswers"`  // accuracy looks at this many answers
+	MinAnswers     int     `json:"minAnswers"`     // fewer answers: no verdict yet
+	WeakAccuracy   float64 `json:"weakAccuracy"`   // below: まちがえやすい
+	CompareAnswers int     `json:"compareAnswers"` // first n against latest n
+	SlowRatio      float64 `json:"slowRatio"`      // times the topic's median: 時間がかかる
+}
+
+// Stars of a completed set: all correct ★3, passed ★2, otherwise ★1.
+func (s Sets) Stars(right, size int) int {
+	switch {
+	case right >= size:
+		return 3
+	case right >= s.PassCorrect:
+		return 2
+	}
+	return 1
 }
 
 type Balance struct {
@@ -151,7 +184,7 @@ func Load(dir string) (*Data, error) {
 	for _, s := range d.Species.Species {
 		d.byID[s.ID] = s
 	}
-	if len(d.Species.Species) == 0 || d.Rewards.EggStepsToHatch <= 0 {
+	if len(d.Species.Species) == 0 || d.Rewards.EggStepsToHatch <= 0 || d.Rewards.Music.QuestionsPerSet <= 0 || d.Rewards.Music.Report.CompareAnswers <= 0 {
 		return nil, fmt.Errorf("game: incomplete data in %s", dir)
 	}
 	return d, nil

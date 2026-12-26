@@ -14,5 +14,14 @@
   "weeklyTickets": 1,
   "maxTickets": 3,
   "eggStepsToHatch": 10,
-  "starterEggs": 1
+  "starterEggs": 1,
+  "_musicDoc": "音楽は questionsPerSet 問で 1 セット＝漢字 1 問ぶん（ノルマも報酬も）。passCorrect 問以上の正解で correct、全問正解で ★3 の報酬、それ以外は practice。maxExtraSets はノルマ達成後に続けられるセット数。report は保護者画面「音の記録」の基準: 最近 recentAnswers 回の正解率が weakAccuracy 未満なら「まちがえやすい」、回答時間が同じ内容の音の中央値の slowRatio 倍を超えたら「時間がかかる」、最初と最近の compareAnswers 回ずつで速くなったかを比べる。",
+  "music": {
+    "questionsPerSet": 5,
+    "passCorrect": 3,
+    "maxExtraSets": 5,
+    "report": { "days": 30, "recentAnswers": 10, "minAnswers": 3, "weakAccuracy": 0.8, "compareAnswers": 4, "slowRatio": 1.5 },
+    "nigateOvercome": { "coins": 4, "medals": 1 },
+    "cardGold": { "coins": 4 }
+  }
 }

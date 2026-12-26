@@ -174,8 +174,10 @@ func (a *App) KidToday(ctx context.Context, childID int64) (KidView, error) {
 		}
 		v.Prefs = map[string]any{"showGrid": d.settings.ShowGrid, "allowFinger": d.settings.AllowFinger, "strictness": d.settings.Strictness, "sound": d.settings.Sound}
 		v.Counts = map[string]int{}
-		for _, st := range d.states.states {
-			v.Counts[st.Status()]++
+		for id, st := range d.states.states {
+			if !d.cache.isMusic(id) { // shown as the 漢字ずかん summary
+				v.Counts[st.Status()]++
+			}
 		}
 		return nil
 	})
