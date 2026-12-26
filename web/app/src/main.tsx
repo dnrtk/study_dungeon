@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { get, type Me } from './api';
+import { UpdateNotice } from './components/UpdateNotice';
 import { ToastProvider } from './components/Toast';
 import { KidShell } from './kid/KidShell';
 import { KidLogin } from './kid/Login';
@@ -39,6 +40,7 @@ createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={qc}>
       <ToastProvider>
         <BrowserRouter>
+          <UpdateNotice />
           <Routes>
             <Route path="/" element={<Root />} />
             <Route path="/setup" element={<Setup />} />

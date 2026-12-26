@@ -332,6 +332,8 @@ const ui = {
   loading: '{読|よ}みこみ{中|ちゅう}…',
   error: 'うまく いかなかったよ。もう{一|いち}ど ためしてね',
   about: 'このアプリについて',
+  newVersion: 'アプリが {新|あたら}しく なったよ！',
+  reload: 'よみこみなおす',
 };
 
 interface LogLine {
