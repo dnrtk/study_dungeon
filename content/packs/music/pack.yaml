@@ -1,0 +1,6743 @@
+# かんじダンジョン コンテンツパック music（ピアノの楽譜と鍵盤）
+# tools/pack-build/src/music.ts で生成。音は C4 = まんなかのド、# = シャープ、b = フラット。
+pack: music
+version: 2
+subject: music
+subject_title: 音楽
+course:
+  id: music
+  grade: 1
+  title: ピアノの楽譜
+units:
+  - id: music-u01
+    title: 鍵盤の場所（ドレミ）
+    skills:
+      - music:k:C4
+      - music:k:D4
+      - music:k:E4
+      - music:k:F4
+      - music:k:G4
+      - music:k:A4
+      - music:k:B4
+  - id: music-u02
+    title: ト音記号の音
+    skills:
+      - music:t:C4
+      - music:t:D4
+      - music:t:E4
+      - music:t:F4
+      - music:t:G4
+      - music:t:A4
+      - music:t:B4
+      - music:t:C5
+      - music:t:D5
+      - music:t:E5
+      - music:t:F5
+      - music:t:G5
+  - id: music-u03
+    title: ヘ音記号の音
+    skills:
+      - music:b:C4
+      - music:b:B3
+      - music:b:A3
+      - music:b:G3
+      - music:b:F3
+      - music:b:E3
+      - music:b:D3
+      - music:b:C3
+      - music:b:B2
+      - music:b:A2
+      - music:b:G2
+      - music:b:F2
+  - id: music-u04
+    title: シャープ（♯）
+    skills:
+      - music:t:F#4
+      - music:t:C#5
+      - music:t:G#4
+      - music:t:D#5
+      - music:t:A#4
+      - music:b:F#3
+      - music:b:C#3
+      - music:b:G#3
+      - music:b:D#3
+      - music:b:A#2
+  - id: music-u05
+    title: フラット（♭）
+    skills:
+      - music:t:Bb4
+      - music:t:Eb5
+      - music:t:Ab4
+      - music:t:Db5
+      - music:t:Gb4
+      - music:b:Bb2
+      - music:b:Eb3
+      - music:b:Ab3
+      - music:b:Db3
+      - music:b:Gb3
+  - id: music-u06
+    title: 2つの音（2和音）
+    skills:
+      - music:t:C4-E4
+      - music:t:D4-F4
+      - music:t:E4-G4
+      - music:t:F4-A4
+      - music:t:G4-B4
+      - music:t:C4-G4
+      - music:b:C3-E3
+      - music:b:F3-A3
+      - music:b:G3-B3
+      - music:b:C3-G3
+  - id: music-u07
+    title: 3つの音（3和音）
+    skills:
+      - music:t:C4-E4-G4
+      - music:t:F4-A4-C5
+      - music:t:G4-B4-D5
+      - music:t:A4-C5-E5
+      - music:t:D4-F4-A4
+      - music:t:E4-G4-B4
+      - music:b:C3-E3-G3
+      - music:b:F2-A2-C3
+      - music:b:G2-B2-D3
+  - id: music-u08
+    title: 3和音（♯・♭つき）
+    skills:
+      - music:t:D4-F#4-A4
+      - music:t:E4-G#4-B4
+      - music:t:G4-Bb4-D5
+      - music:t:C4-Eb4-G4
+skills:
+  - id: music:k:C4
+    char: ド
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:C4
+    char: まんなかのド
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:k:D4
+    char: レ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:D4
+    char: レ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:k:E4
+    char: ミ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:E4
+    char: ミ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:k:F4
+    char: ファ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:F4
+    char: ファ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:k:G4
+    char: ソ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:G4
+    char: ソ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:k:A4
+    char: ラ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:A4
+    char: ラ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:k:B4
+    char: シ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:B4
+    char: シ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:C5
+    char: たかいド
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:D5
+    char: たかいレ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:E5
+    char: たかいミ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:F5
+    char: たかいファ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:G5
+    char: たかいソ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:C4
+    char: まんなかのド
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:B3
+    char: シ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:A3
+    char: ラ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:G3
+    char: ソ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:F3
+    char: ファ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:E3
+    char: ミ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:D3
+    char: レ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:C3
+    char: ド
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:B2
+    char: ひくいシ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:A2
+    char: ひくいラ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:G2
+    char: ひくいソ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:F2
+    char: ひくいファ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:F#4
+    char: ファ♯
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:C#5
+    char: ド♯
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:G#4
+    char: ソ♯
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:D#5
+    char: レ♯
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:A#4
+    char: ラ♯
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:F#3
+    char: ファ♯
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:C#3
+    char: ド♯
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:G#3
+    char: ソ♯
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:D#3
+    char: レ♯
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:A#2
+    char: ラ♯
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:Bb4
+    char: シ♭
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:Eb5
+    char: ミ♭
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:Ab4
+    char: ラ♭
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:Db5
+    char: レ♭
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:Gb4
+    char: ソ♭
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:Bb2
+    char: シ♭
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:Eb3
+    char: ミ♭
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:Ab3
+    char: ラ♭
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:Db3
+    char: レ♭
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:Gb3
+    char: ソ♭
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:C4-E4
+    char: ド・ミ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:D4-F4
+    char: レ・ファ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:E4-G4
+    char: ミ・ソ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:F4-A4
+    char: ファ・ラ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:G4-B4
+    char: ソ・シ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:C4-G4
+    char: ド・ソ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:C3-E3
+    char: ド・ミ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:F3-A3
+    char: ファ・ラ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:G3-B3
+    char: ソ・シ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:C3-G3
+    char: ド・ソ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:C4-E4-G4
+    char: ド・ミ・ソ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:F4-A4-C5
+    char: ファ・ラ・ド
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:G4-B4-D5
+    char: ソ・シ・レ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:A4-C5-E5
+    char: ラ・ド・ミ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:D4-F4-A4
+    char: レ・ファ・ラ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:E4-G4-B4
+    char: ミ・ソ・シ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:C3-E3-G3
+    char: ド・ミ・ソ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:F2-A2-C3
+    char: ファ・ラ・ド
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:b:G2-B2-D3
+    char: ソ・シ・レ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:D4-F#4-A4
+    char: レ・ファ♯・ラ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:E4-G#4-B4
+    char: ミ・ソ♯・シ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:G4-Bb4-D5
+    char: ソ・シ♭・レ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+  - id: music:t:C4-Eb4-G4
+    char: ド・ミ♭・ソ
+    grade: 1
+    readings:
+      on: []
+      kun: []
+items:
+  - id: m-k-C4-learn
+    type: music.learn
+    skills:
+      - music:k:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      notes:
+        - C4
+      show: key
+    reviewed: true
+  - id: m-k-C4-key
+    type: music.key
+    skills:
+      - music:k:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      notes:
+        - C4
+      show: name
+    reviewed: true
+  - id: m-k-C4-name1
+    type: music.name
+    skills:
+      - music:k:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      notes:
+        - C4
+      show: key
+    reviewed: true
+  - id: m-k-C4-name2
+    type: music.name
+    skills:
+      - music:k:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      notes:
+        - C5
+      show: key
+    reviewed: true
+  - id: m-k-D4-learn
+    type: music.learn
+    skills:
+      - music:k:D4
+    prompt: ""
+    answer:
+      - レ
+    data:
+      notes:
+        - D4
+      show: key
+    reviewed: true
+  - id: m-k-D4-key
+    type: music.key
+    skills:
+      - music:k:D4
+    prompt: ""
+    answer:
+      - レ
+    data:
+      notes:
+        - D4
+      show: name
+    reviewed: true
+  - id: m-k-D4-name1
+    type: music.name
+    skills:
+      - music:k:D4
+    prompt: ""
+    answer:
+      - レ
+    data:
+      notes:
+        - D4
+      show: key
+    reviewed: true
+  - id: m-k-D4-name2
+    type: music.name
+    skills:
+      - music:k:D4
+    prompt: ""
+    answer:
+      - レ
+    data:
+      notes:
+        - D5
+      show: key
+    reviewed: true
+  - id: m-k-E4-learn
+    type: music.learn
+    skills:
+      - music:k:E4
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      notes:
+        - E4
+      show: key
+    reviewed: true
+  - id: m-k-E4-key
+    type: music.key
+    skills:
+      - music:k:E4
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      notes:
+        - E4
+      show: name
+    reviewed: true
+  - id: m-k-E4-name1
+    type: music.name
+    skills:
+      - music:k:E4
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      notes:
+        - E4
+      show: key
+    reviewed: true
+  - id: m-k-E4-name2
+    type: music.name
+    skills:
+      - music:k:E4
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      notes:
+        - E5
+      show: key
+    reviewed: true
+  - id: m-k-F4-learn
+    type: music.learn
+    skills:
+      - music:k:F4
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      notes:
+        - F4
+      show: key
+    reviewed: true
+  - id: m-k-F4-key
+    type: music.key
+    skills:
+      - music:k:F4
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      notes:
+        - F4
+      show: name
+    reviewed: true
+  - id: m-k-F4-name1
+    type: music.name
+    skills:
+      - music:k:F4
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      notes:
+        - F4
+      show: key
+    reviewed: true
+  - id: m-k-F4-name2
+    type: music.name
+    skills:
+      - music:k:F4
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      notes:
+        - F5
+      show: key
+    reviewed: true
+  - id: m-k-G4-learn
+    type: music.learn
+    skills:
+      - music:k:G4
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      notes:
+        - G4
+      show: key
+    reviewed: true
+  - id: m-k-G4-key
+    type: music.key
+    skills:
+      - music:k:G4
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      notes:
+        - G4
+      show: name
+    reviewed: true
+  - id: m-k-G4-name1
+    type: music.name
+    skills:
+      - music:k:G4
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      notes:
+        - G4
+      show: key
+    reviewed: true
+  - id: m-k-G4-name2
+    type: music.name
+    skills:
+      - music:k:G4
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      notes:
+        - G5
+      show: key
+    reviewed: true
+  - id: m-k-A4-learn
+    type: music.learn
+    skills:
+      - music:k:A4
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      notes:
+        - A4
+      show: key
+    reviewed: true
+  - id: m-k-A4-key
+    type: music.key
+    skills:
+      - music:k:A4
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      notes:
+        - A4
+      show: name
+    reviewed: true
+  - id: m-k-A4-name1
+    type: music.name
+    skills:
+      - music:k:A4
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      notes:
+        - A4
+      show: key
+    reviewed: true
+  - id: m-k-A4-name2
+    type: music.name
+    skills:
+      - music:k:A4
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      notes:
+        - A5
+      show: key
+    reviewed: true
+  - id: m-k-B4-learn
+    type: music.learn
+    skills:
+      - music:k:B4
+    prompt: ""
+    answer:
+      - シ
+    data:
+      notes:
+        - B4
+      show: key
+    reviewed: true
+  - id: m-k-B4-key
+    type: music.key
+    skills:
+      - music:k:B4
+    prompt: ""
+    answer:
+      - シ
+    data:
+      notes:
+        - B4
+      show: name
+    reviewed: true
+  - id: m-k-B4-name1
+    type: music.name
+    skills:
+      - music:k:B4
+    prompt: ""
+    answer:
+      - シ
+    data:
+      notes:
+        - B4
+      show: key
+    reviewed: true
+  - id: m-k-B4-name2
+    type: music.name
+    skills:
+      - music:k:B4
+    prompt: ""
+    answer:
+      - シ
+    data:
+      notes:
+        - B5
+      show: key
+    reviewed: true
+  - id: m-t-C4-learn
+    type: music.learn
+    skills:
+      - music:t:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: treble
+      notes:
+        - C4
+      show: staff
+    reviewed: true
+  - id: m-t-C4-key
+    type: music.key
+    skills:
+      - music:t:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: treble
+      notes:
+        - C4
+      show: staff
+    reviewed: true
+  - id: m-t-C4-name
+    type: music.name
+    skills:
+      - music:t:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: treble
+      notes:
+        - C4
+      show: staff
+    reviewed: true
+  - id: m-t-C4-staff
+    type: music.staff
+    skills:
+      - music:t:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: treble
+      notes:
+        - C4
+      show: name
+      choices:
+        - - C4
+        - - D4
+        - - B3
+        - - E4
+    reviewed: true
+  - id: m-t-C4-staff-key
+    type: music.staff
+    skills:
+      - music:t:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: treble
+      notes:
+        - C4
+      show: key
+      choices:
+        - - C4
+        - - D4
+        - - B3
+        - - E4
+    reviewed: true
+  - id: m-t-D4-learn
+    type: music.learn
+    skills:
+      - music:t:D4
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: treble
+      notes:
+        - D4
+      show: staff
+    reviewed: true
+  - id: m-t-D4-key
+    type: music.key
+    skills:
+      - music:t:D4
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: treble
+      notes:
+        - D4
+      show: staff
+    reviewed: true
+  - id: m-t-D4-name
+    type: music.name
+    skills:
+      - music:t:D4
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: treble
+      notes:
+        - D4
+      show: staff
+    reviewed: true
+  - id: m-t-D4-staff
+    type: music.staff
+    skills:
+      - music:t:D4
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: treble
+      notes:
+        - D4
+      show: name
+      choices:
+        - - D4
+        - - E4
+        - - C4
+        - - F4
+    reviewed: true
+  - id: m-t-D4-staff-key
+    type: music.staff
+    skills:
+      - music:t:D4
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: treble
+      notes:
+        - D4
+      show: key
+      choices:
+        - - D4
+        - - E4
+        - - C4
+        - - F4
+    reviewed: true
+  - id: m-t-E4-learn
+    type: music.learn
+    skills:
+      - music:t:E4
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: treble
+      notes:
+        - E4
+      show: staff
+    reviewed: true
+  - id: m-t-E4-key
+    type: music.key
+    skills:
+      - music:t:E4
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: treble
+      notes:
+        - E4
+      show: staff
+    reviewed: true
+  - id: m-t-E4-name
+    type: music.name
+    skills:
+      - music:t:E4
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: treble
+      notes:
+        - E4
+      show: staff
+    reviewed: true
+  - id: m-t-E4-staff
+    type: music.staff
+    skills:
+      - music:t:E4
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: treble
+      notes:
+        - E4
+      show: name
+      choices:
+        - - E4
+        - - F4
+        - - D4
+        - - G4
+    reviewed: true
+  - id: m-t-E4-staff-key
+    type: music.staff
+    skills:
+      - music:t:E4
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: treble
+      notes:
+        - E4
+      show: key
+      choices:
+        - - E4
+        - - F4
+        - - D4
+        - - G4
+    reviewed: true
+  - id: m-t-F4-learn
+    type: music.learn
+    skills:
+      - music:t:F4
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: treble
+      notes:
+        - F4
+      show: staff
+    reviewed: true
+  - id: m-t-F4-key
+    type: music.key
+    skills:
+      - music:t:F4
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: treble
+      notes:
+        - F4
+      show: staff
+    reviewed: true
+  - id: m-t-F4-name
+    type: music.name
+    skills:
+      - music:t:F4
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: treble
+      notes:
+        - F4
+      show: staff
+    reviewed: true
+  - id: m-t-F4-staff
+    type: music.staff
+    skills:
+      - music:t:F4
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: treble
+      notes:
+        - F4
+      show: name
+      choices:
+        - - F4
+        - - G4
+        - - E4
+        - - A4
+    reviewed: true
+  - id: m-t-F4-staff-key
+    type: music.staff
+    skills:
+      - music:t:F4
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: treble
+      notes:
+        - F4
+      show: key
+      choices:
+        - - F4
+        - - G4
+        - - E4
+        - - A4
+    reviewed: true
+  - id: m-t-G4-learn
+    type: music.learn
+    skills:
+      - music:t:G4
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: treble
+      notes:
+        - G4
+      show: staff
+    reviewed: true
+  - id: m-t-G4-key
+    type: music.key
+    skills:
+      - music:t:G4
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: treble
+      notes:
+        - G4
+      show: staff
+    reviewed: true
+  - id: m-t-G4-name
+    type: music.name
+    skills:
+      - music:t:G4
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: treble
+      notes:
+        - G4
+      show: staff
+    reviewed: true
+  - id: m-t-G4-staff
+    type: music.staff
+    skills:
+      - music:t:G4
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: treble
+      notes:
+        - G4
+      show: name
+      choices:
+        - - G4
+        - - A4
+        - - F4
+        - - B4
+    reviewed: true
+  - id: m-t-G4-staff-key
+    type: music.staff
+    skills:
+      - music:t:G4
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: treble
+      notes:
+        - G4
+      show: key
+      choices:
+        - - G4
+        - - A4
+        - - F4
+        - - B4
+    reviewed: true
+  - id: m-t-A4-learn
+    type: music.learn
+    skills:
+      - music:t:A4
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: treble
+      notes:
+        - A4
+      show: staff
+    reviewed: true
+  - id: m-t-A4-key
+    type: music.key
+    skills:
+      - music:t:A4
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: treble
+      notes:
+        - A4
+      show: staff
+    reviewed: true
+  - id: m-t-A4-name
+    type: music.name
+    skills:
+      - music:t:A4
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: treble
+      notes:
+        - A4
+      show: staff
+    reviewed: true
+  - id: m-t-A4-staff
+    type: music.staff
+    skills:
+      - music:t:A4
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: treble
+      notes:
+        - A4
+      show: name
+      choices:
+        - - A4
+        - - B4
+        - - G4
+        - - C5
+    reviewed: true
+  - id: m-t-A4-staff-key
+    type: music.staff
+    skills:
+      - music:t:A4
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: treble
+      notes:
+        - A4
+      show: key
+      choices:
+        - - A4
+        - - B4
+        - - G4
+        - - C5
+    reviewed: true
+  - id: m-t-B4-learn
+    type: music.learn
+    skills:
+      - music:t:B4
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: treble
+      notes:
+        - B4
+      show: staff
+    reviewed: true
+  - id: m-t-B4-key
+    type: music.key
+    skills:
+      - music:t:B4
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: treble
+      notes:
+        - B4
+      show: staff
+    reviewed: true
+  - id: m-t-B4-name
+    type: music.name
+    skills:
+      - music:t:B4
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: treble
+      notes:
+        - B4
+      show: staff
+    reviewed: true
+  - id: m-t-B4-staff
+    type: music.staff
+    skills:
+      - music:t:B4
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: treble
+      notes:
+        - B4
+      show: name
+      choices:
+        - - B4
+        - - C5
+        - - A4
+        - - D5
+    reviewed: true
+  - id: m-t-B4-staff-key
+    type: music.staff
+    skills:
+      - music:t:B4
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: treble
+      notes:
+        - B4
+      show: key
+      choices:
+        - - B4
+        - - C5
+        - - A4
+        - - D5
+    reviewed: true
+  - id: m-t-C5-learn
+    type: music.learn
+    skills:
+      - music:t:C5
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: treble
+      notes:
+        - C5
+      show: staff
+    reviewed: true
+  - id: m-t-C5-key
+    type: music.key
+    skills:
+      - music:t:C5
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: treble
+      notes:
+        - C5
+      show: staff
+    reviewed: true
+  - id: m-t-C5-name
+    type: music.name
+    skills:
+      - music:t:C5
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: treble
+      notes:
+        - C5
+      show: staff
+    reviewed: true
+  - id: m-t-C5-staff
+    type: music.staff
+    skills:
+      - music:t:C5
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: treble
+      notes:
+        - C5
+      show: name
+      choices:
+        - - C5
+        - - D5
+        - - B4
+        - - E5
+    reviewed: true
+  - id: m-t-C5-staff-key
+    type: music.staff
+    skills:
+      - music:t:C5
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: treble
+      notes:
+        - C5
+      show: key
+      choices:
+        - - C5
+        - - D5
+        - - B4
+        - - E5
+    reviewed: true
+  - id: m-t-D5-learn
+    type: music.learn
+    skills:
+      - music:t:D5
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: treble
+      notes:
+        - D5
+      show: staff
+    reviewed: true
+  - id: m-t-D5-key
+    type: music.key
+    skills:
+      - music:t:D5
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: treble
+      notes:
+        - D5
+      show: staff
+    reviewed: true
+  - id: m-t-D5-name
+    type: music.name
+    skills:
+      - music:t:D5
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: treble
+      notes:
+        - D5
+      show: staff
+    reviewed: true
+  - id: m-t-D5-staff
+    type: music.staff
+    skills:
+      - music:t:D5
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: treble
+      notes:
+        - D5
+      show: name
+      choices:
+        - - D5
+        - - E5
+        - - C5
+        - - F5
+    reviewed: true
+  - id: m-t-D5-staff-key
+    type: music.staff
+    skills:
+      - music:t:D5
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: treble
+      notes:
+        - D5
+      show: key
+      choices:
+        - - D5
+        - - E5
+        - - C5
+        - - F5
+    reviewed: true
+  - id: m-t-E5-learn
+    type: music.learn
+    skills:
+      - music:t:E5
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: treble
+      notes:
+        - E5
+      show: staff
+    reviewed: true
+  - id: m-t-E5-key
+    type: music.key
+    skills:
+      - music:t:E5
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: treble
+      notes:
+        - E5
+      show: staff
+    reviewed: true
+  - id: m-t-E5-name
+    type: music.name
+    skills:
+      - music:t:E5
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: treble
+      notes:
+        - E5
+      show: staff
+    reviewed: true
+  - id: m-t-E5-staff
+    type: music.staff
+    skills:
+      - music:t:E5
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: treble
+      notes:
+        - E5
+      show: name
+      choices:
+        - - E5
+        - - F5
+        - - D5
+        - - G5
+    reviewed: true
+  - id: m-t-E5-staff-key
+    type: music.staff
+    skills:
+      - music:t:E5
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: treble
+      notes:
+        - E5
+      show: key
+      choices:
+        - - E5
+        - - F5
+        - - D5
+        - - G5
+    reviewed: true
+  - id: m-t-F5-learn
+    type: music.learn
+    skills:
+      - music:t:F5
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: treble
+      notes:
+        - F5
+      show: staff
+    reviewed: true
+  - id: m-t-F5-key
+    type: music.key
+    skills:
+      - music:t:F5
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: treble
+      notes:
+        - F5
+      show: staff
+    reviewed: true
+  - id: m-t-F5-name
+    type: music.name
+    skills:
+      - music:t:F5
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: treble
+      notes:
+        - F5
+      show: staff
+    reviewed: true
+  - id: m-t-F5-staff
+    type: music.staff
+    skills:
+      - music:t:F5
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: treble
+      notes:
+        - F5
+      show: name
+      choices:
+        - - F5
+        - - G5
+        - - E5
+        - - A5
+    reviewed: true
+  - id: m-t-F5-staff-key
+    type: music.staff
+    skills:
+      - music:t:F5
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: treble
+      notes:
+        - F5
+      show: key
+      choices:
+        - - F5
+        - - G5
+        - - E5
+        - - A5
+    reviewed: true
+  - id: m-t-G5-learn
+    type: music.learn
+    skills:
+      - music:t:G5
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: treble
+      notes:
+        - G5
+      show: staff
+    reviewed: true
+  - id: m-t-G5-key
+    type: music.key
+    skills:
+      - music:t:G5
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: treble
+      notes:
+        - G5
+      show: staff
+    reviewed: true
+  - id: m-t-G5-name
+    type: music.name
+    skills:
+      - music:t:G5
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: treble
+      notes:
+        - G5
+      show: staff
+    reviewed: true
+  - id: m-t-G5-staff
+    type: music.staff
+    skills:
+      - music:t:G5
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: treble
+      notes:
+        - G5
+      show: name
+      choices:
+        - - G5
+        - - A5
+        - - F5
+        - - B5
+    reviewed: true
+  - id: m-t-G5-staff-key
+    type: music.staff
+    skills:
+      - music:t:G5
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: treble
+      notes:
+        - G5
+      show: key
+      choices:
+        - - G5
+        - - A5
+        - - F5
+        - - B5
+    reviewed: true
+  - id: m-b-C4-learn
+    type: music.learn
+    skills:
+      - music:b:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: bass
+      notes:
+        - C4
+      show: staff
+    reviewed: true
+  - id: m-b-C4-key
+    type: music.key
+    skills:
+      - music:b:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: bass
+      notes:
+        - C4
+      show: staff
+    reviewed: true
+  - id: m-b-C4-name
+    type: music.name
+    skills:
+      - music:b:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: bass
+      notes:
+        - C4
+      show: staff
+    reviewed: true
+  - id: m-b-C4-staff
+    type: music.staff
+    skills:
+      - music:b:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: bass
+      notes:
+        - C4
+      show: name
+      choices:
+        - - C4
+        - - D4
+        - - B3
+        - - A3
+    reviewed: true
+  - id: m-b-C4-staff-key
+    type: music.staff
+    skills:
+      - music:b:C4
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: bass
+      notes:
+        - C4
+      show: key
+      choices:
+        - - C4
+        - - D4
+        - - B3
+        - - A3
+    reviewed: true
+  - id: m-b-B3-learn
+    type: music.learn
+    skills:
+      - music:b:B3
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: bass
+      notes:
+        - B3
+      show: staff
+    reviewed: true
+  - id: m-b-B3-key
+    type: music.key
+    skills:
+      - music:b:B3
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: bass
+      notes:
+        - B3
+      show: staff
+    reviewed: true
+  - id: m-b-B3-name
+    type: music.name
+    skills:
+      - music:b:B3
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: bass
+      notes:
+        - B3
+      show: staff
+    reviewed: true
+  - id: m-b-B3-staff
+    type: music.staff
+    skills:
+      - music:b:B3
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: bass
+      notes:
+        - B3
+      show: name
+      choices:
+        - - B3
+        - - C4
+        - - A3
+        - - D4
+    reviewed: true
+  - id: m-b-B3-staff-key
+    type: music.staff
+    skills:
+      - music:b:B3
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: bass
+      notes:
+        - B3
+      show: key
+      choices:
+        - - B3
+        - - C4
+        - - A3
+        - - D4
+    reviewed: true
+  - id: m-b-A3-learn
+    type: music.learn
+    skills:
+      - music:b:A3
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: bass
+      notes:
+        - A3
+      show: staff
+    reviewed: true
+  - id: m-b-A3-key
+    type: music.key
+    skills:
+      - music:b:A3
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: bass
+      notes:
+        - A3
+      show: staff
+    reviewed: true
+  - id: m-b-A3-name
+    type: music.name
+    skills:
+      - music:b:A3
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: bass
+      notes:
+        - A3
+      show: staff
+    reviewed: true
+  - id: m-b-A3-staff
+    type: music.staff
+    skills:
+      - music:b:A3
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: bass
+      notes:
+        - A3
+      show: name
+      choices:
+        - - A3
+        - - B3
+        - - G3
+        - - C4
+    reviewed: true
+  - id: m-b-A3-staff-key
+    type: music.staff
+    skills:
+      - music:b:A3
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: bass
+      notes:
+        - A3
+      show: key
+      choices:
+        - - A3
+        - - B3
+        - - G3
+        - - C4
+    reviewed: true
+  - id: m-b-G3-learn
+    type: music.learn
+    skills:
+      - music:b:G3
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: bass
+      notes:
+        - G3
+      show: staff
+    reviewed: true
+  - id: m-b-G3-key
+    type: music.key
+    skills:
+      - music:b:G3
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: bass
+      notes:
+        - G3
+      show: staff
+    reviewed: true
+  - id: m-b-G3-name
+    type: music.name
+    skills:
+      - music:b:G3
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: bass
+      notes:
+        - G3
+      show: staff
+    reviewed: true
+  - id: m-b-G3-staff
+    type: music.staff
+    skills:
+      - music:b:G3
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: bass
+      notes:
+        - G3
+      show: name
+      choices:
+        - - G3
+        - - A3
+        - - F3
+        - - B3
+    reviewed: true
+  - id: m-b-G3-staff-key
+    type: music.staff
+    skills:
+      - music:b:G3
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: bass
+      notes:
+        - G3
+      show: key
+      choices:
+        - - G3
+        - - A3
+        - - F3
+        - - B3
+    reviewed: true
+  - id: m-b-F3-learn
+    type: music.learn
+    skills:
+      - music:b:F3
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: bass
+      notes:
+        - F3
+      show: staff
+    reviewed: true
+  - id: m-b-F3-key
+    type: music.key
+    skills:
+      - music:b:F3
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: bass
+      notes:
+        - F3
+      show: staff
+    reviewed: true
+  - id: m-b-F3-name
+    type: music.name
+    skills:
+      - music:b:F3
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: bass
+      notes:
+        - F3
+      show: staff
+    reviewed: true
+  - id: m-b-F3-staff
+    type: music.staff
+    skills:
+      - music:b:F3
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: bass
+      notes:
+        - F3
+      show: name
+      choices:
+        - - F3
+        - - G3
+        - - E3
+        - - A3
+    reviewed: true
+  - id: m-b-F3-staff-key
+    type: music.staff
+    skills:
+      - music:b:F3
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: bass
+      notes:
+        - F3
+      show: key
+      choices:
+        - - F3
+        - - G3
+        - - E3
+        - - A3
+    reviewed: true
+  - id: m-b-E3-learn
+    type: music.learn
+    skills:
+      - music:b:E3
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: bass
+      notes:
+        - E3
+      show: staff
+    reviewed: true
+  - id: m-b-E3-key
+    type: music.key
+    skills:
+      - music:b:E3
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: bass
+      notes:
+        - E3
+      show: staff
+    reviewed: true
+  - id: m-b-E3-name
+    type: music.name
+    skills:
+      - music:b:E3
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: bass
+      notes:
+        - E3
+      show: staff
+    reviewed: true
+  - id: m-b-E3-staff
+    type: music.staff
+    skills:
+      - music:b:E3
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: bass
+      notes:
+        - E3
+      show: name
+      choices:
+        - - E3
+        - - F3
+        - - D3
+        - - G3
+    reviewed: true
+  - id: m-b-E3-staff-key
+    type: music.staff
+    skills:
+      - music:b:E3
+    prompt: ""
+    answer:
+      - ミ
+    data:
+      clef: bass
+      notes:
+        - E3
+      show: key
+      choices:
+        - - E3
+        - - F3
+        - - D3
+        - - G3
+    reviewed: true
+  - id: m-b-D3-learn
+    type: music.learn
+    skills:
+      - music:b:D3
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: bass
+      notes:
+        - D3
+      show: staff
+    reviewed: true
+  - id: m-b-D3-key
+    type: music.key
+    skills:
+      - music:b:D3
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: bass
+      notes:
+        - D3
+      show: staff
+    reviewed: true
+  - id: m-b-D3-name
+    type: music.name
+    skills:
+      - music:b:D3
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: bass
+      notes:
+        - D3
+      show: staff
+    reviewed: true
+  - id: m-b-D3-staff
+    type: music.staff
+    skills:
+      - music:b:D3
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: bass
+      notes:
+        - D3
+      show: name
+      choices:
+        - - D3
+        - - E3
+        - - C3
+        - - F3
+    reviewed: true
+  - id: m-b-D3-staff-key
+    type: music.staff
+    skills:
+      - music:b:D3
+    prompt: ""
+    answer:
+      - レ
+    data:
+      clef: bass
+      notes:
+        - D3
+      show: key
+      choices:
+        - - D3
+        - - E3
+        - - C3
+        - - F3
+    reviewed: true
+  - id: m-b-C3-learn
+    type: music.learn
+    skills:
+      - music:b:C3
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: bass
+      notes:
+        - C3
+      show: staff
+    reviewed: true
+  - id: m-b-C3-key
+    type: music.key
+    skills:
+      - music:b:C3
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: bass
+      notes:
+        - C3
+      show: staff
+    reviewed: true
+  - id: m-b-C3-name
+    type: music.name
+    skills:
+      - music:b:C3
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: bass
+      notes:
+        - C3
+      show: staff
+    reviewed: true
+  - id: m-b-C3-staff
+    type: music.staff
+    skills:
+      - music:b:C3
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: bass
+      notes:
+        - C3
+      show: name
+      choices:
+        - - C3
+        - - D3
+        - - B2
+        - - E3
+    reviewed: true
+  - id: m-b-C3-staff-key
+    type: music.staff
+    skills:
+      - music:b:C3
+    prompt: ""
+    answer:
+      - ド
+    data:
+      clef: bass
+      notes:
+        - C3
+      show: key
+      choices:
+        - - C3
+        - - D3
+        - - B2
+        - - E3
+    reviewed: true
+  - id: m-b-B2-learn
+    type: music.learn
+    skills:
+      - music:b:B2
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: bass
+      notes:
+        - B2
+      show: staff
+    reviewed: true
+  - id: m-b-B2-key
+    type: music.key
+    skills:
+      - music:b:B2
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: bass
+      notes:
+        - B2
+      show: staff
+    reviewed: true
+  - id: m-b-B2-name
+    type: music.name
+    skills:
+      - music:b:B2
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: bass
+      notes:
+        - B2
+      show: staff
+    reviewed: true
+  - id: m-b-B2-staff
+    type: music.staff
+    skills:
+      - music:b:B2
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: bass
+      notes:
+        - B2
+      show: name
+      choices:
+        - - B2
+        - - C3
+        - - A2
+        - - D3
+    reviewed: true
+  - id: m-b-B2-staff-key
+    type: music.staff
+    skills:
+      - music:b:B2
+    prompt: ""
+    answer:
+      - シ
+    data:
+      clef: bass
+      notes:
+        - B2
+      show: key
+      choices:
+        - - B2
+        - - C3
+        - - A2
+        - - D3
+    reviewed: true
+  - id: m-b-A2-learn
+    type: music.learn
+    skills:
+      - music:b:A2
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: bass
+      notes:
+        - A2
+      show: staff
+    reviewed: true
+  - id: m-b-A2-key
+    type: music.key
+    skills:
+      - music:b:A2
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: bass
+      notes:
+        - A2
+      show: staff
+    reviewed: true
+  - id: m-b-A2-name
+    type: music.name
+    skills:
+      - music:b:A2
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: bass
+      notes:
+        - A2
+      show: staff
+    reviewed: true
+  - id: m-b-A2-staff
+    type: music.staff
+    skills:
+      - music:b:A2
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: bass
+      notes:
+        - A2
+      show: name
+      choices:
+        - - A2
+        - - B2
+        - - G2
+        - - C3
+    reviewed: true
+  - id: m-b-A2-staff-key
+    type: music.staff
+    skills:
+      - music:b:A2
+    prompt: ""
+    answer:
+      - ラ
+    data:
+      clef: bass
+      notes:
+        - A2
+      show: key
+      choices:
+        - - A2
+        - - B2
+        - - G2
+        - - C3
+    reviewed: true
+  - id: m-b-G2-learn
+    type: music.learn
+    skills:
+      - music:b:G2
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: bass
+      notes:
+        - G2
+      show: staff
+    reviewed: true
+  - id: m-b-G2-key
+    type: music.key
+    skills:
+      - music:b:G2
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: bass
+      notes:
+        - G2
+      show: staff
+    reviewed: true
+  - id: m-b-G2-name
+    type: music.name
+    skills:
+      - music:b:G2
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: bass
+      notes:
+        - G2
+      show: staff
+    reviewed: true
+  - id: m-b-G2-staff
+    type: music.staff
+    skills:
+      - music:b:G2
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: bass
+      notes:
+        - G2
+      show: name
+      choices:
+        - - G2
+        - - A2
+        - - F2
+        - - B2
+    reviewed: true
+  - id: m-b-G2-staff-key
+    type: music.staff
+    skills:
+      - music:b:G2
+    prompt: ""
+    answer:
+      - ソ
+    data:
+      clef: bass
+      notes:
+        - G2
+      show: key
+      choices:
+        - - G2
+        - - A2
+        - - F2
+        - - B2
+    reviewed: true
+  - id: m-b-F2-learn
+    type: music.learn
+    skills:
+      - music:b:F2
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: bass
+      notes:
+        - F2
+      show: staff
+    reviewed: true
+  - id: m-b-F2-key
+    type: music.key
+    skills:
+      - music:b:F2
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: bass
+      notes:
+        - F2
+      show: staff
+    reviewed: true
+  - id: m-b-F2-name
+    type: music.name
+    skills:
+      - music:b:F2
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: bass
+      notes:
+        - F2
+      show: staff
+    reviewed: true
+  - id: m-b-F2-staff
+    type: music.staff
+    skills:
+      - music:b:F2
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: bass
+      notes:
+        - F2
+      show: name
+      choices:
+        - - F2
+        - - G2
+        - - E2
+        - - A2
+    reviewed: true
+  - id: m-b-F2-staff-key
+    type: music.staff
+    skills:
+      - music:b:F2
+    prompt: ""
+    answer:
+      - ファ
+    data:
+      clef: bass
+      notes:
+        - F2
+      show: key
+      choices:
+        - - F2
+        - - G2
+        - - E2
+        - - A2
+    reviewed: true
+  - id: m-t-F#4-learn
+    type: music.learn
+    skills:
+      - music:t:F#4
+    prompt: ""
+    answer:
+      - ファ♯
+    data:
+      clef: treble
+      notes:
+        - F#4
+      show: staff
+    reviewed: true
+  - id: m-t-F#4-key
+    type: music.key
+    skills:
+      - music:t:F#4
+    prompt: ""
+    answer:
+      - ファ♯
+    data:
+      clef: treble
+      notes:
+        - F#4
+      show: staff
+    reviewed: true
+  - id: m-t-F#4-name
+    type: music.name
+    skills:
+      - music:t:F#4
+    prompt: ""
+    answer:
+      - ファ♯
+    data:
+      clef: treble
+      notes:
+        - F#4
+      show: staff
+      choices:
+        - - F#4
+        - - F4
+        - - G#4
+        - - G4
+    reviewed: true
+  - id: m-t-F#4-staff
+    type: music.staff
+    skills:
+      - music:t:F#4
+    prompt: ""
+    answer:
+      - ファ♯
+    data:
+      clef: treble
+      notes:
+        - F#4
+      show: name
+      choices:
+        - - F#4
+        - - F4
+        - - G#4
+        - - G4
+    reviewed: true
+  - id: m-t-F#4-staff-key
+    type: music.staff
+    skills:
+      - music:t:F#4
+    prompt: ""
+    answer:
+      - ファ♯
+    data:
+      clef: treble
+      notes:
+        - F#4
+      show: key
+      choices:
+        - - F#4
+        - - F4
+        - - G#4
+        - - G4
+    reviewed: true
+  - id: m-t-C#5-learn
+    type: music.learn
+    skills:
+      - music:t:C#5
+    prompt: ""
+    answer:
+      - ド♯
+    data:
+      clef: treble
+      notes:
+        - C#5
+      show: staff
+    reviewed: true
+  - id: m-t-C#5-key
+    type: music.key
+    skills:
+      - music:t:C#5
+    prompt: ""
+    answer:
+      - ド♯
+    data:
+      clef: treble
+      notes:
+        - C#5
+      show: staff
+    reviewed: true
+  - id: m-t-C#5-name
+    type: music.name
+    skills:
+      - music:t:C#5
+    prompt: ""
+    answer:
+      - ド♯
+    data:
+      clef: treble
+      notes:
+        - C#5
+      show: staff
+      choices:
+        - - C#5
+        - - C5
+        - - D#5
+        - - D5
+    reviewed: true
+  - id: m-t-C#5-staff
+    type: music.staff
+    skills:
+      - music:t:C#5
+    prompt: ""
+    answer:
+      - ド♯
+    data:
+      clef: treble
+      notes:
+        - C#5
+      show: name
+      choices:
+        - - C#5
+        - - C5
+        - - D#5
+        - - D5
+    reviewed: true
+  - id: m-t-C#5-staff-key
+    type: music.staff
+    skills:
+      - music:t:C#5
+    prompt: ""
+    answer:
+      - ド♯
+    data:
+      clef: treble
+      notes:
+        - C#5
+      show: key
+      choices:
+        - - C#5
+        - - C5
+        - - D#5
+        - - D5
+    reviewed: true
+  - id: m-t-G#4-learn
+    type: music.learn
+    skills:
+      - music:t:G#4
+    prompt: ""
+    answer:
+      - ソ♯
+    data:
+      clef: treble
+      notes:
+        - G#4
+      show: staff
+    reviewed: true
+  - id: m-t-G#4-key
+    type: music.key
+    skills:
+      - music:t:G#4
+    prompt: ""
+    answer:
+      - ソ♯
+    data:
+      clef: treble
+      notes:
+        - G#4
+      show: staff
+    reviewed: true
+  - id: m-t-G#4-name
+    type: music.name
+    skills:
+      - music:t:G#4
+    prompt: ""
+    answer:
+      - ソ♯
+    data:
+      clef: treble
+      notes:
+        - G#4
+      show: staff
+      choices:
+        - - G#4
+        - - G4
+        - - A#4
+        - - A4
+    reviewed: true
+  - id: m-t-G#4-staff
+    type: music.staff
+    skills:
+      - music:t:G#4
+    prompt: ""
+    answer:
+      - ソ♯
+    data:
+      clef: treble
+      notes:
+        - G#4
+      show: name
+      choices:
+        - - G#4
+        - - G4
+        - - A#4
+        - - A4
+    reviewed: true
+  - id: m-t-G#4-staff-key
+    type: music.staff
+    skills:
+      - music:t:G#4
+    prompt: ""
+    answer:
+      - ソ♯
+    data:
+      clef: treble
+      notes:
+        - G#4
+      show: key
+      choices:
+        - - G#4
+        - - G4
+        - - A#4
+        - - A4
+    reviewed: true
+  - id: m-t-D#5-learn
+    type: music.learn
+    skills:
+      - music:t:D#5
+    prompt: ""
+    answer:
+      - レ♯
+    data:
+      clef: treble
+      notes:
+        - D#5
+      show: staff
+    reviewed: true
+  - id: m-t-D#5-key
+    type: music.key
+    skills:
+      - music:t:D#5
+    prompt: ""
+    answer:
+      - レ♯
+    data:
+      clef: treble
+      notes:
+        - D#5
+      show: staff
+    reviewed: true
+  - id: m-t-D#5-name
+    type: music.name
+    skills:
+      - music:t:D#5
+    prompt: ""
+    answer:
+      - レ♯
+    data:
+      clef: treble
+      notes:
+        - D#5
+      show: staff
+      choices:
+        - - D#5
+        - - D5
+        - - F#5
+        - - E5
+    reviewed: true
+  - id: m-t-D#5-staff
+    type: music.staff
+    skills:
+      - music:t:D#5
+    prompt: ""
+    answer:
+      - レ♯
+    data:
+      clef: treble
+      notes:
+        - D#5
+      show: name
+      choices:
+        - - D#5
+        - - D5
+        - - F#5
+        - - E5
+    reviewed: true
+  - id: m-t-D#5-staff-key
+    type: music.staff
+    skills:
+      - music:t:D#5
+    prompt: ""
+    answer:
+      - レ♯
+    data:
+      clef: treble
+      notes:
+        - D#5
+      show: key
+      choices:
+        - - D#5
+        - - D5
+        - - F#5
+        - - E5
+    reviewed: true
+  - id: m-t-A#4-learn
+    type: music.learn
+    skills:
+      - music:t:A#4
+    prompt: ""
+    answer:
+      - ラ♯
+    data:
+      clef: treble
+      notes:
+        - A#4
+      show: staff
+    reviewed: true
+  - id: m-t-A#4-key
+    type: music.key
+    skills:
+      - music:t:A#4
+    prompt: ""
+    answer:
+      - ラ♯
+    data:
+      clef: treble
+      notes:
+        - A#4
+      show: staff
+    reviewed: true
+  - id: m-t-A#4-name
+    type: music.name
+    skills:
+      - music:t:A#4
+    prompt: ""
+    answer:
+      - ラ♯
+    data:
+      clef: treble
+      notes:
+        - A#4
+      show: staff
+      choices:
+        - - A#4
+        - - A4
+        - - C#5
+        - - B4
+    reviewed: true
+  - id: m-t-A#4-staff
+    type: music.staff
+    skills:
+      - music:t:A#4
+    prompt: ""
+    answer:
+      - ラ♯
+    data:
+      clef: treble
+      notes:
+        - A#4
+      show: name
+      choices:
+        - - A#4
+        - - A4
+        - - C#5
+        - - B4
+    reviewed: true
+  - id: m-t-A#4-staff-key
+    type: music.staff
+    skills:
+      - music:t:A#4
+    prompt: ""
+    answer:
+      - ラ♯
+    data:
+      clef: treble
+      notes:
+        - A#4
+      show: key
+      choices:
+        - - A#4
+        - - A4
+        - - C#5
+        - - B4
+    reviewed: true
+  - id: m-b-F#3-learn
+    type: music.learn
+    skills:
+      - music:b:F#3
+    prompt: ""
+    answer:
+      - ファ♯
+    data:
+      clef: bass
+      notes:
+        - F#3
+      show: staff
+    reviewed: true
+  - id: m-b-F#3-key
+    type: music.key
+    skills:
+      - music:b:F#3
+    prompt: ""
+    answer:
+      - ファ♯
+    data:
+      clef: bass
+      notes:
+        - F#3
+      show: staff
+    reviewed: true
+  - id: m-b-F#3-name
+    type: music.name
+    skills:
+      - music:b:F#3
+    prompt: ""
+    answer:
+      - ファ♯
+    data:
+      clef: bass
+      notes:
+        - F#3
+      show: staff
+      choices:
+        - - F#3
+        - - F3
+        - - G#3
+        - - G3
+    reviewed: true
+  - id: m-b-F#3-staff
+    type: music.staff
+    skills:
+      - music:b:F#3
+    prompt: ""
+    answer:
+      - ファ♯
+    data:
+      clef: bass
+      notes:
+        - F#3
+      show: name
+      choices:
+        - - F#3
+        - - F3
+        - - G#3
+        - - G3
+    reviewed: true
+  - id: m-b-F#3-staff-key
+    type: music.staff
+    skills:
+      - music:b:F#3
+    prompt: ""
+    answer:
+      - ファ♯
+    data:
+      clef: bass
+      notes:
+        - F#3
+      show: key
+      choices:
+        - - F#3
+        - - F3
+        - - G#3
+        - - G3
+    reviewed: true
+  - id: m-b-C#3-learn
+    type: music.learn
+    skills:
+      - music:b:C#3
+    prompt: ""
+    answer:
+      - ド♯
+    data:
+      clef: bass
+      notes:
+        - C#3
+      show: staff
+    reviewed: true
+  - id: m-b-C#3-key
+    type: music.key
+    skills:
+      - music:b:C#3
+    prompt: ""
+    answer:
+      - ド♯
+    data:
+      clef: bass
+      notes:
+        - C#3
+      show: staff
+    reviewed: true
+  - id: m-b-C#3-name
+    type: music.name
+    skills:
+      - music:b:C#3
+    prompt: ""
+    answer:
+      - ド♯
+    data:
+      clef: bass
+      notes:
+        - C#3
+      show: staff
+      choices:
+        - - C#3
+        - - C3
+        - - D#3
+        - - D3
+    reviewed: true
+  - id: m-b-C#3-staff
+    type: music.staff
+    skills:
+      - music:b:C#3
+    prompt: ""
+    answer:
+      - ド♯
+    data:
+      clef: bass
+      notes:
+        - C#3
+      show: name
+      choices:
+        - - C#3
+        - - C3
+        - - D#3
+        - - D3
+    reviewed: true
+  - id: m-b-C#3-staff-key
+    type: music.staff
+    skills:
+      - music:b:C#3
+    prompt: ""
+    answer:
+      - ド♯
+    data:
+      clef: bass
+      notes:
+        - C#3
+      show: key
+      choices:
+        - - C#3
+        - - C3
+        - - D#3
+        - - D3
+    reviewed: true
+  - id: m-b-G#3-learn
+    type: music.learn
+    skills:
+      - music:b:G#3
+    prompt: ""
+    answer:
+      - ソ♯
+    data:
+      clef: bass
+      notes:
+        - G#3
+      show: staff
+    reviewed: true
+  - id: m-b-G#3-key
+    type: music.key
+    skills:
+      - music:b:G#3
+    prompt: ""
+    answer:
+      - ソ♯
+    data:
+      clef: bass
+      notes:
+        - G#3
+      show: staff
+    reviewed: true
+  - id: m-b-G#3-name
+    type: music.name
+    skills:
+      - music:b:G#3
+    prompt: ""
+    answer:
+      - ソ♯
+    data:
+      clef: bass
+      notes:
+        - G#3
+      show: staff
+      choices:
+        - - G#3
+        - - G3
+        - - A#3
+        - - A3
+    reviewed: true
+  - id: m-b-G#3-staff
+    type: music.staff
+    skills:
+      - music:b:G#3
+    prompt: ""
+    answer:
+      - ソ♯
+    data:
+      clef: bass
+      notes:
+        - G#3
+      show: name
+      choices:
+        - - G#3
+        - - G3
+        - - A#3
+        - - A3
+    reviewed: true
+  - id: m-b-G#3-staff-key
+    type: music.staff
+    skills:
+      - music:b:G#3
+    prompt: ""
+    answer:
+      - ソ♯
+    data:
+      clef: bass
+      notes:
+        - G#3
+      show: key
+      choices:
+        - - G#3
+        - - G3
+        - - A#3
+        - - A3
+    reviewed: true
+  - id: m-b-D#3-learn
+    type: music.learn
+    skills:
+      - music:b:D#3
+    prompt: ""
+    answer:
+      - レ♯
+    data:
+      clef: bass
+      notes:
+        - D#3
+      show: staff
+    reviewed: true
+  - id: m-b-D#3-key
+    type: music.key
+    skills:
+      - music:b:D#3
+    prompt: ""
+    answer:
+      - レ♯
+    data:
+      clef: bass
+      notes:
+        - D#3
+      show: staff
+    reviewed: true
+  - id: m-b-D#3-name
+    type: music.name
+    skills:
+      - music:b:D#3
+    prompt: ""
+    answer:
+      - レ♯
+    data:
+      clef: bass
+      notes:
+        - D#3
+      show: staff
+      choices:
+        - - D#3
+        - - D3
+        - - F#3
+        - - E3
+    reviewed: true
+  - id: m-b-D#3-staff
+    type: music.staff
+    skills:
+      - music:b:D#3
+    prompt: ""
+    answer:
+      - レ♯
+    data:
+      clef: bass
+      notes:
+        - D#3
+      show: name
+      choices:
+        - - D#3
+        - - D3
+        - - F#3
+        - - E3
+    reviewed: true
+  - id: m-b-D#3-staff-key
+    type: music.staff
+    skills:
+      - music:b:D#3
+    prompt: ""
+    answer:
+      - レ♯
+    data:
+      clef: bass
+      notes:
+        - D#3
+      show: key
+      choices:
+        - - D#3
+        - - D3
+        - - F#3
+        - - E3
+    reviewed: true
+  - id: m-b-A#2-learn
+    type: music.learn
+    skills:
+      - music:b:A#2
+    prompt: ""
+    answer:
+      - ラ♯
+    data:
+      clef: bass
+      notes:
+        - A#2
+      show: staff
+    reviewed: true
+  - id: m-b-A#2-key
+    type: music.key
+    skills:
+      - music:b:A#2
+    prompt: ""
+    answer:
+      - ラ♯
+    data:
+      clef: bass
+      notes:
+        - A#2
+      show: staff
+    reviewed: true
+  - id: m-b-A#2-name
+    type: music.name
+    skills:
+      - music:b:A#2
+    prompt: ""
+    answer:
+      - ラ♯
+    data:
+      clef: bass
+      notes:
+        - A#2
+      show: staff
+      choices:
+        - - A#2
+        - - A2
+        - - C#3
+        - - B2
+    reviewed: true
+  - id: m-b-A#2-staff
+    type: music.staff
+    skills:
+      - music:b:A#2
+    prompt: ""
+    answer:
+      - ラ♯
+    data:
+      clef: bass
+      notes:
+        - A#2
+      show: name
+      choices:
+        - - A#2
+        - - A2
+        - - C#3
+        - - B2
+    reviewed: true
+  - id: m-b-A#2-staff-key
+    type: music.staff
+    skills:
+      - music:b:A#2
+    prompt: ""
+    answer:
+      - ラ♯
+    data:
+      clef: bass
+      notes:
+        - A#2
+      show: key
+      choices:
+        - - A#2
+        - - A2
+        - - C#3
+        - - B2
+    reviewed: true
+  - id: m-t-Bb4-learn
+    type: music.learn
+    skills:
+      - music:t:Bb4
+    prompt: ""
+    answer:
+      - シ♭
+    data:
+      clef: treble
+      notes:
+        - Bb4
+      show: staff
+    reviewed: true
+  - id: m-t-Bb4-key
+    type: music.key
+    skills:
+      - music:t:Bb4
+    prompt: ""
+    answer:
+      - シ♭
+    data:
+      clef: treble
+      notes:
+        - Bb4
+      show: staff
+    reviewed: true
+  - id: m-t-Bb4-name
+    type: music.name
+    skills:
+      - music:t:Bb4
+    prompt: ""
+    answer:
+      - シ♭
+    data:
+      clef: treble
+      notes:
+        - Bb4
+      show: staff
+      choices:
+        - - Bb4
+        - - B4
+        - - Db5
+        - - A4
+    reviewed: true
+  - id: m-t-Bb4-staff
+    type: music.staff
+    skills:
+      - music:t:Bb4
+    prompt: ""
+    answer:
+      - シ♭
+    data:
+      clef: treble
+      notes:
+        - Bb4
+      show: name
+      choices:
+        - - Bb4
+        - - B4
+        - - Db5
+        - - A4
+    reviewed: true
+  - id: m-t-Bb4-staff-key
+    type: music.staff
+    skills:
+      - music:t:Bb4
+    prompt: ""
+    answer:
+      - シ♭
+    data:
+      clef: treble
+      notes:
+        - Bb4
+      show: key
+      choices:
+        - - Bb4
+        - - B4
+        - - Db5
+        - - A4
+    reviewed: true
+  - id: m-t-Eb5-learn
+    type: music.learn
+    skills:
+      - music:t:Eb5
+    prompt: ""
+    answer:
+      - ミ♭
+    data:
+      clef: treble
+      notes:
+        - Eb5
+      show: staff
+    reviewed: true
+  - id: m-t-Eb5-key
+    type: music.key
+    skills:
+      - music:t:Eb5
+    prompt: ""
+    answer:
+      - ミ♭
+    data:
+      clef: treble
+      notes:
+        - Eb5
+      show: staff
+    reviewed: true
+  - id: m-t-Eb5-name
+    type: music.name
+    skills:
+      - music:t:Eb5
+    prompt: ""
+    answer:
+      - ミ♭
+    data:
+      clef: treble
+      notes:
+        - Eb5
+      show: staff
+      choices:
+        - - Eb5
+        - - E5
+        - - Gb5
+        - - D5
+    reviewed: true
+  - id: m-t-Eb5-staff
+    type: music.staff
+    skills:
+      - music:t:Eb5
+    prompt: ""
+    answer:
+      - ミ♭
+    data:
+      clef: treble
+      notes:
+        - Eb5
+      show: name
+      choices:
+        - - Eb5
+        - - E5
+        - - Gb5
+        - - D5
+    reviewed: true
+  - id: m-t-Eb5-staff-key
+    type: music.staff
+    skills:
+      - music:t:Eb5
+    prompt: ""
+    answer:
+      - ミ♭
+    data:
+      clef: treble
+      notes:
+        - Eb5
+      show: key
+      choices:
+        - - Eb5
+        - - E5
+        - - Gb5
+        - - D5
+    reviewed: true
+  - id: m-t-Ab4-learn
+    type: music.learn
+    skills:
+      - music:t:Ab4
+    prompt: ""
+    answer:
+      - ラ♭
+    data:
+      clef: treble
+      notes:
+        - Ab4
+      show: staff
+    reviewed: true
+  - id: m-t-Ab4-key
+    type: music.key
+    skills:
+      - music:t:Ab4
+    prompt: ""
+    answer:
+      - ラ♭
+    data:
+      clef: treble
+      notes:
+        - Ab4
+      show: staff
+    reviewed: true
+  - id: m-t-Ab4-name
+    type: music.name
+    skills:
+      - music:t:Ab4
+    prompt: ""
+    answer:
+      - ラ♭
+    data:
+      clef: treble
+      notes:
+        - Ab4
+      show: staff
+      choices:
+        - - Ab4
+        - - A4
+        - - Bb4
+        - - G4
+    reviewed: true
+  - id: m-t-Ab4-staff
+    type: music.staff
+    skills:
+      - music:t:Ab4
+    prompt: ""
+    answer:
+      - ラ♭
+    data:
+      clef: treble
+      notes:
+        - Ab4
+      show: name
+      choices:
+        - - Ab4
+        - - A4
+        - - Bb4
+        - - G4
+    reviewed: true
+  - id: m-t-Ab4-staff-key
+    type: music.staff
+    skills:
+      - music:t:Ab4
+    prompt: ""
+    answer:
+      - ラ♭
+    data:
+      clef: treble
+      notes:
+        - Ab4
+      show: key
+      choices:
+        - - Ab4
+        - - A4
+        - - Bb4
+        - - G4
+    reviewed: true
+  - id: m-t-Db5-learn
+    type: music.learn
+    skills:
+      - music:t:Db5
+    prompt: ""
+    answer:
+      - レ♭
+    data:
+      clef: treble
+      notes:
+        - Db5
+      show: staff
+    reviewed: true
+  - id: m-t-Db5-key
+    type: music.key
+    skills:
+      - music:t:Db5
+    prompt: ""
+    answer:
+      - レ♭
+    data:
+      clef: treble
+      notes:
+        - Db5
+      show: staff
+    reviewed: true
+  - id: m-t-Db5-name
+    type: music.name
+    skills:
+      - music:t:Db5
+    prompt: ""
+    answer:
+      - レ♭
+    data:
+      clef: treble
+      notes:
+        - Db5
+      show: staff
+      choices:
+        - - Db5
+        - - D5
+        - - Eb5
+        - - C5
+    reviewed: true
+  - id: m-t-Db5-staff
+    type: music.staff
+    skills:
+      - music:t:Db5
+    prompt: ""
+    answer:
+      - レ♭
+    data:
+      clef: treble
+      notes:
+        - Db5
+      show: name
+      choices:
+        - - Db5
+        - - D5
+        - - Eb5
+        - - C5
+    reviewed: true
+  - id: m-t-Db5-staff-key
+    type: music.staff
+    skills:
+      - music:t:Db5
+    prompt: ""
+    answer:
+      - レ♭
+    data:
+      clef: treble
+      notes:
+        - Db5
+      show: key
+      choices:
+        - - Db5
+        - - D5
+        - - Eb5
+        - - C5
+    reviewed: true
+  - id: m-t-Gb4-learn
+    type: music.learn
+    skills:
+      - music:t:Gb4
+    prompt: ""
+    answer:
+      - ソ♭
+    data:
+      clef: treble
+      notes:
+        - Gb4
+      show: staff
+    reviewed: true
+  - id: m-t-Gb4-key
+    type: music.key
+    skills:
+      - music:t:Gb4
+    prompt: ""
+    answer:
+      - ソ♭
+    data:
+      clef: treble
+      notes:
+        - Gb4
+      show: staff
+    reviewed: true
+  - id: m-t-Gb4-name
+    type: music.name
+    skills:
+      - music:t:Gb4
+    prompt: ""
+    answer:
+      - ソ♭
+    data:
+      clef: treble
+      notes:
+        - Gb4
+      show: staff
+      choices:
+        - - Gb4
+        - - G4
+        - - Ab4
+        - - F4
+    reviewed: true
+  - id: m-t-Gb4-staff
+    type: music.staff
+    skills:
+      - music:t:Gb4
+    prompt: ""
+    answer:
+      - ソ♭
+    data:
+      clef: treble
+      notes:
+        - Gb4
+      show: name
+      choices:
+        - - Gb4
+        - - G4
+        - - Ab4
+        - - F4
+    reviewed: true
+  - id: m-t-Gb4-staff-key
+    type: music.staff
+    skills:
+      - music:t:Gb4
+    prompt: ""
+    answer:
+      - ソ♭
+    data:
+      clef: treble
+      notes:
+        - Gb4
+      show: key
+      choices:
+        - - Gb4
+        - - G4
+        - - Ab4
+        - - F4
+    reviewed: true
+  - id: m-b-Bb2-learn
+    type: music.learn
+    skills:
+      - music:b:Bb2
+    prompt: ""
+    answer:
+      - シ♭
+    data:
+      clef: bass
+      notes:
+        - Bb2
+      show: staff
+    reviewed: true
+  - id: m-b-Bb2-key
+    type: music.key
+    skills:
+      - music:b:Bb2
+    prompt: ""
+    answer:
+      - シ♭
+    data:
+      clef: bass
+      notes:
+        - Bb2
+      show: staff
+    reviewed: true
+  - id: m-b-Bb2-name
+    type: music.name
+    skills:
+      - music:b:Bb2
+    prompt: ""
+    answer:
+      - シ♭
+    data:
+      clef: bass
+      notes:
+        - Bb2
+      show: staff
+      choices:
+        - - Bb2
+        - - B2
+        - - Db3
+        - - A2
+    reviewed: true
+  - id: m-b-Bb2-staff
+    type: music.staff
+    skills:
+      - music:b:Bb2
+    prompt: ""
+    answer:
+      - シ♭
+    data:
+      clef: bass
+      notes:
+        - Bb2
+      show: name
+      choices:
+        - - Bb2
+        - - B2
+        - - Db3
+        - - A2
+    reviewed: true
+  - id: m-b-Bb2-staff-key
+    type: music.staff
+    skills:
+      - music:b:Bb2
+    prompt: ""
+    answer:
+      - シ♭
+    data:
+      clef: bass
+      notes:
+        - Bb2
+      show: key
+      choices:
+        - - Bb2
+        - - B2
+        - - Db3
+        - - A2
+    reviewed: true
+  - id: m-b-Eb3-learn
+    type: music.learn
+    skills:
+      - music:b:Eb3
+    prompt: ""
+    answer:
+      - ミ♭
+    data:
+      clef: bass
+      notes:
+        - Eb3
+      show: staff
+    reviewed: true
+  - id: m-b-Eb3-key
+    type: music.key
+    skills:
+      - music:b:Eb3
+    prompt: ""
+    answer:
+      - ミ♭
+    data:
+      clef: bass
+      notes:
+        - Eb3
+      show: staff
+    reviewed: true
+  - id: m-b-Eb3-name
+    type: music.name
+    skills:
+      - music:b:Eb3
+    prompt: ""
+    answer:
+      - ミ♭
+    data:
+      clef: bass
+      notes:
+        - Eb3
+      show: staff
+      choices:
+        - - Eb3
+        - - E3
+        - - Gb3
+        - - D3
+    reviewed: true
+  - id: m-b-Eb3-staff
+    type: music.staff
+    skills:
+      - music:b:Eb3
+    prompt: ""
+    answer:
+      - ミ♭
+    data:
+      clef: bass
+      notes:
+        - Eb3
+      show: name
+      choices:
+        - - Eb3
+        - - E3
+        - - Gb3
+        - - D3
+    reviewed: true
+  - id: m-b-Eb3-staff-key
+    type: music.staff
+    skills:
+      - music:b:Eb3
+    prompt: ""
+    answer:
+      - ミ♭
+    data:
+      clef: bass
+      notes:
+        - Eb3
+      show: key
+      choices:
+        - - Eb3
+        - - E3
+        - - Gb3
+        - - D3
+    reviewed: true
+  - id: m-b-Ab3-learn
+    type: music.learn
+    skills:
+      - music:b:Ab3
+    prompt: ""
+    answer:
+      - ラ♭
+    data:
+      clef: bass
+      notes:
+        - Ab3
+      show: staff
+    reviewed: true
+  - id: m-b-Ab3-key
+    type: music.key
+    skills:
+      - music:b:Ab3
+    prompt: ""
+    answer:
+      - ラ♭
+    data:
+      clef: bass
+      notes:
+        - Ab3
+      show: staff
+    reviewed: true
+  - id: m-b-Ab3-name
+    type: music.name
+    skills:
+      - music:b:Ab3
+    prompt: ""
+    answer:
+      - ラ♭
+    data:
+      clef: bass
+      notes:
+        - Ab3
+      show: staff
+      choices:
+        - - Ab3
+        - - A3
+        - - Bb3
+        - - G3
+    reviewed: true
+  - id: m-b-Ab3-staff
+    type: music.staff
+    skills:
+      - music:b:Ab3
+    prompt: ""
+    answer:
+      - ラ♭
+    data:
+      clef: bass
+      notes:
+        - Ab3
+      show: name
+      choices:
+        - - Ab3
+        - - A3
+        - - Bb3
+        - - G3
+    reviewed: true
+  - id: m-b-Ab3-staff-key
+    type: music.staff
+    skills:
+      - music:b:Ab3
+    prompt: ""
+    answer:
+      - ラ♭
+    data:
+      clef: bass
+      notes:
+        - Ab3
+      show: key
+      choices:
+        - - Ab3
+        - - A3
+        - - Bb3
+        - - G3
+    reviewed: true
+  - id: m-b-Db3-learn
+    type: music.learn
+    skills:
+      - music:b:Db3
+    prompt: ""
+    answer:
+      - レ♭
+    data:
+      clef: bass
+      notes:
+        - Db3
+      show: staff
+    reviewed: true
+  - id: m-b-Db3-key
+    type: music.key
+    skills:
+      - music:b:Db3
+    prompt: ""
+    answer:
+      - レ♭
+    data:
+      clef: bass
+      notes:
+        - Db3
+      show: staff
+    reviewed: true
+  - id: m-b-Db3-name
+    type: music.name
+    skills:
+      - music:b:Db3
+    prompt: ""
+    answer:
+      - レ♭
+    data:
+      clef: bass
+      notes:
+        - Db3
+      show: staff
+      choices:
+        - - Db3
+        - - D3
+        - - Eb3
+        - - C3
+    reviewed: true
+  - id: m-b-Db3-staff
+    type: music.staff
+    skills:
+      - music:b:Db3
+    prompt: ""
+    answer:
+      - レ♭
+    data:
+      clef: bass
+      notes:
+        - Db3
+      show: name
+      choices:
+        - - Db3
+        - - D3
+        - - Eb3
+        - - C3
+    reviewed: true
+  - id: m-b-Db3-staff-key
+    type: music.staff
+    skills:
+      - music:b:Db3
+    prompt: ""
+    answer:
+      - レ♭
+    data:
+      clef: bass
+      notes:
+        - Db3
+      show: key
+      choices:
+        - - Db3
+        - - D3
+        - - Eb3
+        - - C3
+    reviewed: true
+  - id: m-b-Gb3-learn
+    type: music.learn
+    skills:
+      - music:b:Gb3
+    prompt: ""
+    answer:
+      - ソ♭
+    data:
+      clef: bass
+      notes:
+        - Gb3
+      show: staff
+    reviewed: true
+  - id: m-b-Gb3-key
+    type: music.key
+    skills:
+      - music:b:Gb3
+    prompt: ""
+    answer:
+      - ソ♭
+    data:
+      clef: bass
+      notes:
+        - Gb3
+      show: staff
+    reviewed: true
+  - id: m-b-Gb3-name
+    type: music.name
+    skills:
+      - music:b:Gb3
+    prompt: ""
+    answer:
+      - ソ♭
+    data:
+      clef: bass
+      notes:
+        - Gb3
+      show: staff
+      choices:
+        - - Gb3
+        - - G3
+        - - Ab3
+        - - F3
+    reviewed: true
+  - id: m-b-Gb3-staff
+    type: music.staff
+    skills:
+      - music:b:Gb3
+    prompt: ""
+    answer:
+      - ソ♭
+    data:
+      clef: bass
+      notes:
+        - Gb3
+      show: name
+      choices:
+        - - Gb3
+        - - G3
+        - - Ab3
+        - - F3
+    reviewed: true
+  - id: m-b-Gb3-staff-key
+    type: music.staff
+    skills:
+      - music:b:Gb3
+    prompt: ""
+    answer:
+      - ソ♭
+    data:
+      clef: bass
+      notes:
+        - Gb3
+      show: key
+      choices:
+        - - Gb3
+        - - G3
+        - - Ab3
+        - - F3
+    reviewed: true
+  - id: m-t-C4-E4-learn
+    type: music.learn
+    skills:
+      - music:t:C4-E4
+    prompt: ""
+    answer:
+      - ド・ミ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - E4
+      show: staff
+    reviewed: true
+  - id: m-t-C4-E4-key
+    type: music.key
+    skills:
+      - music:t:C4-E4
+    prompt: ""
+    answer:
+      - ド・ミ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - E4
+      show: staff
+    reviewed: true
+  - id: m-t-C4-E4-name
+    type: music.name
+    skills:
+      - music:t:C4-E4
+    prompt: ""
+    answer:
+      - ド・ミ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - E4
+      show: staff
+      choices:
+        - - C4
+          - E4
+        - - D4
+          - F4
+        - - B3
+          - D4
+        - - C4
+          - F4
+    reviewed: true
+  - id: m-t-C4-E4-staff
+    type: music.staff
+    skills:
+      - music:t:C4-E4
+    prompt: ""
+    answer:
+      - ド・ミ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - E4
+      show: name
+      choices:
+        - - C4
+          - E4
+        - - D4
+          - F4
+        - - B3
+          - D4
+        - - C4
+          - F4
+    reviewed: true
+  - id: m-t-C4-E4-staff-key
+    type: music.staff
+    skills:
+      - music:t:C4-E4
+    prompt: ""
+    answer:
+      - ド・ミ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - E4
+      show: key
+      choices:
+        - - C4
+          - E4
+        - - D4
+          - F4
+        - - B3
+          - D4
+        - - C4
+          - F4
+    reviewed: true
+  - id: m-t-D4-F4-learn
+    type: music.learn
+    skills:
+      - music:t:D4-F4
+    prompt: ""
+    answer:
+      - レ・ファ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F4
+      show: staff
+    reviewed: true
+  - id: m-t-D4-F4-key
+    type: music.key
+    skills:
+      - music:t:D4-F4
+    prompt: ""
+    answer:
+      - レ・ファ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F4
+      show: staff
+    reviewed: true
+  - id: m-t-D4-F4-name
+    type: music.name
+    skills:
+      - music:t:D4-F4
+    prompt: ""
+    answer:
+      - レ・ファ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F4
+      show: staff
+      choices:
+        - - D4
+          - F4
+        - - E4
+          - G4
+        - - C4
+          - E4
+        - - D4
+          - G4
+    reviewed: true
+  - id: m-t-D4-F4-staff
+    type: music.staff
+    skills:
+      - music:t:D4-F4
+    prompt: ""
+    answer:
+      - レ・ファ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F4
+      show: name
+      choices:
+        - - D4
+          - F4
+        - - E4
+          - G4
+        - - C4
+          - E4
+        - - D4
+          - G4
+    reviewed: true
+  - id: m-t-D4-F4-staff-key
+    type: music.staff
+    skills:
+      - music:t:D4-F4
+    prompt: ""
+    answer:
+      - レ・ファ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F4
+      show: key
+      choices:
+        - - D4
+          - F4
+        - - E4
+          - G4
+        - - C4
+          - E4
+        - - D4
+          - G4
+    reviewed: true
+  - id: m-t-E4-G4-learn
+    type: music.learn
+    skills:
+      - music:t:E4-G4
+    prompt: ""
+    answer:
+      - ミ・ソ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G4
+      show: staff
+    reviewed: true
+  - id: m-t-E4-G4-key
+    type: music.key
+    skills:
+      - music:t:E4-G4
+    prompt: ""
+    answer:
+      - ミ・ソ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G4
+      show: staff
+    reviewed: true
+  - id: m-t-E4-G4-name
+    type: music.name
+    skills:
+      - music:t:E4-G4
+    prompt: ""
+    answer:
+      - ミ・ソ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G4
+      show: staff
+      choices:
+        - - E4
+          - G4
+        - - F4
+          - A4
+        - - D4
+          - F4
+        - - E4
+          - A4
+    reviewed: true
+  - id: m-t-E4-G4-staff
+    type: music.staff
+    skills:
+      - music:t:E4-G4
+    prompt: ""
+    answer:
+      - ミ・ソ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G4
+      show: name
+      choices:
+        - - E4
+          - G4
+        - - F4
+          - A4
+        - - D4
+          - F4
+        - - E4
+          - A4
+    reviewed: true
+  - id: m-t-E4-G4-staff-key
+    type: music.staff
+    skills:
+      - music:t:E4-G4
+    prompt: ""
+    answer:
+      - ミ・ソ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G4
+      show: key
+      choices:
+        - - E4
+          - G4
+        - - F4
+          - A4
+        - - D4
+          - F4
+        - - E4
+          - A4
+    reviewed: true
+  - id: m-t-F4-A4-learn
+    type: music.learn
+    skills:
+      - music:t:F4-A4
+    prompt: ""
+    answer:
+      - ファ・ラ
+    data:
+      clef: treble
+      notes:
+        - F4
+        - A4
+      show: staff
+    reviewed: true
+  - id: m-t-F4-A4-key
+    type: music.key
+    skills:
+      - music:t:F4-A4
+    prompt: ""
+    answer:
+      - ファ・ラ
+    data:
+      clef: treble
+      notes:
+        - F4
+        - A4
+      show: staff
+    reviewed: true
+  - id: m-t-F4-A4-name
+    type: music.name
+    skills:
+      - music:t:F4-A4
+    prompt: ""
+    answer:
+      - ファ・ラ
+    data:
+      clef: treble
+      notes:
+        - F4
+        - A4
+      show: staff
+      choices:
+        - - F4
+          - A4
+        - - G4
+          - B4
+        - - E4
+          - G4
+        - - F4
+          - B4
+    reviewed: true
+  - id: m-t-F4-A4-staff
+    type: music.staff
+    skills:
+      - music:t:F4-A4
+    prompt: ""
+    answer:
+      - ファ・ラ
+    data:
+      clef: treble
+      notes:
+        - F4
+        - A4
+      show: name
+      choices:
+        - - F4
+          - A4
+        - - G4
+          - B4
+        - - E4
+          - G4
+        - - F4
+          - B4
+    reviewed: true
+  - id: m-t-F4-A4-staff-key
+    type: music.staff
+    skills:
+      - music:t:F4-A4
+    prompt: ""
+    answer:
+      - ファ・ラ
+    data:
+      clef: treble
+      notes:
+        - F4
+        - A4
+      show: key
+      choices:
+        - - F4
+          - A4
+        - - G4
+          - B4
+        - - E4
+          - G4
+        - - F4
+          - B4
+    reviewed: true
+  - id: m-t-G4-B4-learn
+    type: music.learn
+    skills:
+      - music:t:G4-B4
+    prompt: ""
+    answer:
+      - ソ・シ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - B4
+      show: staff
+    reviewed: true
+  - id: m-t-G4-B4-key
+    type: music.key
+    skills:
+      - music:t:G4-B4
+    prompt: ""
+    answer:
+      - ソ・シ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - B4
+      show: staff
+    reviewed: true
+  - id: m-t-G4-B4-name
+    type: music.name
+    skills:
+      - music:t:G4-B4
+    prompt: ""
+    answer:
+      - ソ・シ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - B4
+      show: staff
+      choices:
+        - - G4
+          - B4
+        - - A4
+          - C5
+        - - F4
+          - A4
+        - - G4
+          - C5
+    reviewed: true
+  - id: m-t-G4-B4-staff
+    type: music.staff
+    skills:
+      - music:t:G4-B4
+    prompt: ""
+    answer:
+      - ソ・シ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - B4
+      show: name
+      choices:
+        - - G4
+          - B4
+        - - A4
+          - C5
+        - - F4
+          - A4
+        - - G4
+          - C5
+    reviewed: true
+  - id: m-t-G4-B4-staff-key
+    type: music.staff
+    skills:
+      - music:t:G4-B4
+    prompt: ""
+    answer:
+      - ソ・シ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - B4
+      show: key
+      choices:
+        - - G4
+          - B4
+        - - A4
+          - C5
+        - - F4
+          - A4
+        - - G4
+          - C5
+    reviewed: true
+  - id: m-t-C4-G4-learn
+    type: music.learn
+    skills:
+      - music:t:C4-G4
+    prompt: ""
+    answer:
+      - ド・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - G4
+      show: staff
+    reviewed: true
+  - id: m-t-C4-G4-key
+    type: music.key
+    skills:
+      - music:t:C4-G4
+    prompt: ""
+    answer:
+      - ド・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - G4
+      show: staff
+    reviewed: true
+  - id: m-t-C4-G4-name
+    type: music.name
+    skills:
+      - music:t:C4-G4
+    prompt: ""
+    answer:
+      - ド・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - G4
+      show: staff
+      choices:
+        - - C4
+          - G4
+        - - D4
+          - A4
+        - - B3
+          - F4
+        - - C4
+          - A4
+    reviewed: true
+  - id: m-t-C4-G4-staff
+    type: music.staff
+    skills:
+      - music:t:C4-G4
+    prompt: ""
+    answer:
+      - ド・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - G4
+      show: name
+      choices:
+        - - C4
+          - G4
+        - - D4
+          - A4
+        - - B3
+          - F4
+        - - C4
+          - A4
+    reviewed: true
+  - id: m-t-C4-G4-staff-key
+    type: music.staff
+    skills:
+      - music:t:C4-G4
+    prompt: ""
+    answer:
+      - ド・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - G4
+      show: key
+      choices:
+        - - C4
+          - G4
+        - - D4
+          - A4
+        - - B3
+          - F4
+        - - C4
+          - A4
+    reviewed: true
+  - id: m-b-C3-E3-learn
+    type: music.learn
+    skills:
+      - music:b:C3-E3
+    prompt: ""
+    answer:
+      - ド・ミ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - E3
+      show: staff
+    reviewed: true
+  - id: m-b-C3-E3-key
+    type: music.key
+    skills:
+      - music:b:C3-E3
+    prompt: ""
+    answer:
+      - ド・ミ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - E3
+      show: staff
+    reviewed: true
+  - id: m-b-C3-E3-name
+    type: music.name
+    skills:
+      - music:b:C3-E3
+    prompt: ""
+    answer:
+      - ド・ミ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - E3
+      show: staff
+      choices:
+        - - C3
+          - E3
+        - - D3
+          - F3
+        - - B2
+          - D3
+        - - C3
+          - F3
+    reviewed: true
+  - id: m-b-C3-E3-staff
+    type: music.staff
+    skills:
+      - music:b:C3-E3
+    prompt: ""
+    answer:
+      - ド・ミ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - E3
+      show: name
+      choices:
+        - - C3
+          - E3
+        - - D3
+          - F3
+        - - B2
+          - D3
+        - - C3
+          - F3
+    reviewed: true
+  - id: m-b-C3-E3-staff-key
+    type: music.staff
+    skills:
+      - music:b:C3-E3
+    prompt: ""
+    answer:
+      - ド・ミ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - E3
+      show: key
+      choices:
+        - - C3
+          - E3
+        - - D3
+          - F3
+        - - B2
+          - D3
+        - - C3
+          - F3
+    reviewed: true
+  - id: m-b-F3-A3-learn
+    type: music.learn
+    skills:
+      - music:b:F3-A3
+    prompt: ""
+    answer:
+      - ファ・ラ
+    data:
+      clef: bass
+      notes:
+        - F3
+        - A3
+      show: staff
+    reviewed: true
+  - id: m-b-F3-A3-key
+    type: music.key
+    skills:
+      - music:b:F3-A3
+    prompt: ""
+    answer:
+      - ファ・ラ
+    data:
+      clef: bass
+      notes:
+        - F3
+        - A3
+      show: staff
+    reviewed: true
+  - id: m-b-F3-A3-name
+    type: music.name
+    skills:
+      - music:b:F3-A3
+    prompt: ""
+    answer:
+      - ファ・ラ
+    data:
+      clef: bass
+      notes:
+        - F3
+        - A3
+      show: staff
+      choices:
+        - - F3
+          - A3
+        - - G3
+          - B3
+        - - E3
+          - G3
+        - - F3
+          - B3
+    reviewed: true
+  - id: m-b-F3-A3-staff
+    type: music.staff
+    skills:
+      - music:b:F3-A3
+    prompt: ""
+    answer:
+      - ファ・ラ
+    data:
+      clef: bass
+      notes:
+        - F3
+        - A3
+      show: name
+      choices:
+        - - F3
+          - A3
+        - - G3
+          - B3
+        - - E3
+          - G3
+        - - F3
+          - B3
+    reviewed: true
+  - id: m-b-F3-A3-staff-key
+    type: music.staff
+    skills:
+      - music:b:F3-A3
+    prompt: ""
+    answer:
+      - ファ・ラ
+    data:
+      clef: bass
+      notes:
+        - F3
+        - A3
+      show: key
+      choices:
+        - - F3
+          - A3
+        - - G3
+          - B3
+        - - E3
+          - G3
+        - - F3
+          - B3
+    reviewed: true
+  - id: m-b-G3-B3-learn
+    type: music.learn
+    skills:
+      - music:b:G3-B3
+    prompt: ""
+    answer:
+      - ソ・シ
+    data:
+      clef: bass
+      notes:
+        - G3
+        - B3
+      show: staff
+    reviewed: true
+  - id: m-b-G3-B3-key
+    type: music.key
+    skills:
+      - music:b:G3-B3
+    prompt: ""
+    answer:
+      - ソ・シ
+    data:
+      clef: bass
+      notes:
+        - G3
+        - B3
+      show: staff
+    reviewed: true
+  - id: m-b-G3-B3-name
+    type: music.name
+    skills:
+      - music:b:G3-B3
+    prompt: ""
+    answer:
+      - ソ・シ
+    data:
+      clef: bass
+      notes:
+        - G3
+        - B3
+      show: staff
+      choices:
+        - - G3
+          - B3
+        - - A3
+          - C4
+        - - F3
+          - A3
+        - - G3
+          - C4
+    reviewed: true
+  - id: m-b-G3-B3-staff
+    type: music.staff
+    skills:
+      - music:b:G3-B3
+    prompt: ""
+    answer:
+      - ソ・シ
+    data:
+      clef: bass
+      notes:
+        - G3
+        - B3
+      show: name
+      choices:
+        - - G3
+          - B3
+        - - A3
+          - C4
+        - - F3
+          - A3
+        - - G3
+          - C4
+    reviewed: true
+  - id: m-b-G3-B3-staff-key
+    type: music.staff
+    skills:
+      - music:b:G3-B3
+    prompt: ""
+    answer:
+      - ソ・シ
+    data:
+      clef: bass
+      notes:
+        - G3
+        - B3
+      show: key
+      choices:
+        - - G3
+          - B3
+        - - A3
+          - C4
+        - - F3
+          - A3
+        - - G3
+          - C4
+    reviewed: true
+  - id: m-b-C3-G3-learn
+    type: music.learn
+    skills:
+      - music:b:C3-G3
+    prompt: ""
+    answer:
+      - ド・ソ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - G3
+      show: staff
+    reviewed: true
+  - id: m-b-C3-G3-key
+    type: music.key
+    skills:
+      - music:b:C3-G3
+    prompt: ""
+    answer:
+      - ド・ソ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - G3
+      show: staff
+    reviewed: true
+  - id: m-b-C3-G3-name
+    type: music.name
+    skills:
+      - music:b:C3-G3
+    prompt: ""
+    answer:
+      - ド・ソ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - G3
+      show: staff
+      choices:
+        - - C3
+          - G3
+        - - D3
+          - A3
+        - - B2
+          - F3
+        - - C3
+          - A3
+    reviewed: true
+  - id: m-b-C3-G3-staff
+    type: music.staff
+    skills:
+      - music:b:C3-G3
+    prompt: ""
+    answer:
+      - ド・ソ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - G3
+      show: name
+      choices:
+        - - C3
+          - G3
+        - - D3
+          - A3
+        - - B2
+          - F3
+        - - C3
+          - A3
+    reviewed: true
+  - id: m-b-C3-G3-staff-key
+    type: music.staff
+    skills:
+      - music:b:C3-G3
+    prompt: ""
+    answer:
+      - ド・ソ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - G3
+      show: key
+      choices:
+        - - C3
+          - G3
+        - - D3
+          - A3
+        - - B2
+          - F3
+        - - C3
+          - A3
+    reviewed: true
+  - id: m-t-C4-E4-G4-learn
+    type: music.learn
+    skills:
+      - music:t:C4-E4-G4
+    prompt: ""
+    answer:
+      - ド・ミ・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - E4
+        - G4
+      show: staff
+    reviewed: true
+  - id: m-t-C4-E4-G4-key
+    type: music.key
+    skills:
+      - music:t:C4-E4-G4
+    prompt: ""
+    answer:
+      - ド・ミ・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - E4
+        - G4
+      show: staff
+    reviewed: true
+  - id: m-t-C4-E4-G4-name
+    type: music.name
+    skills:
+      - music:t:C4-E4-G4
+    prompt: ""
+    answer:
+      - ド・ミ・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - E4
+        - G4
+      show: staff
+      choices:
+        - - C4
+          - E4
+          - G4
+        - - D4
+          - F4
+          - A4
+        - - B3
+          - D4
+          - F4
+        - - C4
+          - E4
+          - A4
+    reviewed: true
+  - id: m-t-C4-E4-G4-staff
+    type: music.staff
+    skills:
+      - music:t:C4-E4-G4
+    prompt: ""
+    answer:
+      - ド・ミ・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - E4
+        - G4
+      show: name
+      choices:
+        - - C4
+          - E4
+          - G4
+        - - D4
+          - F4
+          - A4
+        - - B3
+          - D4
+          - F4
+        - - C4
+          - E4
+          - A4
+    reviewed: true
+  - id: m-t-C4-E4-G4-staff-key
+    type: music.staff
+    skills:
+      - music:t:C4-E4-G4
+    prompt: ""
+    answer:
+      - ド・ミ・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - E4
+        - G4
+      show: key
+      choices:
+        - - C4
+          - E4
+          - G4
+        - - D4
+          - F4
+          - A4
+        - - B3
+          - D4
+          - F4
+        - - C4
+          - E4
+          - A4
+    reviewed: true
+  - id: m-t-F4-A4-C5-learn
+    type: music.learn
+    skills:
+      - music:t:F4-A4-C5
+    prompt: ""
+    answer:
+      - ファ・ラ・ド
+    data:
+      clef: treble
+      notes:
+        - F4
+        - A4
+        - C5
+      show: staff
+    reviewed: true
+  - id: m-t-F4-A4-C5-key
+    type: music.key
+    skills:
+      - music:t:F4-A4-C5
+    prompt: ""
+    answer:
+      - ファ・ラ・ド
+    data:
+      clef: treble
+      notes:
+        - F4
+        - A4
+        - C5
+      show: staff
+    reviewed: true
+  - id: m-t-F4-A4-C5-name
+    type: music.name
+    skills:
+      - music:t:F4-A4-C5
+    prompt: ""
+    answer:
+      - ファ・ラ・ド
+    data:
+      clef: treble
+      notes:
+        - F4
+        - A4
+        - C5
+      show: staff
+      choices:
+        - - F4
+          - A4
+          - C5
+        - - G4
+          - B4
+          - D5
+        - - E4
+          - G4
+          - B4
+        - - F4
+          - A4
+          - D5
+    reviewed: true
+  - id: m-t-F4-A4-C5-staff
+    type: music.staff
+    skills:
+      - music:t:F4-A4-C5
+    prompt: ""
+    answer:
+      - ファ・ラ・ド
+    data:
+      clef: treble
+      notes:
+        - F4
+        - A4
+        - C5
+      show: name
+      choices:
+        - - F4
+          - A4
+          - C5
+        - - G4
+          - B4
+          - D5
+        - - E4
+          - G4
+          - B4
+        - - F4
+          - A4
+          - D5
+    reviewed: true
+  - id: m-t-F4-A4-C5-staff-key
+    type: music.staff
+    skills:
+      - music:t:F4-A4-C5
+    prompt: ""
+    answer:
+      - ファ・ラ・ド
+    data:
+      clef: treble
+      notes:
+        - F4
+        - A4
+        - C5
+      show: key
+      choices:
+        - - F4
+          - A4
+          - C5
+        - - G4
+          - B4
+          - D5
+        - - E4
+          - G4
+          - B4
+        - - F4
+          - A4
+          - D5
+    reviewed: true
+  - id: m-t-G4-B4-D5-learn
+    type: music.learn
+    skills:
+      - music:t:G4-B4-D5
+    prompt: ""
+    answer:
+      - ソ・シ・レ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - B4
+        - D5
+      show: staff
+    reviewed: true
+  - id: m-t-G4-B4-D5-key
+    type: music.key
+    skills:
+      - music:t:G4-B4-D5
+    prompt: ""
+    answer:
+      - ソ・シ・レ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - B4
+        - D5
+      show: staff
+    reviewed: true
+  - id: m-t-G4-B4-D5-name
+    type: music.name
+    skills:
+      - music:t:G4-B4-D5
+    prompt: ""
+    answer:
+      - ソ・シ・レ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - B4
+        - D5
+      show: staff
+      choices:
+        - - G4
+          - B4
+          - D5
+        - - A4
+          - C5
+          - E5
+        - - F4
+          - A4
+          - C5
+        - - G4
+          - B4
+          - E5
+    reviewed: true
+  - id: m-t-G4-B4-D5-staff
+    type: music.staff
+    skills:
+      - music:t:G4-B4-D5
+    prompt: ""
+    answer:
+      - ソ・シ・レ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - B4
+        - D5
+      show: name
+      choices:
+        - - G4
+          - B4
+          - D5
+        - - A4
+          - C5
+          - E5
+        - - F4
+          - A4
+          - C5
+        - - G4
+          - B4
+          - E5
+    reviewed: true
+  - id: m-t-G4-B4-D5-staff-key
+    type: music.staff
+    skills:
+      - music:t:G4-B4-D5
+    prompt: ""
+    answer:
+      - ソ・シ・レ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - B4
+        - D5
+      show: key
+      choices:
+        - - G4
+          - B4
+          - D5
+        - - A4
+          - C5
+          - E5
+        - - F4
+          - A4
+          - C5
+        - - G4
+          - B4
+          - E5
+    reviewed: true
+  - id: m-t-A4-C5-E5-learn
+    type: music.learn
+    skills:
+      - music:t:A4-C5-E5
+    prompt: ""
+    answer:
+      - ラ・ド・ミ
+    data:
+      clef: treble
+      notes:
+        - A4
+        - C5
+        - E5
+      show: staff
+    reviewed: true
+  - id: m-t-A4-C5-E5-key
+    type: music.key
+    skills:
+      - music:t:A4-C5-E5
+    prompt: ""
+    answer:
+      - ラ・ド・ミ
+    data:
+      clef: treble
+      notes:
+        - A4
+        - C5
+        - E5
+      show: staff
+    reviewed: true
+  - id: m-t-A4-C5-E5-name
+    type: music.name
+    skills:
+      - music:t:A4-C5-E5
+    prompt: ""
+    answer:
+      - ラ・ド・ミ
+    data:
+      clef: treble
+      notes:
+        - A4
+        - C5
+        - E5
+      show: staff
+      choices:
+        - - A4
+          - C5
+          - E5
+        - - B4
+          - D5
+          - F5
+        - - G4
+          - B4
+          - D5
+        - - A4
+          - C5
+          - F5
+    reviewed: true
+  - id: m-t-A4-C5-E5-staff
+    type: music.staff
+    skills:
+      - music:t:A4-C5-E5
+    prompt: ""
+    answer:
+      - ラ・ド・ミ
+    data:
+      clef: treble
+      notes:
+        - A4
+        - C5
+        - E5
+      show: name
+      choices:
+        - - A4
+          - C5
+          - E5
+        - - B4
+          - D5
+          - F5
+        - - G4
+          - B4
+          - D5
+        - - A4
+          - C5
+          - F5
+    reviewed: true
+  - id: m-t-A4-C5-E5-staff-key
+    type: music.staff
+    skills:
+      - music:t:A4-C5-E5
+    prompt: ""
+    answer:
+      - ラ・ド・ミ
+    data:
+      clef: treble
+      notes:
+        - A4
+        - C5
+        - E5
+      show: key
+      choices:
+        - - A4
+          - C5
+          - E5
+        - - B4
+          - D5
+          - F5
+        - - G4
+          - B4
+          - D5
+        - - A4
+          - C5
+          - F5
+    reviewed: true
+  - id: m-t-D4-F4-A4-learn
+    type: music.learn
+    skills:
+      - music:t:D4-F4-A4
+    prompt: ""
+    answer:
+      - レ・ファ・ラ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F4
+        - A4
+      show: staff
+    reviewed: true
+  - id: m-t-D4-F4-A4-key
+    type: music.key
+    skills:
+      - music:t:D4-F4-A4
+    prompt: ""
+    answer:
+      - レ・ファ・ラ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F4
+        - A4
+      show: staff
+    reviewed: true
+  - id: m-t-D4-F4-A4-name
+    type: music.name
+    skills:
+      - music:t:D4-F4-A4
+    prompt: ""
+    answer:
+      - レ・ファ・ラ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F4
+        - A4
+      show: staff
+      choices:
+        - - D4
+          - F4
+          - A4
+        - - E4
+          - G4
+          - B4
+        - - C4
+          - E4
+          - G4
+        - - D4
+          - F4
+          - B4
+    reviewed: true
+  - id: m-t-D4-F4-A4-staff
+    type: music.staff
+    skills:
+      - music:t:D4-F4-A4
+    prompt: ""
+    answer:
+      - レ・ファ・ラ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F4
+        - A4
+      show: name
+      choices:
+        - - D4
+          - F4
+          - A4
+        - - E4
+          - G4
+          - B4
+        - - C4
+          - E4
+          - G4
+        - - D4
+          - F4
+          - B4
+    reviewed: true
+  - id: m-t-D4-F4-A4-staff-key
+    type: music.staff
+    skills:
+      - music:t:D4-F4-A4
+    prompt: ""
+    answer:
+      - レ・ファ・ラ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F4
+        - A4
+      show: key
+      choices:
+        - - D4
+          - F4
+          - A4
+        - - E4
+          - G4
+          - B4
+        - - C4
+          - E4
+          - G4
+        - - D4
+          - F4
+          - B4
+    reviewed: true
+  - id: m-t-E4-G4-B4-learn
+    type: music.learn
+    skills:
+      - music:t:E4-G4-B4
+    prompt: ""
+    answer:
+      - ミ・ソ・シ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G4
+        - B4
+      show: staff
+    reviewed: true
+  - id: m-t-E4-G4-B4-key
+    type: music.key
+    skills:
+      - music:t:E4-G4-B4
+    prompt: ""
+    answer:
+      - ミ・ソ・シ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G4
+        - B4
+      show: staff
+    reviewed: true
+  - id: m-t-E4-G4-B4-name
+    type: music.name
+    skills:
+      - music:t:E4-G4-B4
+    prompt: ""
+    answer:
+      - ミ・ソ・シ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G4
+        - B4
+      show: staff
+      choices:
+        - - E4
+          - G4
+          - B4
+        - - F4
+          - A4
+          - C5
+        - - D4
+          - F4
+          - A4
+        - - E4
+          - G4
+          - C5
+    reviewed: true
+  - id: m-t-E4-G4-B4-staff
+    type: music.staff
+    skills:
+      - music:t:E4-G4-B4
+    prompt: ""
+    answer:
+      - ミ・ソ・シ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G4
+        - B4
+      show: name
+      choices:
+        - - E4
+          - G4
+          - B4
+        - - F4
+          - A4
+          - C5
+        - - D4
+          - F4
+          - A4
+        - - E4
+          - G4
+          - C5
+    reviewed: true
+  - id: m-t-E4-G4-B4-staff-key
+    type: music.staff
+    skills:
+      - music:t:E4-G4-B4
+    prompt: ""
+    answer:
+      - ミ・ソ・シ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G4
+        - B4
+      show: key
+      choices:
+        - - E4
+          - G4
+          - B4
+        - - F4
+          - A4
+          - C5
+        - - D4
+          - F4
+          - A4
+        - - E4
+          - G4
+          - C5
+    reviewed: true
+  - id: m-b-C3-E3-G3-learn
+    type: music.learn
+    skills:
+      - music:b:C3-E3-G3
+    prompt: ""
+    answer:
+      - ド・ミ・ソ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - E3
+        - G3
+      show: staff
+    reviewed: true
+  - id: m-b-C3-E3-G3-key
+    type: music.key
+    skills:
+      - music:b:C3-E3-G3
+    prompt: ""
+    answer:
+      - ド・ミ・ソ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - E3
+        - G3
+      show: staff
+    reviewed: true
+  - id: m-b-C3-E3-G3-name
+    type: music.name
+    skills:
+      - music:b:C3-E3-G3
+    prompt: ""
+    answer:
+      - ド・ミ・ソ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - E3
+        - G3
+      show: staff
+      choices:
+        - - C3
+          - E3
+          - G3
+        - - D3
+          - F3
+          - A3
+        - - B2
+          - D3
+          - F3
+        - - C3
+          - E3
+          - A3
+    reviewed: true
+  - id: m-b-C3-E3-G3-staff
+    type: music.staff
+    skills:
+      - music:b:C3-E3-G3
+    prompt: ""
+    answer:
+      - ド・ミ・ソ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - E3
+        - G3
+      show: name
+      choices:
+        - - C3
+          - E3
+          - G3
+        - - D3
+          - F3
+          - A3
+        - - B2
+          - D3
+          - F3
+        - - C3
+          - E3
+          - A3
+    reviewed: true
+  - id: m-b-C3-E3-G3-staff-key
+    type: music.staff
+    skills:
+      - music:b:C3-E3-G3
+    prompt: ""
+    answer:
+      - ド・ミ・ソ
+    data:
+      clef: bass
+      notes:
+        - C3
+        - E3
+        - G3
+      show: key
+      choices:
+        - - C3
+          - E3
+          - G3
+        - - D3
+          - F3
+          - A3
+        - - B2
+          - D3
+          - F3
+        - - C3
+          - E3
+          - A3
+    reviewed: true
+  - id: m-b-F2-A2-C3-learn
+    type: music.learn
+    skills:
+      - music:b:F2-A2-C3
+    prompt: ""
+    answer:
+      - ファ・ラ・ド
+    data:
+      clef: bass
+      notes:
+        - F2
+        - A2
+        - C3
+      show: staff
+    reviewed: true
+  - id: m-b-F2-A2-C3-key
+    type: music.key
+    skills:
+      - music:b:F2-A2-C3
+    prompt: ""
+    answer:
+      - ファ・ラ・ド
+    data:
+      clef: bass
+      notes:
+        - F2
+        - A2
+        - C3
+      show: staff
+    reviewed: true
+  - id: m-b-F2-A2-C3-name
+    type: music.name
+    skills:
+      - music:b:F2-A2-C3
+    prompt: ""
+    answer:
+      - ファ・ラ・ド
+    data:
+      clef: bass
+      notes:
+        - F2
+        - A2
+        - C3
+      show: staff
+      choices:
+        - - F2
+          - A2
+          - C3
+        - - G2
+          - B2
+          - D3
+        - - E2
+          - G2
+          - B2
+        - - F2
+          - A2
+          - D3
+    reviewed: true
+  - id: m-b-F2-A2-C3-staff
+    type: music.staff
+    skills:
+      - music:b:F2-A2-C3
+    prompt: ""
+    answer:
+      - ファ・ラ・ド
+    data:
+      clef: bass
+      notes:
+        - F2
+        - A2
+        - C3
+      show: name
+      choices:
+        - - F2
+          - A2
+          - C3
+        - - G2
+          - B2
+          - D3
+        - - E2
+          - G2
+          - B2
+        - - F2
+          - A2
+          - D3
+    reviewed: true
+  - id: m-b-F2-A2-C3-staff-key
+    type: music.staff
+    skills:
+      - music:b:F2-A2-C3
+    prompt: ""
+    answer:
+      - ファ・ラ・ド
+    data:
+      clef: bass
+      notes:
+        - F2
+        - A2
+        - C3
+      show: key
+      choices:
+        - - F2
+          - A2
+          - C3
+        - - G2
+          - B2
+          - D3
+        - - E2
+          - G2
+          - B2
+        - - F2
+          - A2
+          - D3
+    reviewed: true
+  - id: m-b-G2-B2-D3-learn
+    type: music.learn
+    skills:
+      - music:b:G2-B2-D3
+    prompt: ""
+    answer:
+      - ソ・シ・レ
+    data:
+      clef: bass
+      notes:
+        - G2
+        - B2
+        - D3
+      show: staff
+    reviewed: true
+  - id: m-b-G2-B2-D3-key
+    type: music.key
+    skills:
+      - music:b:G2-B2-D3
+    prompt: ""
+    answer:
+      - ソ・シ・レ
+    data:
+      clef: bass
+      notes:
+        - G2
+        - B2
+        - D3
+      show: staff
+    reviewed: true
+  - id: m-b-G2-B2-D3-name
+    type: music.name
+    skills:
+      - music:b:G2-B2-D3
+    prompt: ""
+    answer:
+      - ソ・シ・レ
+    data:
+      clef: bass
+      notes:
+        - G2
+        - B2
+        - D3
+      show: staff
+      choices:
+        - - G2
+          - B2
+          - D3
+        - - A2
+          - C3
+          - E3
+        - - F2
+          - A2
+          - C3
+        - - G2
+          - B2
+          - E3
+    reviewed: true
+  - id: m-b-G2-B2-D3-staff
+    type: music.staff
+    skills:
+      - music:b:G2-B2-D3
+    prompt: ""
+    answer:
+      - ソ・シ・レ
+    data:
+      clef: bass
+      notes:
+        - G2
+        - B2
+        - D3
+      show: name
+      choices:
+        - - G2
+          - B2
+          - D3
+        - - A2
+          - C3
+          - E3
+        - - F2
+          - A2
+          - C3
+        - - G2
+          - B2
+          - E3
+    reviewed: true
+  - id: m-b-G2-B2-D3-staff-key
+    type: music.staff
+    skills:
+      - music:b:G2-B2-D3
+    prompt: ""
+    answer:
+      - ソ・シ・レ
+    data:
+      clef: bass
+      notes:
+        - G2
+        - B2
+        - D3
+      show: key
+      choices:
+        - - G2
+          - B2
+          - D3
+        - - A2
+          - C3
+          - E3
+        - - F2
+          - A2
+          - C3
+        - - G2
+          - B2
+          - E3
+    reviewed: true
+  - id: m-t-D4-F#4-A4-learn
+    type: music.learn
+    skills:
+      - music:t:D4-F#4-A4
+    prompt: ""
+    answer:
+      - レ・ファ♯・ラ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F#4
+        - A4
+      show: staff
+    reviewed: true
+  - id: m-t-D4-F#4-A4-key
+    type: music.key
+    skills:
+      - music:t:D4-F#4-A4
+    prompt: ""
+    answer:
+      - レ・ファ♯・ラ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F#4
+        - A4
+      show: staff
+    reviewed: true
+  - id: m-t-D4-F#4-A4-name
+    type: music.name
+    skills:
+      - music:t:D4-F#4-A4
+    prompt: ""
+    answer:
+      - レ・ファ♯・ラ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F#4
+        - A4
+      show: staff
+      choices:
+        - - D4
+          - F#4
+          - A4
+        - - E4
+          - G4
+          - B4
+        - - C4
+          - E4
+          - G4
+        - - D4
+          - F4
+          - A4
+    reviewed: true
+  - id: m-t-D4-F#4-A4-staff
+    type: music.staff
+    skills:
+      - music:t:D4-F#4-A4
+    prompt: ""
+    answer:
+      - レ・ファ♯・ラ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F#4
+        - A4
+      show: name
+      choices:
+        - - D4
+          - F#4
+          - A4
+        - - E4
+          - G4
+          - B4
+        - - C4
+          - E4
+          - G4
+        - - D4
+          - F4
+          - A4
+    reviewed: true
+  - id: m-t-D4-F#4-A4-staff-key
+    type: music.staff
+    skills:
+      - music:t:D4-F#4-A4
+    prompt: ""
+    answer:
+      - レ・ファ♯・ラ
+    data:
+      clef: treble
+      notes:
+        - D4
+        - F#4
+        - A4
+      show: key
+      choices:
+        - - D4
+          - F#4
+          - A4
+        - - E4
+          - G4
+          - B4
+        - - C4
+          - E4
+          - G4
+        - - D4
+          - F4
+          - A4
+    reviewed: true
+  - id: m-t-E4-G#4-B4-learn
+    type: music.learn
+    skills:
+      - music:t:E4-G#4-B4
+    prompt: ""
+    answer:
+      - ミ・ソ♯・シ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G#4
+        - B4
+      show: staff
+    reviewed: true
+  - id: m-t-E4-G#4-B4-key
+    type: music.key
+    skills:
+      - music:t:E4-G#4-B4
+    prompt: ""
+    answer:
+      - ミ・ソ♯・シ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G#4
+        - B4
+      show: staff
+    reviewed: true
+  - id: m-t-E4-G#4-B4-name
+    type: music.name
+    skills:
+      - music:t:E4-G#4-B4
+    prompt: ""
+    answer:
+      - ミ・ソ♯・シ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G#4
+        - B4
+      show: staff
+      choices:
+        - - E4
+          - G#4
+          - B4
+        - - F4
+          - A4
+          - C5
+        - - D4
+          - F4
+          - A4
+        - - E4
+          - G4
+          - B4
+    reviewed: true
+  - id: m-t-E4-G#4-B4-staff
+    type: music.staff
+    skills:
+      - music:t:E4-G#4-B4
+    prompt: ""
+    answer:
+      - ミ・ソ♯・シ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G#4
+        - B4
+      show: name
+      choices:
+        - - E4
+          - G#4
+          - B4
+        - - F4
+          - A4
+          - C5
+        - - D4
+          - F4
+          - A4
+        - - E4
+          - G4
+          - B4
+    reviewed: true
+  - id: m-t-E4-G#4-B4-staff-key
+    type: music.staff
+    skills:
+      - music:t:E4-G#4-B4
+    prompt: ""
+    answer:
+      - ミ・ソ♯・シ
+    data:
+      clef: treble
+      notes:
+        - E4
+        - G#4
+        - B4
+      show: key
+      choices:
+        - - E4
+          - G#4
+          - B4
+        - - F4
+          - A4
+          - C5
+        - - D4
+          - F4
+          - A4
+        - - E4
+          - G4
+          - B4
+    reviewed: true
+  - id: m-t-G4-Bb4-D5-learn
+    type: music.learn
+    skills:
+      - music:t:G4-Bb4-D5
+    prompt: ""
+    answer:
+      - ソ・シ♭・レ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - Bb4
+        - D5
+      show: staff
+    reviewed: true
+  - id: m-t-G4-Bb4-D5-key
+    type: music.key
+    skills:
+      - music:t:G4-Bb4-D5
+    prompt: ""
+    answer:
+      - ソ・シ♭・レ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - Bb4
+        - D5
+      show: staff
+    reviewed: true
+  - id: m-t-G4-Bb4-D5-name
+    type: music.name
+    skills:
+      - music:t:G4-Bb4-D5
+    prompt: ""
+    answer:
+      - ソ・シ♭・レ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - Bb4
+        - D5
+      show: staff
+      choices:
+        - - G4
+          - Bb4
+          - D5
+        - - A4
+          - C5
+          - E5
+        - - F4
+          - A4
+          - C5
+        - - G4
+          - B4
+          - D5
+    reviewed: true
+  - id: m-t-G4-Bb4-D5-staff
+    type: music.staff
+    skills:
+      - music:t:G4-Bb4-D5
+    prompt: ""
+    answer:
+      - ソ・シ♭・レ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - Bb4
+        - D5
+      show: name
+      choices:
+        - - G4
+          - Bb4
+          - D5
+        - - A4
+          - C5
+          - E5
+        - - F4
+          - A4
+          - C5
+        - - G4
+          - B4
+          - D5
+    reviewed: true
+  - id: m-t-G4-Bb4-D5-staff-key
+    type: music.staff
+    skills:
+      - music:t:G4-Bb4-D5
+    prompt: ""
+    answer:
+      - ソ・シ♭・レ
+    data:
+      clef: treble
+      notes:
+        - G4
+        - Bb4
+        - D5
+      show: key
+      choices:
+        - - G4
+          - Bb4
+          - D5
+        - - A4
+          - C5
+          - E5
+        - - F4
+          - A4
+          - C5
+        - - G4
+          - B4
+          - D5
+    reviewed: true
+  - id: m-t-C4-Eb4-G4-learn
+    type: music.learn
+    skills:
+      - music:t:C4-Eb4-G4
+    prompt: ""
+    answer:
+      - ド・ミ♭・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - Eb4
+        - G4
+      show: staff
+    reviewed: true
+  - id: m-t-C4-Eb4-G4-key
+    type: music.key
+    skills:
+      - music:t:C4-Eb4-G4
+    prompt: ""
+    answer:
+      - ド・ミ♭・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - Eb4
+        - G4
+      show: staff
+    reviewed: true
+  - id: m-t-C4-Eb4-G4-name
+    type: music.name
+    skills:
+      - music:t:C4-Eb4-G4
+    prompt: ""
+    answer:
+      - ド・ミ♭・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - Eb4
+        - G4
+      show: staff
+      choices:
+        - - C4
+          - Eb4
+          - G4
+        - - D4
+          - F4
+          - A4
+        - - B3
+          - D4
+          - F4
+        - - C4
+          - E4
+          - G4
+    reviewed: true
+  - id: m-t-C4-Eb4-G4-staff
+    type: music.staff
+    skills:
+      - music:t:C4-Eb4-G4
+    prompt: ""
+    answer:
+      - ド・ミ♭・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - Eb4
+        - G4
+      show: name
+      choices:
+        - - C4
+          - Eb4
+          - G4
+        - - D4
+          - F4
+          - A4
+        - - B3
+          - D4
+          - F4
+        - - C4
+          - E4
+          - G4
+    reviewed: true
+  - id: m-t-C4-Eb4-G4-staff-key
+    type: music.staff
+    skills:
+      - music:t:C4-Eb4-G4
+    prompt: ""
+    answer:
+      - ド・ミ♭・ソ
+    data:
+      clef: treble
+      notes:
+        - C4
+        - Eb4
+        - G4
+      show: key
+      choices:
+        - - C4
+          - Eb4
+          - G4
+        - - D4
+          - F4
+          - A4
+        - - B3
+          - D4
+          - F4
+        - - C4
+          - E4
+          - G4
+    reviewed: true

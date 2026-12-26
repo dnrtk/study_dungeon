@@ -66,3 +66,27 @@ describe('yoji packs (四字熟語)', () => {
     expect(msgs.some((m) => m.startsWith('y3-一石二鳥-write') && m.includes('答えの熟語'))).toBe(true);
   });
 });
+
+describe('music pack (楽譜と鍵盤)', () => {
+  const pack = YAML.parse(readFileSync(join(ROOT, 'content/packs/music/pack.yaml'), 'utf8')) as Pack;
+  it('passes pack-lint without errors and covers clefs, accidentals and chords', () => {
+    expect(lintPack(pack, kanji)).toEqual([]);
+    const ids = pack.skills.map((s) => s.id);
+    for (const id of ['music:k:C4', 'music:t:G4', 'music:b:F3', 'music:t:F#4', 'music:b:Bb2', 'music:t:C4-E4', 'music:t:C4-E4-G4']) expect(ids).toContain(id);
+  });
+  it('teaches the keyboard and the treble staff side by side from the first day', () => {
+    expect(pack.skills.slice(0, 5).map((s) => s.id)).toEqual(['music:k:C4', 'music:t:C4', 'music:k:D4', 'music:t:D4', 'music:k:E4']);
+  });
+  it('flags enharmonic choices when the key is shown', () => {
+    const items = pack.items.map((it) => (it.id === 'm-t-F#4-staff-key' ? { ...it, data: { ...it.data, choices: [['F#4'], ['Gb4'], ['A4']] } } : it));
+    expect(lintPack({ ...pack, items }, kanji).map((f) => f.where)).toEqual(['m-t-F#4-staff-key']);
+  });
+  it('flags wrong notes and ambiguous choices', () => {
+    const items = pack.items.map((it) =>
+      it.id === 'm-t-G4-key' ? { ...it, data: { ...it.data, notes: ['A4'] } } : it.id === 'm-t-C4-staff' ? { ...it, data: { ...it.data, choices: [['C4'], ['C5'], ['D4']] } } : it,
+    );
+    const where = lintPack({ ...pack, items }, kanji).map((f) => f.where);
+    expect(where).toContain('m-t-G4-key');
+    expect(where).toContain('m-t-C4-staff');
+  });
+});
