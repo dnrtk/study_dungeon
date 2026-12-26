@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, del, get, post, put } from '../api';
 import { useChildren, type ChildSummary } from './ParentShell';
 import { AVATARS } from '../kid/KidShell';
+import { isMusicSkill, suggestTheme, THEME_LABEL, ThemeLine, type ThemeData, type ThemeId } from './Theme';
 
 interface DayLimits {
   studyLimitMin: number;
@@ -223,6 +224,8 @@ export function ScopePage() {
   const { id } = useParams();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ['p-scope', id], queryFn: () => get<ScopeData>(`/parent/children/${id}/scope`) });
+  const tq = useQuery({ queryKey: ['p-theme', id], queryFn: () => get<ThemeData>(`/parent/children/${id}/theme`) });
+  const [ask, setAsk] = useState<ThemeId | null>(null);
   const [flags, setFlags] = useState<Record<string, boolean>>({});
   const [msg, setMsg] = useState('');
   const [editUnit, setEditUnit] = useState<string | null>(null);
@@ -230,31 +233,60 @@ export function ScopePage() {
   useEffect(() => {
     if (q.data) setFlags(Object.fromEntries(q.data.skills.map((s) => [s.id, s.enabled])));
   }, [q.data]);
-  if (!q.data) return <p>読み込み中…</p>;
-  const save = async () => {
-    await put(`/parent/children/${id}/scope`, { skills: flags });
-    setMsg('保存しました（今日まだ答えていなければ、今日の問題にもすぐ反映されます）');
-    await qc.invalidateQueries();
+  if (!q.data || !tq.data) return <p>{q.isError || tq.isError ? '読み込めませんでした' : '読み込み中…'}</p>;
+  const { theme, musicShare, musicNewPerDay } = tq.data;
+  const inTheme = (skillId: string) => theme === 'both' || (theme === 'music') === isMusicSkill(skillId);
+  const isOn = (music: boolean) => q.data.skills.some((s) => isMusicSkill(s.id) === music && flags[s.id]);
+  const courseInTheme = (courseId: string) => {
+    const units = new Set(q.data.units.filter((u) => u.courseId === courseId).map((u) => u.id));
+    return q.data.skills.some((s) => units.has(s.unitId) && inTheme(s.id));
+  };
+  // 変更してからは、前の確認や「保存しました」を残さない
+  const change = (f: Record<string, boolean>) => {
+    setFlags({ ...flags, ...f });
+    setAsk(null);
+    setMsg('');
+  };
+  const store = async (newTheme: ThemeId | null) => {
+    setAsk(null);
+    try {
+      let tomorrow = false;
+      if (newTheme) tomorrow = (await put<ThemeData>(`/parent/children/${id}/theme`, { theme: newTheme, musicShare, musicNewPerDay, skills: flags })).appliesTomorrow;
+      else await put(`/parent/children/${id}/scope`, { skills: flags });
+      const saved = newTheme ? `保存して、テーマを「${THEME_LABEL[newTheme]}」に変えました` : '保存しました';
+      setMsg(tomorrow ? `${saved}。今日はもう問題を始めているので、明日の問題から変わります。` : `${saved}（今日まだ答えていなければ、今日の問題にもすぐ反映されます）`);
+      await qc.invalidateQueries();
+    } catch (e) {
+      setMsg(e instanceof ApiError ? `保存できません：${e.message}` : '保存できません');
+    }
+  };
+  const save = () => {
+    const s = suggestTheme(theme, isOn(false), isOn(true));
+    setMsg('');
+    if (s) setAsk(s);
+    else void store(null);
   };
   return (
     <section className="p-card">
       <div className="p-card-head">
         <h1>学習範囲</h1>
       </div>
-      <p className="p-muted">学校で習った字だけを「新しい字」として出します。学習済みの字の復習は範囲に関係なく続きます。単元名は教科書に合わせて変更できます。</p>
+      <ThemeLine childId={id!} theme={theme} />
+      <p className="p-muted">ここで選ぶのは、新しく出す字と音です。漢字と音楽のどちらを出すかは「出題テーマ」で決まります。学習済みの字の復習は範囲に関係なく続きます。単元名は教科書に合わせて変更できます。</p>
       {q.data.courses.map((c) => (
         <div key={c.id}>
           <h2>{c.title}</h2>
+          {!courseInTheme(c.id) && <p>⚠ 今のテーマ「{THEME_LABEL[theme]}」では出題されません。出すには、上の「テーマを変える」で選んでください。</p>}
           {q.data.units
             .filter((u) => u.courseId === c.id)
             .map((u) => {
               const sk = q.data.skills.filter((s) => s.unitId === u.id);
               const all = sk.every((s) => flags[s.id]);
               return (
-                <div key={u.id} className="p-unit">
+                <div key={u.id} className={`p-unit${sk.some((s) => inTheme(s.id)) ? '' : ' p-off-theme'}`}>
                   <div className="p-unit-head">
                     <label className="p-check">
-                      <input type="checkbox" checked={all} onChange={(e) => setFlags({ ...flags, ...Object.fromEntries(sk.map((s) => [s.id, e.target.checked])) })} />
+                      <input type="checkbox" checked={all} onChange={(e) => change(Object.fromEntries(sk.map((s) => [s.id, e.target.checked])))} />
                       {editUnit === u.id ? (
                         <>
                           <input value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -289,7 +321,7 @@ export function ScopePage() {
                   </div>
                   <div className="p-chips">
                     {sk.map((s) => (
-                      <button key={s.id} type="button" className={`p-kchip${flags[s.id] ? ' is-on' : ''}`} aria-pressed={!!flags[s.id]} onClick={() => setFlags({ ...flags, [s.id]: !flags[s.id] })}>
+                      <button key={s.id} type="button" className={`p-kchip${flags[s.id] ? ' is-on' : ''}`} aria-pressed={!!flags[s.id]} onClick={() => change({ [s.id]: !flags[s.id] })}>
                         {s.char}
                       </button>
                     ))}
@@ -300,9 +332,28 @@ export function ScopePage() {
         </div>
       ))}
       <div className="p-sticky-save">
-        <button type="button" className="p-btn is-primary" onClick={save}>
-          保存
-        </button>
+        {ask ? (
+          <div className="p-confirm" role="alertdialog" aria-label="テーマの確認">
+            <p>
+              <strong>{THEME_LABEL[ask]}だけが選ばれています。出題テーマも「{THEME_LABEL[ask]}」に変えますか？</strong>
+              <br />
+              今のテーマは「{THEME_LABEL[theme]}」です。{theme === 'both' ? '変えないと、選んでいないほうは新しい問題が出ません。' : `変えないと、${THEME_LABEL[ask]}は出題されません。`}
+            </p>
+            <button type="button" className="p-btn is-primary" onClick={() => void store(ask)}>
+              テーマも「{THEME_LABEL[ask]}」に変えて保存
+            </button>
+            <button type="button" className="p-btn" onClick={() => void store(null)}>
+              テーマは変えずに保存
+            </button>
+            <button type="button" className="p-btn" onClick={() => setAsk(null)}>
+              やめる
+            </button>
+          </div>
+        ) : (
+          <button type="button" className="p-btn is-primary" onClick={save}>
+            保存
+          </button>
+        )}
         <span role="status">{msg}</span>
       </div>
     </section>

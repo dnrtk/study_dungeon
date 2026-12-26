@@ -273,3 +273,43 @@ test('a parent switches a child to music, and the child reads notes on the staff
   await page.getByRole('link', { name: /戻る|音の記録/ }).or(page.getByRole('button', { name: /戻る|音の記録/ })).first().click();
   await expect(page).toHaveURL(/\/music$/);
 });
+
+test('choosing only music in the scope offers to change the theme, and an updated app asks for a reload', async ({ page }) => {
+  const api = page.request;
+  expect((await api.post('/api/auth/parent/login', { data: { password: 'e2e-pass-123' } })).ok()).toBe(true);
+  const child = await (await api.post('/api/parent/children', { data: { name: 'ひびき', grade: 3, avatar: 'bear' } })).json();
+  await page.goto('/parent');
+  const card = page.locator('section', { has: page.getByRole('heading', { name: /ひびき/ }) });
+  await expect(card.getByText('出題テーマ：漢字')).toBeVisible();
+  await expect(card.getByRole('link', { name: 'テーマを変える' })).toBeVisible();
+
+  await page.goto(`/parent/c/${child.id}/scope`);
+  await expect(page.getByText('今のテーマ「漢字」では出題されません')).toHaveCount(1);
+  // the units of 漢字 and 四字熟語 share their names, so go through the boxes by course
+  for (const course of ['3ねんせいの かんじ', '3ねんせいの よじじゅくご']) {
+    const boxes = page.locator('div', { has: page.locator(':scope > h2', { hasText: course }) }).last().getByRole('checkbox');
+    for (let i = 0; i < (await boxes.count()); i++) await boxes.nth(i).uncheck();
+  }
+  await page.getByRole('button', { name: '保存', exact: true }).click();
+  // keeping the kanji theme would leave nothing to ask
+  await page.getByRole('button', { name: 'テーマは変えずに保存' }).click();
+  await expect(page.getByText(/保存できません：.*1問も出なくなります/)).toBeVisible();
+  await page.getByRole('button', { name: '保存', exact: true }).click();
+  await page.getByRole('button', { name: 'テーマも「音楽」に変えて保存' }).click();
+  await expect(page.getByText(/テーマを「音楽」に変えました/)).toBeVisible();
+  await expect(page.getByText('出題テーマ：音楽')).toBeVisible();
+  expect((await (await api.get(`/api/parent/children/${child.id}/theme`)).json()).theme).toBe('music');
+
+  // a new build changes the asset names
+  await page.route((u) => u.pathname === '/', async (r) => {
+    const res = await r.fetch();
+    await r.fulfill({ response: res, body: (await res.text()).replace(/index-[^".]+\.js/, 'index-NEW.js') });
+  });
+  await expect(page.locator('.kd-update')).toHaveCount(0);
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(page.getByText('アプリが新しくなりました。')).toBeVisible();
+  await page.unroute((u) => u.pathname === '/').catch(() => undefined);
+  await page.getByRole('button', { name: '読み込み直す' }).click();
+  await expect(page.locator('.kd-update')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: '学習範囲' })).toBeVisible();
+});
